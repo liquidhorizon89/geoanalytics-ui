@@ -1,0 +1,108 @@
+{
+  "surface": {
+    "canvas": {
+      "$type": "color",
+      "$value": "{palette.gray.dark-1}"
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "{palette.gray.dark-2}"
+    },
+    "raised": {
+      "$type": "color",
+      "$value": "{palette.gray.dark-3}"
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "{palette.gray.dark-4}"
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "{palette.gray.dark-4}"
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "rgba(76, 144, 240, 0.2)"
+    }
+  },
+  "text": {
+    "primary": {
+      "$type": "color",
+      "$value": "{palette.gray.light-5}"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{palette.gray.4}"
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{palette.gray.1}"
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": "{palette.gray.dark-1}"
+    },
+    "link": {
+      "$type": "color",
+      "$value": "{palette.blue.5}"
+    }
+  },
+  "border": {
+    "subtle": {
+      "$type": "color",
+      "$value": "{palette.gray.dark-3}"
+    },
+    "default": {
+      "$type": "color",
+      "$value": "{palette.gray.dark-5}"
+    },
+    "control": {
+      "$type": "color",
+      "$value": "{palette.gray.3}"
+    }
+  },
+  "focus": {
+    "ring": {
+      "$type": "color",
+      "$value": "{palette.blue.4}"
+    }
+  },
+  "intent": {
+    "disabled": {
+      "$type": "color",
+      "$value": "{palette.gray.dark-4}"
+    }
+  },
+  "status": {
+    "critical": {
+      "$type": "color",
+      "$value": "{palette.red.4}"
+    },
+    "serious": {
+      "$type": "color",
+      "$value": "{palette.orange.4}"
+    },
+    "caution": {
+      "$type": "color",
+      "$value": "{palette.gold.4}"
+    },
+    "normal": {
+      "$type": "color",
+      "$value": "{palette.green.4}"
+    },
+    "standby": {
+      "$type": "color",
+      "$value": "{palette.cerulean.4}"
+    },
+    "off": {
+      "$type": "color",
+      "$value": "{palette.gray.3}"
+    }
+  },
+  "quality": {
+    "mark": {
+      "$type": "color",
+      "$value": "{palette.gray.4}"
+    }
+  }
+}

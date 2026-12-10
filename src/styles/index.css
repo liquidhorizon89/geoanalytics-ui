@@ -1,0 +1,153 @@
+/*
+ * Дизайн-система «Геоаналітика»: точка входу стилів.
+ * Значення приходять лише з tokens-*.css (згенеровано з tokens/). Тут — тільки зв'язування.
+ * Тема перемикається атрибутом data-theme="dark" на <html>.
+ */
+@import "tailwindcss" source(none);
+@import "./tokens-light.css";
+@import "./tokens-dark.css";
+@import "./leaflet.css";
+
+/* Класи шукаються лише в src/. Застосунок додає свої файли: @source "../app"; */
+@source "../";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Кольори й розміри системи для утиліт Tailwind: bg-panel, text-fg-secondary, border-line, ring-focus… */
+@theme inline {
+  --font-sans: var(--ga-font-family-sans);
+  --font-mono: var(--ga-font-family-mono);
+
+  --color-canvas: var(--ga-surface-canvas);
+  --color-panel: var(--ga-surface-panel);
+  --color-raised: var(--ga-surface-raised);
+  --color-overlay: var(--ga-surface-overlay);
+  --color-hover: var(--ga-surface-hover);
+  --color-selected: var(--ga-surface-selected);
+
+  --color-fg: var(--ga-text-primary);
+  --color-fg-secondary: var(--ga-text-secondary);
+  --color-fg-disabled: var(--ga-text-disabled);
+  --color-fg-inverse: var(--ga-text-inverse);
+  --color-fg-on-intent: var(--ga-text-on-intent);
+  --color-fg-on-warning: var(--ga-text-on-warning);
+  --color-link: var(--ga-text-link);
+
+  --color-line-subtle: var(--ga-border-subtle);
+  --color-line: var(--ga-border-default);
+  --color-line-control: var(--ga-border-control);
+  --color-focus: var(--ga-focus-ring);
+
+  --color-primary: var(--ga-intent-primary-rest);
+  --color-primary-hover: var(--ga-intent-primary-hover);
+  --color-primary-active: var(--ga-intent-primary-active);
+  --color-success: var(--ga-intent-success-rest);
+  --color-success-hover: var(--ga-intent-success-hover);
+  --color-success-active: var(--ga-intent-success-active);
+  --color-warning: var(--ga-intent-warning-rest);
+  --color-warning-hover: var(--ga-intent-warning-hover);
+  --color-warning-active: var(--ga-intent-warning-active);
+  --color-danger: var(--ga-intent-danger-rest);
+  --color-danger-hover: var(--ga-intent-danger-hover);
+  --color-danger-active: var(--ga-intent-danger-active);
+  --color-disabled: var(--ga-intent-disabled);
+
+  --color-status-critical: var(--ga-status-critical);
+  --color-status-serious: var(--ga-status-serious);
+  --color-status-caution: var(--ga-status-caution);
+  --color-status-normal: var(--ga-status-normal);
+  --color-status-standby: var(--ga-status-standby);
+  --color-status-off: var(--ga-status-off);
+  --color-quality: var(--ga-quality-mark);
+
+  --color-map-land: var(--ga-map-land);
+  --color-map-nodata: var(--ga-map-nodata);
+  --color-map-selection: var(--ga-map-selection);
+  --color-chart-axis: var(--ga-chart-axis);
+  --color-chart-grid: var(--ga-chart-grid);
+  --color-chart-reference: var(--ga-chart-reference);
+  --color-chart-bar: var(--ga-chart-bar);
+  --color-chart-bar-muted: var(--ga-chart-bar-muted);
+  --color-chart-bar-selected: var(--ga-chart-bar-selected);
+
+  /* shadcn/ui: стандартні назви, щоб компоненти з CLI одразу брали нашу палітру */
+  --color-background: var(--ga-surface-canvas);
+  --color-foreground: var(--ga-text-primary);
+  --color-card: var(--ga-surface-raised);
+  --color-card-foreground: var(--ga-text-primary);
+  --color-popover: var(--ga-surface-overlay);
+  --color-popover-foreground: var(--ga-text-primary);
+  --color-primary-foreground: var(--ga-text-on-intent);
+  --color-secondary: var(--ga-surface-hover);
+  --color-secondary-foreground: var(--ga-text-primary);
+  --color-muted: var(--ga-surface-hover);
+  --color-muted-foreground: var(--ga-text-secondary);
+  --color-accent: var(--ga-surface-hover);
+  --color-accent-foreground: var(--ga-text-primary);
+  --color-destructive: var(--ga-intent-danger-rest);
+  --color-border: var(--ga-border-default);
+  --color-input: var(--ga-border-control);
+  --color-ring: var(--ga-focus-ring);
+
+  --radius-sm: var(--ga-radius-sm);
+  --radius-md: var(--ga-radius-md);
+  --radius-lg: var(--ga-radius-lg);
+  --shadow-sm: var(--ga-shadow-sm);
+  --shadow-md: var(--ga-shadow-md);
+  --ease-standard: var(--ga-motion-easing-standard);
+}
+
+/* Текстові стилі з токенів: type-body, type-kpi … */
+@utility type-title { font: var(--ga-text-title); }
+@utility type-heading { font: var(--ga-text-heading); }
+@utility type-subheading { font: var(--ga-text-subheading); }
+@utility type-body { font: var(--ga-text-body); }
+@utility type-body-sm { font: var(--ga-text-body-sm); }
+@utility type-caption { font: var(--ga-text-caption); }
+@utility type-label { font: var(--ga-text-label); }
+@utility type-kpi { font: var(--ga-text-kpi); font-variant-numeric: tabular-nums; }
+@utility type-kpi-sm { font: var(--ga-text-kpi-sm); font-variant-numeric: tabular-nums; }
+@utility type-code { font: var(--ga-text-code); }
+
+/* Розміри з токенів */
+@utility h-control-sm { height: var(--ga-size-control-sm); }
+@utility h-control { height: var(--ga-size-control-md); }
+@utility h-row { height: var(--ga-size-row); }
+@utility h-row-compact { height: var(--ga-size-row-compact); }
+@utility w-panel-left { width: var(--ga-size-panel-left); }
+@utility w-panel-right { width: var(--ga-size-panel-right); }
+@utility z-panel { z-index: var(--ga-layer-panel); }
+@utility z-overlay { z-index: var(--ga-layer-overlay); }
+@utility z-tooltip { z-index: var(--ga-layer-tooltip); }
+@utility duration-fast { transition-duration: var(--ga-motion-duration-fast); }
+@utility duration-base { transition-duration: var(--ga-motion-duration-base); }
+
+/* Штрихування «Немає даних» для HTML-елементів (легенда, таблиця) */
+@utility bg-nodata {
+  background-color: var(--ga-map-nodata);
+  background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--ga-map-boundary-raion) 3px 4px);
+}
+
+@layer base {
+  html {
+    background: var(--ga-surface-canvas);
+    color: var(--ga-text-primary);
+    font: var(--ga-text-body);
+    color-scheme: light;
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ga-focus-ring);
+    outline-offset: 1px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0ms !important;
+      animation-duration: 0ms !important;
+    }
+  }
+}

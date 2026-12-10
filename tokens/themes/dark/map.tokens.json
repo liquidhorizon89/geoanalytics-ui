@@ -1,0 +1,122 @@
+{
+  "map": {
+    "land": {
+      "$type": "color",
+      "$value": "{palette.gray.dark-2}"
+    },
+    "water": {
+      "$type": "color",
+      "$value": "{palette.gray.black}"
+    },
+    "roads": {
+      "$type": "color",
+      "$value": "{palette.gray.dark-4}"
+    },
+    "labels": {
+      "$type": "color",
+      "$value": "{palette.gray.3}"
+    },
+    "label-halo": {
+      "$type": "color",
+      "$value": "{palette.gray.dark-1}"
+    },
+    "boundary": {
+      "oblast": {
+        "$type": "color",
+        "$value": "{palette.gray.4}"
+      },
+      "raion": {
+        "$type": "color",
+        "$value": "{palette.gray.1}"
+      },
+      "hromada": {
+        "$type": "color",
+        "$value": "{palette.gray.dark-1}"
+      }
+    },
+    "seq": {
+      "default": {
+        "1": {
+          "$type": "color",
+          "$value": "{dataviz.teal.5}"
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{dataviz.teal.4}"
+        },
+        "4": {
+          "$type": "color",
+          "$value": "{dataviz.teal.2}"
+        },
+        "5": {
+          "$type": "color",
+          "$value": "{dataviz.teal.1}"
+        }
+      },
+      "alert": {
+        "1": {
+          "$type": "color",
+          "$value": "{dataviz.burgyl.5}"
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{dataviz.burgyl.4}"
+        },
+        "4": {
+          "$type": "color",
+          "$value": "{dataviz.burgyl.2}"
+        },
+        "5": {
+          "$type": "color",
+          "$value": "{dataviz.burgyl.1}"
+        }
+      }
+    },
+    "div": {
+      "change": {
+        "0": {
+          "$type": "color",
+          "$value": "{palette.gray.dark-5}"
+        }
+      }
+    },
+    "nodata": {
+      "$type": "color",
+      "$value": "{palette.gray.dark-4}"
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "{palette.gray.white}"
+    },
+    "selection": {
+      "$type": "color",
+      "$value": "{palette.gray.white}"
+    }
+  },
+  "chart": {
+    "axis": {
+      "$type": "color",
+      "$value": "{palette.gray.4}"
+    },
+    "grid": {
+      "$type": "color",
+      "$value": "{palette.gray.dark-3}"
+    },
+    "reference": {
+      "$type": "color",
+      "$value": "{palette.gray.light-5}"
+    },
+    "bar": {
+      "$type": "color",
+      "$value": "{dataviz.teal.2}"
+    },
+    "bar-muted": {
+      "$type": "color",
+      "$value": "{palette.gray.2}"
+    },
+    "bar-selected": {
+      "$type": "color",
+      "$value": "{dataviz.teal.1}"
+    }
+  }
+}

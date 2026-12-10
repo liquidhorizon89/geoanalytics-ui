@@ -1,0 +1,213 @@
+{
+  "space": {
+    "1": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$description": "Відступ між значком і текстом."
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$description": "Між елементами всередині контролу; щільний режим."
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$description": "Внутрішній відступ картки в щільному режимі."
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "Внутрішній відступ панелей і карток."
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Між групами в панелі."
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$description": "Між великими секціями сторінки друку."
+    }
+  },
+  "radius": {
+    "sm": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$description": "Чіпи, бейджі, позначки легенди."
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$description": "Кнопки, поля вводу, картки."
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "6px",
+      "$description": "Панелі, що плавають над картою; поповери."
+    }
+  },
+  "stroke": {
+    "oblast": {
+      "$type": "dimension",
+      "$value": "1.5px",
+      "$description": "Товщина межі області."
+    },
+    "raion": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Товщина межі району."
+    },
+    "hromada": {
+      "$type": "dimension",
+      "$value": "0.5px",
+      "$description": "Товщина межі громади."
+    },
+    "hover": {
+      "$type": "dimension",
+      "$value": "1.5px",
+      "$description": "Контур під курсором."
+    },
+    "selection": {
+      "$type": "dimension",
+      "$value": "2.5px",
+      "$description": "Контур вибраної або порівнюваної території."
+    }
+  },
+  "opacity": {
+    "quality": {
+      "high": {
+        "$type": "number",
+        "$value": 1,
+        "$description": "Заливка території з даними високої якості."
+      },
+      "medium": {
+        "$type": "number",
+        "$value": 0.7,
+        "$description": "Середня якість: та сама заливка, прозоріша."
+      },
+      "low": {
+        "$type": "number",
+        "$value": 0.4,
+        "$description": "Низька якість: прозора заливка й пунктирна межа."
+      }
+    }
+  },
+  "size": {
+    "control-sm": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Висота компактних кнопок і полів."
+    },
+    "control-md": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$description": "Висота звичайних кнопок і полів."
+    },
+    "row": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$description": "Висота рядка таблиці."
+    },
+    "row-compact": {
+      "$type": "dimension",
+      "$value": "28px",
+      "$description": "Висота рядка таблиці в щільному режимі."
+    },
+    "panel-left": {
+      "$type": "dimension",
+      "$value": "280px",
+      "$description": "Ширина лівої панелі."
+    },
+    "panel-right": {
+      "$type": "dimension",
+      "$value": "360px",
+      "$description": "Ширина правої панелі."
+    }
+  },
+  "layer": {
+    "map-controls": {
+      "$type": "number",
+      "$value": 1000,
+      "$description": "Контроли Leaflet (.leaflet-top, .leaflet-bottom мають z-index 1000)."
+    },
+    "panel": {
+      "$type": "number",
+      "$value": 1100,
+      "$description": "Панелі, що налягають на карту."
+    },
+    "overlay": {
+      "$type": "number",
+      "$value": 1200,
+      "$description": "Меню й поповери."
+    },
+    "tooltip": {
+      "$type": "number",
+      "$value": 1300,
+      "$description": "Тултіпи над усім."
+    }
+  },
+  "breakpoint": {
+    "md": {
+      "$type": "dimension",
+      "$value": "768px",
+      "$description": "Нижче — панелі згортаються, лишається карта й профіль."
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "1280px",
+      "$description": "Від цієї ширини — повна оболонка з трьома панелями."
+    }
+  },
+  "motion": {
+    "duration": {
+      "fast": {
+        "$type": "duration",
+        "$value": "120ms",
+        "$description": "Наведення, перемикачі."
+      },
+      "base": {
+        "$type": "duration",
+        "$value": "200ms",
+        "$description": "Розгортання панелей. Найдовша дозволена анімація."
+      }
+    },
+    "easing": {
+      "standard": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ],
+        "$description": "Стандартна крива для всіх переходів."
+      }
+    }
+  },
+  "shadow": {
+    "sm": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(17, 20, 24, 0.12)",
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "2px",
+        "spread": "0px"
+      },
+      "$description": "Плаваючі контроли карти й легенда. Найбільша тінь для елементів на сторінці."
+    },
+    "md": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(17, 20, 24, 0.16)",
+        "offsetX": "0px",
+        "offsetY": "4px",
+        "blur": "12px",
+        "spread": "0px"
+      },
+      "$description": "Лише меню, поповери й тултіпи над усім іншим."
+    }
+  }
+}

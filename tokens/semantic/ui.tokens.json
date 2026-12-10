@@ -1,0 +1,209 @@
+{
+  "surface": {
+    "canvas": {
+      "$type": "color",
+      "$value": "{palette.gray.light-5}",
+      "$description": "Фон застосунку під панелями."
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "{palette.gray.white}",
+      "$description": "Бічні, нижня й верхня панелі."
+    },
+    "raised": {
+      "$type": "color",
+      "$value": "{palette.gray.white}",
+      "$description": "Картки KPI, легенда, плаваючі контроли карти."
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "{palette.gray.white}",
+      "$description": "Меню, поповери, тултіпи (разом із shadow-md)."
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "{palette.gray.light-4}",
+      "$description": "Фон рядка таблиці або пункту списку під курсором."
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "rgba(45, 114, 210, 0.1)",
+      "$description": "Фон виділеного рядка таблиці; синхронізований з виділенням на карті."
+    }
+  },
+  "text": {
+    "primary": {
+      "$type": "color",
+      "$value": "{palette.gray.dark-1}",
+      "$description": "Основний текст і числа на будь-якій surface-*."
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{palette.gray.1}",
+      "$description": "Підписи, одиниці, рядок джерела й дати. Мінімум для дрібного тексту."
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{palette.gray.3}",
+      "$description": "Лише вимкнені елементи."
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": "{palette.gray.white}",
+      "$description": "Текст на протилежному фоні."
+    },
+    "on-intent": {
+      "$type": "color",
+      "$value": "{palette.gray.white}",
+      "$description": "Текст і значки на заливці intent-primary, -success, -danger."
+    },
+    "on-warning": {
+      "$type": "color",
+      "$value": "{palette.gray.dark-1}",
+      "$description": "Текст і значки на заливці intent-warning."
+    },
+    "link": {
+      "$type": "color",
+      "$value": "{palette.blue.2}",
+      "$description": "Посилання, зокрема на джерело даних."
+    }
+  },
+  "border": {
+    "subtle": {
+      "$type": "color",
+      "$value": "{palette.gray.light-3}",
+      "$description": "Розділювачі рядків таблиці й секцій панелі."
+    },
+    "default": {
+      "$type": "color",
+      "$value": "{palette.gray.light-1}",
+      "$description": "Межі панелей і карток."
+    },
+    "control": {
+      "$type": "color",
+      "$value": "{palette.gray.2}",
+      "$description": "Межі полів вводу, чекбоксів, селектів (контраст не менше 3:1)."
+    }
+  },
+  "focus": {
+    "ring": {
+      "$type": "color",
+      "$value": "{palette.blue.3}",
+      "$description": "Кільце фокусу клавіатури, 2px."
+    }
+  },
+  "intent": {
+    "primary": {
+      "rest": {
+        "$type": "color",
+        "$value": "{palette.blue.3}",
+        "$description": "Основна дія. Єдиний акцентний колір інтерфейсу; не для даних на карті."
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{palette.blue.2}",
+        "$description": "intent-primary під курсором."
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{palette.blue.1}",
+        "$description": "intent-primary натиснутий."
+      }
+    },
+    "success": {
+      "rest": {
+        "$type": "color",
+        "$value": "{palette.green.3}",
+        "$description": "Підтвердження успішної дії (не статус об'єкта)."
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{palette.green.2}",
+        "$description": "intent-success під курсором."
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{palette.green.1}",
+        "$description": "intent-success натиснутий."
+      }
+    },
+    "warning": {
+      "rest": {
+        "$type": "color",
+        "$value": "{palette.orange.5}",
+        "$description": "Попередження про дію (не статус об'єкта). Текст на заливці — text-on-warning."
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{palette.orange.4}",
+        "$description": "intent-warning під курсором."
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{palette.orange.3}",
+        "$description": "intent-warning натиснутий."
+      }
+    },
+    "danger": {
+      "rest": {
+        "$type": "color",
+        "$value": "{palette.red.3}",
+        "$description": "Небезпечна дія: видалення, скидання фільтрів."
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{palette.red.2}",
+        "$description": "intent-danger під курсором."
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{palette.red.1}",
+        "$description": "intent-danger натиснутий."
+      }
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{palette.gray.light-2}",
+      "$description": "Заливка вимкненої кнопки будь-якого інтенту."
+    }
+  },
+  "status": {
+    "critical": {
+      "$type": "color",
+      "$value": "{palette.red.3}",
+      "$description": "Критично: потрібне негайне рішення. Значок — ромб. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом."
+    },
+    "serious": {
+      "$type": "color",
+      "$value": "{palette.orange.3}",
+      "$description": "Серйозно: потребує уваги. Значок — трикутник. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом."
+    },
+    "caution": {
+      "$type": "color",
+      "$value": "{palette.gold.2}",
+      "$description": "Увага: нестабільно, варто стежити. Значок — квадрат. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом."
+    },
+    "normal": {
+      "$type": "color",
+      "$value": "{palette.green.3}",
+      "$description": "Норма. Значок — коло. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом."
+    },
+    "standby": {
+      "$type": "color",
+      "$value": "{palette.cerulean.3}",
+      "$description": "Очікування, доступно. Значок — кільце. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом."
+    },
+    "off": {
+      "$type": "color",
+      "$value": "{palette.gray.2}",
+      "$description": "Вимкнено, недоступно. Значок — коло з рискою. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом."
+    }
+  },
+  "quality": {
+    "mark": {
+      "$type": "color",
+      "$value": "{palette.gray.1}",
+      "$description": "Поділки DataQualityBadge. Якість — не статус і не колір даних."
+    }
+  }
+}

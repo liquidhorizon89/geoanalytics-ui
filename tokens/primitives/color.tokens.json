@@ -1,0 +1,313 @@
+{
+  "palette": {
+    "$description": "Blueprint colors, @blueprintjs/colors 5.1.16 (Apache-2.0). 1 = найтемніший крок.",
+    "gray": {
+      "black": {
+        "$type": "color",
+        "$value": "#111418"
+      },
+      "dark-1": {
+        "$type": "color",
+        "$value": "#1C2127"
+      },
+      "dark-2": {
+        "$type": "color",
+        "$value": "#252A31"
+      },
+      "dark-3": {
+        "$type": "color",
+        "$value": "#2F343C"
+      },
+      "dark-4": {
+        "$type": "color",
+        "$value": "#383E47"
+      },
+      "dark-5": {
+        "$type": "color",
+        "$value": "#404854"
+      },
+      "1": {
+        "$type": "color",
+        "$value": "#5F6B7C"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#738091"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#8F99A8"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#ABB3BF"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#C5CBD3"
+      },
+      "light-1": {
+        "$type": "color",
+        "$value": "#D3D8DE"
+      },
+      "light-2": {
+        "$type": "color",
+        "$value": "#DCE0E5"
+      },
+      "light-3": {
+        "$type": "color",
+        "$value": "#E5E8EB"
+      },
+      "light-4": {
+        "$type": "color",
+        "$value": "#EDEFF2"
+      },
+      "light-5": {
+        "$type": "color",
+        "$value": "#F6F7F9"
+      },
+      "white": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      }
+    },
+    "blue": {
+      "1": {
+        "$type": "color",
+        "$value": "#184A90"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#215DB0"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#2D72D2"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#4C90F0"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#8ABBFF"
+      }
+    },
+    "green": {
+      "1": {
+        "$type": "color",
+        "$value": "#165A36"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#1C6E42"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#238551"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#32A467"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#72CA9B"
+      }
+    },
+    "orange": {
+      "1": {
+        "$type": "color",
+        "$value": "#77450D"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#935610"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#C87619"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#EC9A3C"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#FBB360"
+      }
+    },
+    "red": {
+      "1": {
+        "$type": "color",
+        "$value": "#8E292C"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#AC2F33"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#CD4246"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#E76A6E"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#FA999C"
+      }
+    },
+    "cerulean": {
+      "1": {
+        "$type": "color",
+        "$value": "#0C5174"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#0F6894"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#147EB3"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#3FA6DA"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#68C1EE"
+      }
+    },
+    "gold": {
+      "1": {
+        "$type": "color",
+        "$value": "#5C4405"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#866103"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#D1980B"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#F0B726"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#FBD065"
+      }
+    }
+  },
+  "dataviz": {
+    "teal": {
+      "$description": "CARTOColors Teal, 5 класів (cartocolor 5.0.2, CC-BY 4.0).",
+      "1": {
+        "$type": "color",
+        "$value": "#d1eeea"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#96d0d1"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#68abb8"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#45829b"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#2a5674"
+      }
+    },
+    "burgyl": {
+      "$description": "CARTOColors BurgYl, 5 класів (cartocolor 5.0.2, CC-BY 4.0).",
+      "1": {
+        "$type": "color",
+        "$value": "#fbe6c5"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#f2a28a"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#dc7176"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#b24b65"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#70284a"
+      }
+    },
+    "puor": {
+      "$description": "ColorBrewer PuOr, 5 класів (colorbrewer 1.7.0, Apache-2.0). Безпечна для дальтоніків.",
+      "m2": {
+        "$type": "color",
+        "$value": "#e66101"
+      },
+      "m1": {
+        "$type": "color",
+        "$value": "#fdb863"
+      },
+      "0": {
+        "$type": "color",
+        "$value": "#f7f7f7"
+      },
+      "p1": {
+        "$type": "color",
+        "$value": "#b2abd2"
+      },
+      "p2": {
+        "$type": "color",
+        "$value": "#5e3c99"
+      }
+    },
+    "safe": {
+      "$description": "CARTOColors Safe, 8 категорій (cartocolor 5.0.2, CC-BY 4.0). Безпечна для дальтоніків.",
+      "1": {
+        "$type": "color",
+        "$value": "#88CCEE"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#CC6677"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#DDCC77"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#117733"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#332288"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#AA4499"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#44AA99"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#999933"
+      }
+    }
+  }
+}

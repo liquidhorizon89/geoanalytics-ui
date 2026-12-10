@@ -1,0 +1,130 @@
+/**
+ * Згенеровано з tokens/*.tokens.json командою npm run tokens:build.
+ * Не редагуйте вручну.
+ */
+
+[data-theme="dark"] {
+  --ga-map-land: #252a31;
+  --ga-map-water: #111418;
+  --ga-map-roads: #383e47;
+  --ga-map-labels: #8f99a8;
+  --ga-map-label-halo: #1c2127;
+  --ga-map-boundary-oblast: #abb3bf;
+  --ga-map-boundary-raion: #5f6b7c;
+  --ga-map-boundary-hromada: #1c2127;
+  --ga-map-seq-default-1: #2a5674;
+  --ga-map-seq-default-2: #45829b;
+  --ga-map-seq-default-3: #68abb8; /** Основна послідовна шкала, клас 3 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими. */
+  --ga-map-seq-default-4: #96d0d1;
+  --ga-map-seq-default-5: #d1eeea;
+  --ga-map-seq-alert-1: #70284a;
+  --ga-map-seq-alert-2: #b24b65;
+  --ga-map-seq-alert-3: #dc7176; /** Шкала потреби або ризику, клас 3 з 5. Лише там, де більше = гірше. У темній темі порядок обернено. */
+  --ga-map-seq-alert-4: #f2a28a;
+  --ga-map-seq-alert-5: #fbe6c5;
+  --ga-map-div-change-0: #404854;
+  --ga-map-div-change-m2: #e66101; /** Карта зміни: сильне зменшення. У темній темі середина темно-сіра. */
+  --ga-map-div-change-m1: #fdb863; /** Карта зміни: зменшення. У темній темі середина темно-сіра. */
+  --ga-map-div-change-p1: #b2abd2; /** Карта зміни: зростання. У темній темі середина темно-сіра. */
+  --ga-map-div-change-p2: #5e3c99; /** Карта зміни: сильне зростання. У темній темі середина темно-сіра. */
+  --ga-map-cat-1: #88ccee; /** Категорія 1 з 8. Понад 8 категорій — групуйте в «Інше». */
+  --ga-map-cat-2: #cc6677; /** Категорія 2 з 8. Понад 8 категорій — групуйте в «Інше». */
+  --ga-map-cat-3: #ddcc77; /** Категорія 3 з 8. Понад 8 категорій — групуйте в «Інше». */
+  --ga-map-cat-4: #117733; /** Категорія 4 з 8. Понад 8 категорій — групуйте в «Інше». */
+  --ga-map-cat-5: #332288; /** Категорія 5 з 8. Понад 8 категорій — групуйте в «Інше». */
+  --ga-map-cat-6: #aa4499; /** Категорія 6 з 8. Понад 8 категорій — групуйте в «Інше». */
+  --ga-map-cat-7: #44aa99; /** Категорія 7 з 8. Понад 8 категорій — групуйте в «Інше». */
+  --ga-map-cat-8: #999933; /** Категорія 8 з 8. Понад 8 категорій — групуйте в «Інше». */
+  --ga-map-nodata: #383e47;
+  --ga-map-hover: #ffffff;
+  --ga-map-selection: #ffffff;
+  --ga-chart-axis: #abb3bf;
+  --ga-chart-grid: #2f343c;
+  --ga-chart-reference: #f6f7f9;
+  --ga-chart-bar: #96d0d1;
+  --ga-chart-bar-muted: #738091;
+  --ga-chart-bar-selected: #d1eeea;
+  --ga-surface-canvas: #1c2127;
+  --ga-surface-panel: #252a31;
+  --ga-surface-raised: #2f343c;
+  --ga-surface-overlay: #383e47;
+  --ga-surface-hover: #383e47;
+  --ga-surface-selected: rgba(76, 144, 240, 0.2);
+  --ga-text-primary: #f6f7f9;
+  --ga-text-secondary: #abb3bf;
+  --ga-text-disabled: #5f6b7c;
+  --ga-text-inverse: #1c2127;
+  --ga-text-on-intent: #ffffff; /** Текст і значки на заливці intent-primary, -success, -danger. */
+  --ga-text-on-warning: #1c2127; /** Текст і значки на заливці intent-warning. */
+  --ga-text-link: #8abbff;
+  --ga-text-title: 600 22px/28px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Назва екрана. */
+  --ga-text-heading: 600 17px/24px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Заголовок панелі. */
+  --ga-text-subheading: 600 14px/20px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Заголовок групи в панелі. */
+  --ga-text-body: 400 14px/20px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Основний текст. */
+  --ga-text-body-sm: 400 13px/18px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Текст у щільних місцях: таблиці, легенда. */
+  --ga-text-caption: 400 12px/16px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Джерело, дата, підказки. */
+  --ga-text-label: 500 12px/16px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Підписи полів і колонок. */
+  --ga-text-kpi: 600 28px/32px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Значення KPI. Завжди з tabular-nums. */
+  --ga-text-kpi-sm: 600 20px/24px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Значення в компактних картках. */
+  --ga-text-code: 400 13px/18px 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace; /** Моноширинний текст. */
+  --ga-border-subtle: #2f343c;
+  --ga-border-default: #404854;
+  --ga-border-control: #8f99a8;
+  --ga-focus-ring: #4c90f0;
+  --ga-intent-primary-rest: #2d72d2; /** Основна дія. Єдиний акцентний колір інтерфейсу; не для даних на карті. */
+  --ga-intent-primary-hover: #215db0; /** intent-primary під курсором. */
+  --ga-intent-primary-active: #184a90; /** intent-primary натиснутий. */
+  --ga-intent-success-rest: #238551; /** Підтвердження успішної дії (не статус об'єкта). */
+  --ga-intent-success-hover: #1c6e42; /** intent-success під курсором. */
+  --ga-intent-success-active: #165a36; /** intent-success натиснутий. */
+  --ga-intent-warning-rest: #fbb360; /** Попередження про дію (не статус об'єкта). Текст на заливці — text-on-warning. */
+  --ga-intent-warning-hover: #ec9a3c; /** intent-warning під курсором. */
+  --ga-intent-warning-active: #c87619; /** intent-warning натиснутий. */
+  --ga-intent-danger-rest: #cd4246; /** Небезпечна дія: видалення, скидання фільтрів. */
+  --ga-intent-danger-hover: #ac2f33; /** intent-danger під курсором. */
+  --ga-intent-danger-active: #8e292c; /** intent-danger натиснутий. */
+  --ga-intent-disabled: #383e47;
+  --ga-status-critical: #e76a6e;
+  --ga-status-serious: #ec9a3c;
+  --ga-status-caution: #f0b726;
+  --ga-status-normal: #32a467;
+  --ga-status-standby: #3fa6da;
+  --ga-status-off: #8f99a8;
+  --ga-quality-mark: #abb3bf;
+  --ga-space-1: 4px; /** Відступ між значком і текстом. */
+  --ga-space-2: 8px; /** Між елементами всередині контролу; щільний режим. */
+  --ga-space-3: 12px; /** Внутрішній відступ картки в щільному режимі. */
+  --ga-space-4: 16px; /** Внутрішній відступ панелей і карток. */
+  --ga-space-6: 24px; /** Між групами в панелі. */
+  --ga-space-8: 32px; /** Між великими секціями сторінки друку. */
+  --ga-radius-sm: 2px; /** Чіпи, бейджі, позначки легенди. */
+  --ga-radius-md: 4px; /** Кнопки, поля вводу, картки. */
+  --ga-radius-lg: 6px; /** Панелі, що плавають над картою; поповери. */
+  --ga-stroke-oblast: 1.5px; /** Товщина межі області. */
+  --ga-stroke-raion: 1px; /** Товщина межі району. */
+  --ga-stroke-hromada: 0.5px; /** Товщина межі громади. */
+  --ga-stroke-hover: 1.5px; /** Контур під курсором. */
+  --ga-stroke-selection: 2.5px; /** Контур вибраної або порівнюваної території. */
+  --ga-opacity-quality-high: 1; /** Заливка території з даними високої якості. */
+  --ga-opacity-quality-medium: 0.7; /** Середня якість: та сама заливка, прозоріша. */
+  --ga-opacity-quality-low: 0.4; /** Низька якість: прозора заливка й пунктирна межа. */
+  --ga-size-control-sm: 24px; /** Висота компактних кнопок і полів. */
+  --ga-size-control-md: 32px; /** Висота звичайних кнопок і полів. */
+  --ga-size-row: 32px; /** Висота рядка таблиці. */
+  --ga-size-row-compact: 28px; /** Висота рядка таблиці в щільному режимі. */
+  --ga-size-panel-left: 280px; /** Ширина лівої панелі. */
+  --ga-size-panel-right: 360px; /** Ширина правої панелі. */
+  --ga-layer-map-controls: 1000; /** Контроли Leaflet (.leaflet-top, .leaflet-bottom мають z-index 1000). */
+  --ga-layer-panel: 1100; /** Панелі, що налягають на карту. */
+  --ga-layer-overlay: 1200; /** Меню й поповери. */
+  --ga-layer-tooltip: 1300; /** Тултіпи над усім. */
+  --ga-breakpoint-md: 768px; /** Нижче — панелі згортаються, лишається карта й профіль. */
+  --ga-breakpoint-lg: 1280px; /** Від цієї ширини — повна оболонка з трьома панелями. */
+  --ga-motion-duration-fast: 120ms; /** Наведення, перемикачі. */
+  --ga-motion-duration-base: 200ms; /** Розгортання панелей. Найдовша дозволена анімація. */
+  --ga-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1); /** Стандартна крива для всіх переходів. */
+  --ga-shadow-sm: 0px 1px 2px 0px rgba(17, 20, 24, 0.12); /** Плаваючі контроли карти й легенда. Найбільша тінь для елементів на сторінці. */
+  --ga-shadow-md: 0px 4px 12px 0px rgba(17, 20, 24, 0.16); /** Лише меню, поповери й тултіпи над усім іншим. */
+  --ga-font-family-sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Інтерфейс. Inter з Google Fonts, з кирилицею. */
+  --ga-font-family-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace; /** Коди, ідентифікатори КАТОТТГ. */
+}

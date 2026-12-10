@@ -1,0 +1,128 @@
+import { useEffect, useMemo, useRef } from "react";
+import { GeoJSON, MapContainer, ScaleControl, TileLayer, useMap } from "react-leaflet";
+import { geoJSON, type Path } from "leaflet";
+import {
+  choroplethStyle,
+  classIndex,
+  createMapPanes,
+  installNodataPattern,
+  setPathState,
+  type MapScale,
+} from "../src/leaflet";
+import type { Basemap } from "../src";
+import { HROMADAS, type HromadaRow } from "./data";
+
+const TILES: Record<Exclude<Basemap, "none">, string> = {
+  light: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+  dark: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+};
+
+function Panes() {
+  const map = useMap();
+  createMapPanes(map);
+  return null;
+}
+
+export interface MapViewProps {
+  rows: HromadaRow[];
+  field: "coverage" | "gap";
+  scale: MapScale;
+  breaks: number[];
+  basemap: Basemap;
+  visible: boolean;
+  opacity: number;
+  selectedId: string | null;
+  hoveredId: string | null;
+  compareIds: string[];
+  onSelect: (id: string) => void;
+  onHover: (id: string | null) => void;
+}
+
+function Choropleth(props: MapViewProps) {
+  const map = useMap();
+  const layers = useRef(new Map<string, Path>());
+  const handlers = useRef(props);
+  handlers.current = props;
+  const byId = useMemo(() => new Map(props.rows.map((r) => [r.id, r])), [props.rows]);
+  const key = `${props.field}-${props.scale}-${props.breaks.join(",")}-${props.rows.map((r) => r[props.field]).join(",")}`;
+
+  useEffect(() => {
+    const t = setTimeout(() => installNodataPattern(map), 0);
+    return () => clearTimeout(t);
+  }, [map, key]);
+
+  useEffect(() => {
+    const pane = map.getPane("choropleth");
+    if (pane) {
+      pane.style.opacity = String(props.opacity);
+      pane.style.display = props.visible ? "" : "none";
+    }
+  }, [map, props.opacity, props.visible]);
+
+  useEffect(() => {
+    for (const [id, layer] of layers.current) {
+      setPathState(layer, {
+        hovered: id === props.hoveredId,
+        selected: id === props.selectedId,
+        compared: props.compareIds.includes(id),
+      });
+    }
+  }, [props.hoveredId, props.selectedId, props.compareIds, key]);
+
+  return (
+    <GeoJSON
+      key={key}
+      data={HROMADAS}
+      pane="choropleth"
+      style={(f) => {
+        const row = f ? byId.get(f.properties.id) : undefined;
+        const q = row?.quality === "missing" ? "high" : row?.quality;
+        return choroplethStyle(classIndex(row?.[props.field], props.breaks), { scale: props.scale, quality: q });
+      }}
+      onEachFeature={(f, layer) => {
+        const id: string = f.properties.id;
+        const row = byId.get(id);
+        layers.current.set(id, layer as Path);
+        const value = row?.[props.field];
+        layer.bindTooltip(
+          `<strong>${f.properties.name}</strong><br/>${value == null ? "Немає даних" : value.toLocaleString("uk-UA")}`,
+          { sticky: true, direction: "top", offset: [0, -8] },
+        );
+        layer.on({
+          click: () => handlers.current.onSelect(id),
+          mouseover: () => handlers.current.onHover(id),
+          mouseout: () => handlers.current.onHover(null),
+        });
+      }}
+    />
+  );
+}
+
+const BOUNDS = geoJSON(HROMADAS).getBounds();
+
+/** Карта демо: Leaflet без підкладки за замовчуванням, хороплета класами з токенів. */
+export function MapView(props: MapViewProps) {
+  return (
+    <MapContainer
+      bounds={BOUNDS}
+      // Місце під легенду ліворуч і під перемикач підкладки вгорі.
+      boundsOptions={{ paddingTopLeft: [280, 56], paddingBottomRight: [24, 24] }}
+      minZoom={6}
+      maxZoom={12}
+      className="absolute inset-0"
+      attributionControl
+    >
+      <Panes />
+      {props.basemap !== "none" && (
+        <TileLayer
+          key={props.basemap}
+          url={TILES[props.basemap]}
+          subdomains="abcd"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+        />
+      )}
+      <Choropleth {...props} />
+      <ScaleControl position="bottomleft" imperial={false} />
+    </MapContainer>
+  );
+}

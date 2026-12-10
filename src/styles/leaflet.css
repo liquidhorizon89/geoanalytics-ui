@@ -1,0 +1,154 @@
+/*
+ * Leaflet у стилі «Геоаналітики». Лише токени --ga-*; жодних літеральних кольорів.
+ * Підключається разом із leaflet/dist/leaflet.css (після нього).
+ */
+
+.leaflet-container {
+  background: var(--ga-map-land);
+  font: var(--ga-text-body-sm);
+  color: var(--ga-text-primary);
+}
+.leaflet-container a {
+  color: var(--ga-text-link);
+}
+
+/* Зум і будь-які .leaflet-bar */
+.leaflet-touch .leaflet-bar,
+.leaflet-bar {
+  border: 1px solid var(--ga-border-default);
+  border-radius: var(--ga-radius-md);
+  box-shadow: var(--ga-shadow-sm);
+  overflow: hidden;
+  background-clip: border-box;
+}
+.leaflet-touch .leaflet-bar a,
+.leaflet-bar a {
+  width: var(--ga-size-control-md);
+  height: var(--ga-size-control-md);
+  line-height: var(--ga-size-control-md);
+  background: var(--ga-surface-raised);
+  color: var(--ga-text-primary);
+  border-bottom: 1px solid var(--ga-border-subtle);
+  font: 500 16px/var(--ga-size-control-md) var(--ga-font-family-sans);
+}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus-visible {
+  background: var(--ga-surface-hover);
+  color: var(--ga-text-primary);
+}
+.leaflet-bar a.leaflet-disabled {
+  background: var(--ga-surface-raised);
+  color: var(--ga-text-disabled);
+}
+.leaflet-touch .leaflet-bar a:first-child,
+.leaflet-touch .leaflet-bar a:last-child {
+  border-radius: 0;
+}
+
+/* Масштаб */
+.leaflet-control-scale-line {
+  background: var(--ga-surface-raised);
+  border: 1.5px solid var(--ga-text-secondary);
+  border-top: none;
+  color: var(--ga-text-secondary);
+  font: var(--ga-text-caption);
+  padding: 0 4px;
+}
+
+/* Атрибуція */
+.leaflet-container .leaflet-control-attribution {
+  background: var(--ga-surface-raised);
+  color: var(--ga-text-secondary);
+  font: var(--ga-text-caption);
+  padding: 0 6px;
+  border-top-left-radius: var(--ga-radius-sm);
+}
+
+/* Тултіпи й попапи */
+.leaflet-tooltip {
+  background: var(--ga-surface-overlay);
+  color: var(--ga-text-primary);
+  border: 1px solid var(--ga-border-default);
+  border-radius: var(--ga-radius-md);
+  box-shadow: var(--ga-shadow-md);
+  font: var(--ga-text-caption);
+  padding: 6px 8px;
+}
+.leaflet-tooltip-top::before { border-top-color: var(--ga-border-default); }
+.leaflet-tooltip-bottom::before { border-bottom-color: var(--ga-border-default); }
+.leaflet-tooltip-left::before { border-left-color: var(--ga-border-default); }
+.leaflet-tooltip-right::before { border-right-color: var(--ga-border-default); }
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--ga-surface-overlay);
+  color: var(--ga-text-primary);
+  box-shadow: var(--ga-shadow-md);
+}
+.leaflet-popup-content-wrapper {
+  border-radius: var(--ga-radius-lg);
+}
+
+/* Підписи території (L.tooltip з className "ga-map-label", permanent: true) */
+.leaflet-tooltip.ga-map-label {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  color: var(--ga-map-labels);
+  font: var(--ga-text-caption);
+  text-shadow:
+    0 0 2px var(--ga-map-label-halo),
+    0 0 2px var(--ga-map-label-halo),
+    0 0 1px var(--ga-map-label-halo);
+}
+.leaflet-tooltip.ga-map-label::before {
+  display: none;
+}
+
+/*
+ * Хороплета (SVG-рендерер). Класи ставить choroplethClassName() з geoanalytics-ui/leaflet.
+ * CSS перекриває атрибути fill/stroke, які пише Leaflet, тож тема перемикається без перемальовування.
+ */
+.ga-choro {
+  stroke: var(--ga-map-boundary-hromada);
+  stroke-width: var(--ga-stroke-hromada);
+  stroke-opacity: 1;
+  fill-opacity: var(--ga-opacity-quality-high);
+  transition: stroke-width var(--ga-motion-duration-fast) var(--ga-motion-easing-standard);
+}
+.ga-choro--default.ga-choro-1 { fill: var(--ga-map-seq-default-1); }
+.ga-choro--default.ga-choro-2 { fill: var(--ga-map-seq-default-2); }
+.ga-choro--default.ga-choro-3 { fill: var(--ga-map-seq-default-3); }
+.ga-choro--default.ga-choro-4 { fill: var(--ga-map-seq-default-4); }
+.ga-choro--default.ga-choro-5 { fill: var(--ga-map-seq-default-5); }
+.ga-choro--alert.ga-choro-1 { fill: var(--ga-map-seq-alert-1); }
+.ga-choro--alert.ga-choro-2 { fill: var(--ga-map-seq-alert-2); }
+.ga-choro--alert.ga-choro-3 { fill: var(--ga-map-seq-alert-3); }
+.ga-choro--alert.ga-choro-4 { fill: var(--ga-map-seq-alert-4); }
+.ga-choro--alert.ga-choro-5 { fill: var(--ga-map-seq-alert-5); }
+.ga-choro--change.ga-choro-1 { fill: var(--ga-map-div-change-m2); }
+.ga-choro--change.ga-choro-2 { fill: var(--ga-map-div-change-m1); }
+.ga-choro--change.ga-choro-3 { fill: var(--ga-map-div-change-0); }
+.ga-choro--change.ga-choro-4 { fill: var(--ga-map-div-change-p1); }
+.ga-choro--change.ga-choro-5 { fill: var(--ga-map-div-change-p2); }
+.ga-choro--category.ga-choro-1 { fill: var(--ga-map-cat-1); }
+.ga-choro--category.ga-choro-2 { fill: var(--ga-map-cat-2); }
+.ga-choro--category.ga-choro-3 { fill: var(--ga-map-cat-3); }
+.ga-choro--category.ga-choro-4 { fill: var(--ga-map-cat-4); }
+.ga-choro--category.ga-choro-5 { fill: var(--ga-map-cat-5); }
+.ga-choro--category.ga-choro-6 { fill: var(--ga-map-cat-6); }
+.ga-choro--category.ga-choro-7 { fill: var(--ga-map-cat-7); }
+.ga-choro--category.ga-choro-8 { fill: var(--ga-map-cat-8); }
+/* «Немає даних»: штрихування з installNodataPattern(), запасний варіант — суцільний колір */
+.ga-choro.ga-choro-nodata { fill: url(#ga-nodata) var(--ga-map-nodata); fill-opacity: 1; }
+
+.ga-choro.ga-q-medium { fill-opacity: var(--ga-opacity-quality-medium); }
+.ga-choro.ga-q-low { fill-opacity: var(--ga-opacity-quality-low); stroke-dasharray: 2 2; }
+
+.ga-choro.ga-hovered { stroke: var(--ga-map-hover); stroke-width: var(--ga-stroke-hover); }
+.ga-choro.ga-selected,
+.ga-choro.ga-compared { stroke: var(--ga-map-selection); stroke-width: var(--ga-stroke-selection); }
+
+.ga-boundary { fill: none; pointer-events: none; }
+.ga-boundary--oblast { stroke: var(--ga-map-boundary-oblast); stroke-width: var(--ga-stroke-oblast); }
+.ga-boundary--raion { stroke: var(--ga-map-boundary-raion); stroke-width: var(--ga-stroke-raion); }

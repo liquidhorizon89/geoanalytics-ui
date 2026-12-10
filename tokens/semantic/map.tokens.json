@@ -1,0 +1,220 @@
+{
+  "map": {
+    "land": {
+      "$type": "color",
+      "$value": "{palette.gray.light-5}",
+      "$description": "Суходіл підкладки. Підкладка тиха: лише сірі."
+    },
+    "water": {
+      "$type": "color",
+      "$value": "{palette.gray.light-2}",
+      "$description": "Водні об'єкти підкладки."
+    },
+    "roads": {
+      "$type": "color",
+      "$value": "{palette.gray.light-1}",
+      "$description": "Дороги підкладки."
+    },
+    "labels": {
+      "$type": "color",
+      "$value": "{palette.gray.1}",
+      "$description": "Підписи населених пунктів і територій на карті."
+    },
+    "label-halo": {
+      "$type": "color",
+      "$value": "{palette.gray.white}",
+      "$description": "Ореол 2px навколо підписів, щоб вони читалися поверх хороплети."
+    },
+    "boundary": {
+      "oblast": {
+        "$type": "color",
+        "$value": "{palette.gray.1}",
+        "$description": "Межа області, товщина stroke-oblast."
+      },
+      "raion": {
+        "$type": "color",
+        "$value": "{palette.gray.3}",
+        "$description": "Межа району, товщина stroke-raion."
+      },
+      "hromada": {
+        "$type": "color",
+        "$value": "{palette.gray.white}",
+        "$description": "Межа громади поверх хороплети, товщина stroke-hromada."
+      }
+    },
+    "seq": {
+      "default": {
+        "1": {
+          "$type": "color",
+          "$value": "{dataviz.teal.1}",
+          "$description": "Основна послідовна шкала, клас 1 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими."
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{dataviz.teal.2}",
+          "$description": "Основна послідовна шкала, клас 2 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими."
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{dataviz.teal.3}",
+          "$description": "Основна послідовна шкала, клас 3 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими."
+        },
+        "4": {
+          "$type": "color",
+          "$value": "{dataviz.teal.4}",
+          "$description": "Основна послідовна шкала, клас 4 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими."
+        },
+        "5": {
+          "$type": "color",
+          "$value": "{dataviz.teal.5}",
+          "$description": "Основна послідовна шкала, клас 5 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими."
+        }
+      },
+      "alert": {
+        "1": {
+          "$type": "color",
+          "$value": "{dataviz.burgyl.1}",
+          "$description": "Шкала потреби або ризику, клас 1 з 5. Лише там, де більше = гірше. У темній темі порядок обернено."
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{dataviz.burgyl.2}",
+          "$description": "Шкала потреби або ризику, клас 2 з 5. Лише там, де більше = гірше. У темній темі порядок обернено."
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{dataviz.burgyl.3}",
+          "$description": "Шкала потреби або ризику, клас 3 з 5. Лише там, де більше = гірше. У темній темі порядок обернено."
+        },
+        "4": {
+          "$type": "color",
+          "$value": "{dataviz.burgyl.4}",
+          "$description": "Шкала потреби або ризику, клас 4 з 5. Лише там, де більше = гірше. У темній темі порядок обернено."
+        },
+        "5": {
+          "$type": "color",
+          "$value": "{dataviz.burgyl.5}",
+          "$description": "Шкала потреби або ризику, клас 5 з 5. Лише там, де більше = гірше. У темній темі порядок обернено."
+        }
+      }
+    },
+    "div": {
+      "change": {
+        "m2": {
+          "$type": "color",
+          "$value": "{dataviz.puor.m2}",
+          "$description": "Карта зміни: сильне зменшення. У темній темі середина темно-сіра."
+        },
+        "m1": {
+          "$type": "color",
+          "$value": "{dataviz.puor.m1}",
+          "$description": "Карта зміни: зменшення. У темній темі середина темно-сіра."
+        },
+        "0": {
+          "$type": "color",
+          "$value": "{dataviz.puor.0}",
+          "$description": "Карта зміни: без змін. У темній темі середина темно-сіра."
+        },
+        "p1": {
+          "$type": "color",
+          "$value": "{dataviz.puor.p1}",
+          "$description": "Карта зміни: зростання. У темній темі середина темно-сіра."
+        },
+        "p2": {
+          "$type": "color",
+          "$value": "{dataviz.puor.p2}",
+          "$description": "Карта зміни: сильне зростання. У темній темі середина темно-сіра."
+        }
+      }
+    },
+    "cat": {
+      "1": {
+        "$type": "color",
+        "$value": "{dataviz.safe.1}",
+        "$description": "Категорія 1 з 8. Понад 8 категорій — групуйте в «Інше»."
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{dataviz.safe.2}",
+        "$description": "Категорія 2 з 8. Понад 8 категорій — групуйте в «Інше»."
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{dataviz.safe.3}",
+        "$description": "Категорія 3 з 8. Понад 8 категорій — групуйте в «Інше»."
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{dataviz.safe.4}",
+        "$description": "Категорія 4 з 8. Понад 8 категорій — групуйте в «Інше»."
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{dataviz.safe.5}",
+        "$description": "Категорія 5 з 8. Понад 8 категорій — групуйте в «Інше»."
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{dataviz.safe.6}",
+        "$description": "Категорія 6 з 8. Понад 8 категорій — групуйте в «Інше»."
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{dataviz.safe.7}",
+        "$description": "Категорія 7 з 8. Понад 8 категорій — групуйте в «Інше»."
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{dataviz.safe.8}",
+        "$description": "Категорія 8 з 8. Понад 8 категорій — групуйте в «Інше»."
+      }
+    },
+    "nodata": {
+      "$type": "color",
+      "$value": "{palette.gray.light-3}",
+      "$description": "«Немає даних»: окремий клас легенди, завжди зі штрихуванням; ніколи не нульовий клас шкали."
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "{palette.gray.dark-1}",
+      "$description": "Контур території під курсором, stroke-hover. Заливку не змінює."
+    },
+    "selection": {
+      "$type": "color",
+      "$value": "{palette.gray.black}",
+      "$description": "Контур вибраної або порівнюваної території, stroke-selection."
+    }
+  },
+  "chart": {
+    "axis": {
+      "$type": "color",
+      "$value": "{palette.gray.1}",
+      "$description": "Осі, позначки й підписи осей у діаграмах."
+    },
+    "grid": {
+      "$type": "color",
+      "$value": "{palette.gray.light-3}",
+      "$description": "Тихі лінії сітки діаграм."
+    },
+    "reference": {
+      "$type": "color",
+      "$value": "{palette.gray.dark-1}",
+      "$description": "Опорна лінія: медіана області, ціль. Пунктир 1px."
+    },
+    "bar": {
+      "$type": "color",
+      "$value": "{dataviz.teal.4}",
+      "$description": "Стовпчики й лінії основної серії."
+    },
+    "bar-muted": {
+      "$type": "color",
+      "$value": "{palette.gray.4}",
+      "$description": "Контекстні серії: інші громади, попередні періоди."
+    },
+    "bar-selected": {
+      "$type": "color",
+      "$value": "{dataviz.teal.5}",
+      "$description": "Вибрана громада в діаграмі; той самий об'єкт, що й виділений на карті."
+    }
+  }
+}
