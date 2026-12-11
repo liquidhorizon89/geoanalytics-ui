@@ -13,8 +13,20 @@
 
 - **Astro UXDS** (Rocket Communications) — модель шести рівнів статусу (critical, serious, caution, normal, standby, off) з обов'язковою формою значка. У палітрах Blueprint і Carbon кольори статусів — кроки цих палітр; у палітрі Astro — кольори Astro. Форми значків власні.
 
+## Код компонентів
+
+- **shadcn/ui** — файли `src/components/ui/` (button, input, label, field, select, checkbox, switch, tabs, tooltip, slider, breadcrumb, separator) походять із реєстру new-york-v4 репозиторію shadcn-ui/ui (коміт `c666d3c`) і змінені: `forwardRef`, розміри, кольори й стани з токенів цієї системи. MIT License:
+
+  Copyright (c) 2023 shadcn
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
 ## Залежності
 
-Leaflet (BSD-2-Clause), React (MIT), Radix UI (MIT), lucide-react (ISC), class-variance-authority (Apache-2.0), clsx (MIT), tailwind-merge (MIT), Tailwind CSS (MIT), Style Dictionary (Apache-2.0).
+Leaflet (BSD-2-Clause), React (MIT), Radix UI (пакет `radix-ui`, MIT), tw-animate-css (MIT), lucide-react (ISC), class-variance-authority (Apache-2.0), clsx (MIT), tailwind-merge (MIT), Tailwind CSS (MIT), Style Dictionary (Apache-2.0).
 
 Шрифти Inter і IBM Plex Mono — SIL Open Font License 1.1, підключаються з Google Fonts.

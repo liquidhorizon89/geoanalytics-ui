@@ -6,6 +6,7 @@
  * Шкали не залежать від палітри.
  */
 @import "tailwindcss" source(none);
+@import "tw-animate-css";
 @import "./tokens-light.css";
 @import "./tokens-dark.css";
 @import "./tokens-carbon-light.css";
@@ -78,7 +79,7 @@
   --color-chart-bar-muted: var(--ga-chart-bar-muted);
   --color-chart-bar-selected: var(--ga-chart-bar-selected);
 
-  /* shadcn/ui: стандартні назви, щоб компоненти з CLI одразу брали нашу палітру */
+  /* shadcn/ui: стандартні назви, щоб базові компоненти й нові з CLI одразу брали нашу палітру */
   --color-background: var(--ga-surface-canvas);
   --color-foreground: var(--ga-text-primary);
   --color-card: var(--ga-surface-raised);
@@ -96,10 +97,29 @@
   --color-border: var(--ga-border-default);
   --color-input: var(--ga-border-control);
   --color-ring: var(--ga-focus-ring);
+  /* Серії діаграм shadcn (Chart) — категоріальні кольори даних; залежать від набору шкал. */
+  --color-chart-1: var(--ga-map-cat-1);
+  --color-chart-2: var(--ga-map-cat-2);
+  --color-chart-3: var(--ga-map-cat-3);
+  --color-chart-4: var(--ga-map-cat-4);
+  --color-chart-5: var(--ga-map-cat-5);
+  /* Бічна панель shadcn (Sidebar) виглядає як наші панелі. */
+  --color-sidebar: var(--ga-surface-panel);
+  --color-sidebar-foreground: var(--ga-text-primary);
+  --color-sidebar-primary: var(--ga-intent-primary-rest);
+  --color-sidebar-primary-foreground: var(--ga-text-on-intent);
+  --color-sidebar-accent: var(--ga-surface-hover);
+  --color-sidebar-accent-foreground: var(--ga-text-primary);
+  --color-sidebar-border: var(--ga-border-default);
+  --color-sidebar-ring: var(--ga-focus-ring);
 
   --radius-sm: var(--ga-radius-sm);
   --radius-md: var(--ga-radius-md);
   --radius-lg: var(--ga-radius-lg);
+  /* У системі три радіуси; більші й менші класи shadcn зводяться до крайніх, щоб кути лишалися майже прямими. */
+  --radius-xs: var(--ga-radius-sm);
+  --radius-xl: var(--ga-radius-lg);
+  --radius-2xl: var(--ga-radius-lg);
   --shadow-sm: var(--ga-shadow-sm);
   --shadow-md: var(--ga-shadow-md);
   --ease-standard: var(--ga-motion-easing-standard);
@@ -120,6 +140,10 @@
 /* Розміри з токенів */
 @utility h-control-sm { height: var(--ga-size-control-sm); }
 @utility h-control { height: var(--ga-size-control-md); }
+@utility h-control-lg { height: var(--ga-size-control-lg); }
+@utility size-control-sm { width: var(--ga-size-control-sm); height: var(--ga-size-control-sm); }
+@utility size-control { width: var(--ga-size-control-md); height: var(--ga-size-control-md); }
+@utility size-control-lg { width: var(--ga-size-control-lg); height: var(--ga-size-control-lg); }
 @utility h-row { height: var(--ga-size-row); }
 @utility h-row-compact { height: var(--ga-size-row-compact); }
 @utility w-panel-left { width: var(--ga-size-panel-left); }
@@ -137,6 +161,14 @@
 }
 
 @layer base {
+  /* Як у shadcn/ui: клас border без кольору бере межу системи, а не колір тексту. */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--ga-border-default);
+  }
   html {
     background: var(--ga-surface-canvas);
     color: var(--ga-text-primary);

@@ -1,5 +1,28 @@
-import { Breadcrumb } from "../index";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "../index";
 
 export default { title: "Основні/Breadcrumb", component: Breadcrumb };
 
-export const Default = { args: { items: [{ label: "Україна", href: "#" }, { label: "Полтавська область", href: "#" }, { label: "Миргородський район", href: "#" }, { label: "Миргородська громада" }] } };
+export const Default = {
+  args: {
+    "aria-label": "Територія",
+    children: (
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">Україна</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">Полтавська область</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">Миргородський район</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Миргородська громада</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    ),
+  },
+};

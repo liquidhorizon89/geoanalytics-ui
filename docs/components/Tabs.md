@@ -2,10 +2,14 @@
 
 Вкладки для 2–4 розділів одного контексту, наприклад у правій панелі.
 
+Компонент shadcn/ui (new-york-v4) з розмірами й кольорами «Геоаналітики»; API — як у документації shadcn.
+
 ## Правила
 
 - Не ховайте у вкладки те, що треба порівнювати одночасно.
+- `TabsList` за замовчуванням має варіант `line` (підкреслення активної вкладки): це основний вигляд у панелях.
+- `variant="default"` (сегменти на сірому тлі) — для перемикання режимів у щільних місцях: «Карта / Таблиця».
 
 ## Пропси
 
-`Tabs`, `TabsList`, `TabsTrigger`, `TabsContent` (Radix).
+`Tabs` (`value`/`defaultValue`, `onValueChange`, `orientation`), `TabsList` (`variant`: `line`, `default`), `TabsTrigger` (`value`), `TabsContent` (`value`).

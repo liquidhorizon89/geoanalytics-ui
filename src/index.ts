@@ -1,15 +1,49 @@
 // Стилі підключаються окремо: import "geoanalytics-ui/styles.css".
 
-// Основні
+// Основні: компоненти shadcn/ui (new-york-v4) з розмірами й кольорами «Геоаналітики»
 export { Button, buttonVariants, type ButtonProps } from "./components/ui/button";
 export { IconButton, type IconButtonProps } from "./components/ui/icon-button";
 export { Input, type InputProps } from "./components/ui/input";
-export { Select, type SelectProps, type SelectOption } from "./components/ui/select";
-export { Checkbox, Switch, type CheckboxProps, type SwitchProps } from "./components/ui/checkbox";
-export { Tabs, TabsList, TabsTrigger, TabsContent } from "./components/ui/tabs";
-export { Breadcrumb, type BreadcrumbProps, type BreadcrumbItem } from "./components/ui/breadcrumb";
-export { Tooltip, TooltipValues, type TooltipProps, type TooltipValue } from "./components/ui/tooltip";
-export { Slider, type SliderProps } from "./components/ui/slider";
+export { Label } from "./components/ui/label";
+export {
+  Field,
+  FieldLabel,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLegend,
+  FieldSeparator,
+  FieldSet,
+  FieldContent,
+  FieldTitle,
+} from "./components/ui/field";
+export {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectScrollDownButton,
+  SelectScrollUpButton,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "./components/ui/select";
+export { Checkbox } from "./components/ui/checkbox";
+export { Switch } from "./components/ui/switch";
+export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants } from "./components/ui/tabs";
+export {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  BreadcrumbEllipsis,
+} from "./components/ui/breadcrumb";
+export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "./components/ui/tooltip";
+export { Slider } from "./components/ui/slider";
+export { Separator } from "./components/ui/separator";
 
 // Дані
 export { StatusBadge, StatusSymbol, STATUS_LABELS, type Status, type StatusBadgeProps } from "./components/data/status";
@@ -18,6 +52,7 @@ export { SourceFootnote, type SourceFootnoteProps } from "./components/data/sour
 export { KpiCard, type KpiCardProps } from "./components/data/kpi-card";
 export { AttributeTable, type AttributeTableProps, type AttributeColumn } from "./components/data/attribute-table";
 export { EmptyState, type EmptyStateProps, type EmptyStateVariant } from "./components/data/empty-state";
+export { TooltipValues, type TooltipValue } from "./components/data/tooltip-values";
 
 // Карта
 export { MapLegend, type MapLegendProps } from "./components/map/map-legend";

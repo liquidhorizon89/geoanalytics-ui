@@ -19,3 +19,19 @@ export const Default = {
     ),
   },
 };
+
+export const Segmented = {
+  args: {
+    defaultValue: "map",
+    children: (
+      <>
+        <TabsList variant="default">
+          <TabsTrigger value="map">Карта</TabsTrigger>
+          <TabsTrigger value="table">Таблиця</TabsTrigger>
+        </TabsList>
+        <TabsContent value="map">Хороплета показника.</TabsContent>
+        <TabsContent value="table">Ті самі значення рядками.</TabsContent>
+      </>
+    ),
+  },
+};

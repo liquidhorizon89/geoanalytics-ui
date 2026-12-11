@@ -25,9 +25,9 @@ export function TimeSlider({ periods, value, onChange, label = "Період", c
         min={0}
         max={Math.max(periods.length - 1, 0)}
         step={1}
-        value={value}
-        onValueChange={onChange}
-        valueText={current}
+        value={[value]}
+        onValueChange={(v) => onChange(v[0] ?? value)}
+        aria-valuetext={current}
       />
       <div className="flex justify-between type-caption text-fg-secondary">
         <span>{periods[0]}</span>

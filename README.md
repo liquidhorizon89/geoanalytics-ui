@@ -3,7 +3,7 @@
 Токени, React-компоненти й стилі Leaflet для вебзастосунку геопросторової аналітики, на основі якого ухвалюють бізнес-рішення. Інтерфейс стриманий і щільний: колір лише для даних і статусів, поруч із кожним числом видно джерело й дату.
 
 - **Токени:** DTCG-файли в `tokens/` → Style Dictionary → CSS-змінні `--ga-*`, TypeScript-об'єкт і файл для дизайн-системи Claude.
-- **Компоненти:** 26 компонентів на конвенціях shadcn/ui (Radix + Tailwind v4), кольори лише з токенів.
+- **Компоненти:** 32 компоненти: базові — код shadcn/ui (Radix + Tailwind v4) з нашими розмірами й кольорами, решта — власні для геоаналітики. Кольори лише з токенів.
 - **Карта:** стилі й помічники для Leaflet: хороплета класами CSS, штрихування «Немає даних», порядок шарів.
 - **Демо:** екран «Огляд області» на умовних територіях.
 
@@ -113,14 +113,31 @@ applyAppearance({ palette: "carbon", theme: "dark", scales: "colorbrewer" }); //
 
 | Група | Компоненти |
 | --- | --- |
-| Основні | Button, IconButton, Input, Select, Checkbox, Switch, Tabs, Breadcrumb, Tooltip (+ TooltipValues), Slider |
-| Дані | StatusBadge (+ StatusSymbol), DataQualityBadge, SourceFootnote, KpiCard, AttributeTable, EmptyState |
+| Основні (shadcn/ui) | Button, Input, Label, Field, Select, Checkbox, Switch, Tabs, Breadcrumb, Tooltip, Slider, Separator; власний IconButton поверх Button і Tooltip |
+| Дані | StatusBadge (+ StatusSymbol), DataQualityBadge, SourceFootnote, KpiCard, AttributeTable, EmptyState, TooltipValues |
 | Карта | MapLegend, LayerListItem, MapControls (+ BasemapSwitcher, ScaleBar), IndicatorPicker, TimeSlider |
-| Оболонка | AppShell, SidePanel, FilterChip, CompareTray (+ CompareNumber), PaletteSwitcher, ThemeSwitcher |
+| Оболонка | AppShell, SidePanel, FilterChip, CompareTray (+ CompareNumber), PaletteSwitcher, ThemeSwitcher, ScaleSetSwitcher |
 
 Правила кожного — у `docs/components/<Назва>.md`, приклади — у `src/stories/<Назва>.stories.tsx`.
 
-Нові компоненти shadcn/ui можна додавати CLI (`npx shadcn@latest add …`): стандартні змінні shadcn (`--color-background`, `--color-primary`…) уже прив'язані до наших токенів у `src/styles/index.css`.
+### Основні компоненти — це shadcn/ui
+
+Файли в `src/components/ui/` — код компонентів shadcn/ui (стиль new-york-v4, Radix через пакет `radix-ui`) з тим самим API, що й у документації shadcn: `<Button variant="outline">`, `<Select><SelectTrigger>…`, `<Field><FieldLabel>…`. Вигляд наш: кожен файл починається з коментаря, чим він відрізняється від оригіналу.
+
+| Що | shadcn/ui за замовчуванням | У «Геоаналітиці» |
+| --- | --- | --- |
+| Висота контролів | 36 px (`sm` 32, `xs` 24, `lg` 40) | 32 px (`sm` і `xs` 24, `lg` 40), з токенів `size-control-*` |
+| Стани кнопок | прозорість кольору (`/90`), вимкнено — 50% прозорості | окремі токени hover / active і сірі токени вимкненого стану |
+| Фокус | розмите кільце 3 px | чітка рамка 2 px кольору `focus-ring` |
+| Помилка поля | червоний текст і рамка | значок-ромб і рамка; текст основного кольору |
+| Вкладки | сегменти на сірому тлі | підкреслення (`variant="line"` за замовчуванням); сегменти — `variant="default"` |
+| Підказка | темна плашка зі стрілкою | світла плашка з рамкою, затримка 300 мс |
+| Список Select | поверх поля | під полем від лівого краю; шар `z-overlay`, щоб бути над картою |
+| Refs | React 19 (ref як проп) | `forwardRef`, працює на React 18 і 19 |
+
+**Додати ще один компонент shadcn** (Dialog, Popover, DropdownMenu, Table…): `npx shadcn@latest add <назва>`. Він одразу візьме наші кольори, радіуси й кнопки, бо стандартні змінні shadcn (`--color-background`, `--color-primary`, `--color-chart-1`, `--color-sidebar`…) прив'язані до токенів у `src/styles/index.css`, а `tw-animate-css` уже підключено. Після цього підженіть файл під систему (перелік — у [CLAUDE.md](CLAUDE.md)): `forwardRef`, шар `z-overlay` замість `z-50`, висоти й текст із токенів, відносні імпорти, story й правила.
+
+Код shadcn копіюється в репозиторій і сам не оновлюється. Щоб підтягнути зміни з оригіналу, порівняйте файл із поточною версією в [shadcn-ui/ui](https://github.com/shadcn-ui/ui) (`apps/v4/registry/new-york-v4/ui/`) і перенесіть потрібне, зберігши відмінності з коментаря на початку файлу. Поточний код узято з коміту `c666d3c` (8 грудня 2026).
 
 ## Дизайн-система в Claude
 

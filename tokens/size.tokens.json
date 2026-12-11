@@ -105,6 +105,11 @@
       "$value": "32px",
       "$description": "Висота звичайних кнопок і полів."
     },
+    "control-lg": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "Висота великих кнопок і полів (розмір lg): рідко, для головної дії на порожньому екрані."
+    },
     "row": {
       "$type": "dimension",
       "$value": "32px",

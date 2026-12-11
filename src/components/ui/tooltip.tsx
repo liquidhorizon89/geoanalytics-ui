@@ -1,58 +1,47 @@
+// shadcn/ui (new-york-v4): Tooltip. Структура, API й data-slot — як в оригіналі.
+// Відмінності від оригіналу: forwardRef (React 18); світла плашка з рамкою без стрілки, шар z-tooltip над картою, затримка 300 мс за замовчуванням.
 import * as React from "react";
-import * as TooltipPrimitive from "@radix-ui/react-tooltip";
+import { Tooltip as TooltipPrimitive } from "radix-ui";
 import { cn } from "../../lib/cn";
 
-export interface TooltipProps {
-  /** Вміст підказки: 1–3 короткі значення, без кнопок. */
-  content: React.ReactNode;
-  /** Елемент, що отримує фокус або наведення. */
-  children: React.ReactElement;
-  side?: "top" | "right" | "bottom" | "left";
-  delayDuration?: number;
-  className?: string;
+/** Один раз біля кореня застосунку (AppShell уже містить його). Задає спільну затримку підказок. */
+function TooltipProvider({ delayDuration = 300, ...props }: React.ComponentProps<typeof TooltipPrimitive.Provider>) {
+  return <TooltipPrimitive.Provider data-slot="tooltip-provider" delayDuration={delayDuration} {...props} />;
 }
 
 /** Підказка при наведенні або фокусі. Не кладіть у неї дії: вона зникає. */
-export function Tooltip({ content, children, side = "top", delayDuration = 300, className }: TooltipProps) {
-  return (
-    <TooltipPrimitive.Provider delayDuration={delayDuration}>
-      <TooltipPrimitive.Root>
-        <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>
-        <TooltipPrimitive.Portal>
-          <TooltipPrimitive.Content
-            side={side}
-            sideOffset={6}
-            className={cn(
-              "z-tooltip max-w-64 rounded-md border border-line bg-overlay px-2 py-1.5 type-caption text-fg shadow-md",
-              className,
-            )}
-          >
-            {content}
-          </TooltipPrimitive.Content>
-        </TooltipPrimitive.Portal>
-      </TooltipPrimitive.Root>
-    </TooltipPrimitive.Provider>
-  );
+function Tooltip({ ...props }: React.ComponentProps<typeof TooltipPrimitive.Root>) {
+  return <TooltipPrimitive.Root data-slot="tooltip" {...props} />;
 }
 
-export interface TooltipValue {
-  label: string;
-  value: React.ReactNode;
-}
+const TooltipTrigger = React.forwardRef<
+  React.ElementRef<typeof TooltipPrimitive.Trigger>,
+  React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Trigger>
+>(function TooltipTrigger({ ...props }, ref) {
+  return <TooltipPrimitive.Trigger ref={ref} data-slot="tooltip-trigger" {...props} />;
+});
 
-/** Вміст підказки для карти чи діаграми: назва й до трьох значень. */
-export function TooltipValues({ title, values }: { title?: string; values: TooltipValue[] }) {
+const TooltipContent = React.forwardRef<
+  React.ElementRef<typeof TooltipPrimitive.Content>,
+  React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>
+>(function TooltipContent({ className, sideOffset = 6, children, ...props }, ref) {
   return (
-    <div className="flex flex-col gap-0.5">
-      {title && <p className="type-label text-fg">{title}</p>}
-      <dl className="grid grid-cols-[auto_auto] gap-x-3 gap-y-0.5">
-        {values.slice(0, 3).map((v) => (
-          <React.Fragment key={v.label}>
-            <dt className="text-fg-secondary">{v.label}</dt>
-            <dd className="text-right text-fg tabular-nums">{v.value}</dd>
-          </React.Fragment>
-        ))}
-      </dl>
-    </div>
+    <TooltipPrimitive.Portal>
+      <TooltipPrimitive.Content
+        ref={ref}
+        data-slot="tooltip-content"
+        sideOffset={sideOffset}
+        className={cn(
+          "z-tooltip w-fit max-w-64 origin-(--radix-tooltip-content-transform-origin) rounded-md border bg-popover px-2 py-1.5 type-caption text-popover-foreground shadow-md",
+          "animate-in fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
+          className,
+        )}
+        {...props}
+      >
+        {children}
+      </TooltipPrimitive.Content>
+    </TooltipPrimitive.Portal>
   );
-}
+});
+
+export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider };

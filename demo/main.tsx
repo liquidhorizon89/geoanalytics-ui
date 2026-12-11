@@ -8,6 +8,11 @@ import {
   AttributeTable,
   BasemapSwitcher,
   Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
   Button,
   CompareTray,
   DataQualityBadge,
@@ -118,15 +123,44 @@ function App() {
     <AppShell
       title="Геоаналітика"
       breadcrumb={
-        <Breadcrumb
-          items={[{ label: "Україна", onSelect: () => undefined }, { label: "Умовна область", onSelect: () => setSelectedId(null) }, ...(selected ? [{ label: selected.name }] : [])]}
-        />
+        <Breadcrumb aria-label="Територія">
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink asChild>
+                <button type="button">Україна</button>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              {selected ? (
+                <BreadcrumbLink asChild>
+                  <button type="button" onClick={() => setSelectedId(null)}>
+                    Умовна область
+                  </button>
+                </BreadcrumbLink>
+              ) : (
+                <BreadcrumbPage>Умовна область</BreadcrumbPage>
+              )}
+            </BreadcrumbItem>
+            {selected && (
+              <>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>{selected.name}</BreadcrumbPage>
+                </BreadcrumbItem>
+              </>
+            )}
+          </BreadcrumbList>
+        </Breadcrumb>
       }
       asOf={PERIODS[period]}
       headerActions={
         <>
           <PaletteSwitcher value={palette} onChange={setPalette} />
-          <Button icon={<Download aria-hidden />}>Експорт</Button>
+          <Button variant="outline">
+            <Download aria-hidden />
+            Експорт
+          </Button>
           <IconButton
             label={theme === "light" ? "Темна тема" : "Світла тема"}
             icon={theme === "light" ? <Moon /> : <Sun />}
@@ -183,13 +217,15 @@ function App() {
             selected ? (
               <>
                 <Button
-                  icon={<GitCompareArrows aria-hidden />}
+                  variant="outline"
                   onClick={() => addCompare(selected.id)}
                   disabled={compareIds.includes(selected.id) || compareIds.length >= 4}
                 >
+                  <GitCompareArrows aria-hidden />
                   Порівняти
                 </Button>
-                <Button variant="ghost" icon={<FilePlus2 aria-hidden />}>
+                <Button variant="ghost">
+                  <FilePlus2 aria-hidden />
                   Додати до звіту
                 </Button>
               </>

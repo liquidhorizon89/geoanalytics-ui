@@ -33,7 +33,7 @@ export function LayerListItem({
   return (
     <div className={cn("flex flex-col gap-2 rounded-md px-2 py-2 hover:bg-hover", className)}>
       <div className="flex items-center gap-2">
-        <Checkbox checked={visible} onCheckedChange={onVisibleChange} aria-label={`Показати шар «${name}»`} />
+        <Checkbox checked={visible} onCheckedChange={(v) => onVisibleChange(v === true)} aria-label={`Показати шар «${name}»`} />
         <div className="min-w-0 flex-1">
           <p className={cn("truncate type-body-sm", visible ? "text-fg" : "text-fg-secondary")}>{name}</p>
           {description && <p className="truncate type-caption text-fg-secondary">{description}</p>}
@@ -52,9 +52,9 @@ export function LayerListItem({
           <span className="w-20 type-caption text-fg-secondary">Прозорість</span>
           <Slider
             aria-label={`Прозорість шару «${name}»`}
-            value={Math.round(opacity * 100)}
-            onValueChange={(v) => onOpacityChange(v / 100)}
-            valueText={`${Math.round(opacity * 100)} %`}
+            value={[Math.round(opacity * 100)]}
+            onValueChange={(v) => onOpacityChange((v[0] ?? 0) / 100)}
+            aria-valuetext={`${Math.round(opacity * 100)} %`}
           />
           <span className="w-9 text-right type-caption text-fg-secondary tabular-nums">{Math.round(opacity * 100)}%</span>
         </div>

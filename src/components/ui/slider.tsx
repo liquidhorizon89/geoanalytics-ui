@@ -1,40 +1,69 @@
-import * as SliderPrimitive from "@radix-ui/react-slider";
+// shadcn/ui (new-york-v4): Slider. Структура, API й data-slot — як в оригіналі.
+// Відмінності від оригіналу: forwardRef (React 18), кольори й розміри з токенів; aria-label, aria-labelledby і aria-valuetext передаються повзунку, бо саме він має role="slider".
+import * as React from "react";
+import { Slider as SliderPrimitive } from "radix-ui";
 import { cn } from "../../lib/cn";
 
-export interface SliderProps {
-  value: number;
-  onValueChange: (value: number) => void;
-  min?: number;
-  max?: number;
-  step?: number;
-  disabled?: boolean;
-  className?: string;
-  /** Обов'язковий підпис повзунка для екранного читача. */
-  "aria-label": string;
-  /** Текст значення для екранного читача, наприклад «70 %» або «березень 2026». */
-  valueText?: string;
-}
+/** Повзунок. Значення — масив: одне число для одного повзунка, два для діапазону. */
+const Slider = React.forwardRef<
+  React.ElementRef<typeof SliderPrimitive.Root>,
+  React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root>
+>(function Slider(
+  {
+    className,
+    defaultValue,
+    value,
+    min = 0,
+    max = 100,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledby,
+    "aria-valuetext": ariaValueText,
+    ...props
+  },
+  ref,
+) {
+  const _values = React.useMemo(
+    () => (Array.isArray(value) ? value : Array.isArray(defaultValue) ? defaultValue : [min, max]),
+    [value, defaultValue, min, max],
+  );
 
-/** Повзунок одного значення. Основа для прозорості шару й часового повзунка. */
-export function Slider({ value, onValueChange, min = 0, max = 100, step = 1, disabled, className, valueText, ...rest }: SliderProps) {
   return (
     <SliderPrimitive.Root
-      value={[value]}
-      onValueChange={(v) => onValueChange(v[0] ?? value)}
+      ref={ref}
+      data-slot="slider"
+      defaultValue={defaultValue}
+      value={value}
       min={min}
       max={max}
-      step={step}
-      disabled={disabled}
-      className={cn("relative flex h-4 w-full touch-none items-center select-none", className)}
+      className={cn(
+        "relative flex h-4 w-full touch-none items-center select-none data-[disabled]:opacity-50",
+        "data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-4 data-[orientation=vertical]:flex-col",
+        className,
+      )}
+      {...props}
     >
-      <SliderPrimitive.Track className="relative h-1 grow overflow-hidden rounded-full bg-line">
-        <SliderPrimitive.Range className="absolute h-full bg-primary" />
+      <SliderPrimitive.Track
+        data-slot="slider-track"
+        className="relative grow overflow-hidden rounded-full bg-border data-[orientation=horizontal]:h-1 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1"
+      >
+        <SliderPrimitive.Range
+          data-slot="slider-range"
+          className="absolute bg-primary data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
+        />
       </SliderPrimitive.Track>
-      <SliderPrimitive.Thumb
-        aria-label={rest["aria-label"]}
-        aria-valuetext={valueText}
-        className="block size-3.5 rounded-full border-2 border-primary bg-panel shadow-sm transition-transform duration-fast hover:scale-110 disabled:border-line"
-      />
+      {Array.from({ length: _values.length }, (_, index) => (
+        <SliderPrimitive.Thumb
+          data-slot="slider-thumb"
+          key={index}
+          // Один повзунок отримує підпис і текст значення; у діапазоні Radix сам підписує мінімум і максимум.
+          aria-label={_values.length === 1 ? ariaLabel : undefined}
+          aria-labelledby={_values.length === 1 ? ariaLabelledby : undefined}
+          aria-valuetext={_values.length === 1 ? ariaValueText : undefined}
+          className="block size-3.5 shrink-0 rounded-full border-2 border-primary bg-panel shadow-sm transition-transform duration-fast hover:scale-110 disabled:pointer-events-none"
+        />
+      ))}
     </SliderPrimitive.Root>
   );
-}
+});
+
+export { Slider };

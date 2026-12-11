@@ -619,6 +619,7 @@ export const sizes = {
   "opacity-quality-low": 0.4,
   "size-control-sm": "24px",
   "size-control-md": "32px",
+  "size-control-lg": "40px",
   "size-row": "32px",
   "size-row-compact": "28px",
   "size-panel-left": "280px",
