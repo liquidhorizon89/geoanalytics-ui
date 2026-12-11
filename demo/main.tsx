@@ -52,8 +52,8 @@ const median = (xs: number[]) => {
 
 const SOURCE = { source: "Демо-дані", date: "31.03.2026", coverage: "92% громад" };
 
-// Тема живе в URL (?theme=dark), щоб посилання відкривалося так само.
-const initialTheme = (): Theme => (new URLSearchParams(window.location.search).get("theme") === "dark" ? "dark" : "light");
+// Демо відкривається в темній темі. Світла живе в URL (?theme=light), щоб посилання відкривалося так само.
+const initialTheme = (): Theme => (new URLSearchParams(window.location.search).get("theme") === "light" ? "light" : "dark");
 
 function App() {
   const [theme, setTheme] = useState<Theme>(initialTheme);
@@ -62,7 +62,9 @@ function App() {
   const [selectedId, setSelectedId] = useState<string | null>("H12");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>([]);
-  const [basemap, setBasemap] = useState<Basemap>("none");
+  // Підкладка типово йде за темою (темна тема — темна підкладка), доки її не виберуть у перемикачі.
+  const [basemapChoice, setBasemapChoice] = useState<Basemap | null>(null);
+  const basemap: Basemap = basemapChoice ?? (BASEMAP_KEY ? theme : "none");
   const [layerVisible, setLayerVisible] = useState(true);
   const [opacity, setOpacity] = useState(1);
   const [boundaries, setBoundaries] = useState(true);
@@ -106,7 +108,7 @@ function App() {
   useEffect(() => {
     applyTheme(theme);
     const url = new URL(window.location.href);
-    if (theme === "light") url.searchParams.delete("theme");
+    if (theme === "dark") url.searchParams.delete("theme");
     else url.searchParams.set("theme", theme);
     window.history.replaceState(null, "", url);
   }, [theme]);
@@ -333,7 +335,7 @@ function App() {
       />
       <div className="pointer-events-none absolute inset-0 z-panel">
         {BASEMAP_KEY && (
-          <BasemapSwitcher className="pointer-events-auto absolute right-3 top-3" value={basemap} onChange={setBasemap} />
+          <BasemapSwitcher className="pointer-events-auto absolute right-3 top-3" value={basemap} onChange={setBasemapChoice} />
         )}
         {compareIds.length > 0 && (
           <CompareTray
@@ -358,6 +360,8 @@ function App() {
   );
 }
 
+// Тему ставимо до першого кадру, щоб посилання зі світлою темою не блимало темною.
+applyTheme(initialTheme());
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />

@@ -107,7 +107,7 @@ function Choropleth(props: MapViewProps) {
 
 const BOUNDS = geoJSON(HROMADAS).getBounds();
 
-/** Карта демо: Leaflet без підкладки за замовчуванням, хороплета класами з токенів. */
+/** Карта демо: Leaflet із підкладкою CARTO, якщо є ключ (типово в тон темі), хороплета класами з токенів. */
 export function MapView(props: MapViewProps) {
   return (
     <MapContainer
