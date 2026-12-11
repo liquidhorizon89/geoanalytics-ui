@@ -1,6 +1,6 @@
 import "leaflet/dist/leaflet.css";
 import "./styles.css";
-import { StrictMode, useMemo, useState } from "react";
+import { StrictMode, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Download, FilePlus2, GitCompareArrows, Moon, Sun } from "lucide-react";
 import {
@@ -18,6 +18,7 @@ import {
   KpiCard,
   LayerListItem,
   MapLegend,
+  PaletteSwitcher,
   SidePanel,
   SourceFootnote,
   StatusBadge,
@@ -26,8 +27,11 @@ import {
   TabsList,
   TabsTrigger,
   TimeSlider,
+  applyAppearance,
   type AttributeColumn,
   type Basemap,
+  type Palette,
+  type Theme,
 } from "../src";
 import { classLabels, quantileBreaks } from "../src/leaflet";
 import { INDICATORS, PERIODS, rowsFor, type HromadaRow } from "./data";
@@ -44,8 +48,18 @@ const median = (xs: number[]) => {
 
 const SOURCE = { source: "Демо-дані", date: "31.03.2026", coverage: "92% громад" };
 
+// Палітра й тема живуть в URL (?palette=carbon&theme=dark), щоб посилання відкривалося так само.
+function initialAppearance(): { palette: Palette; theme: Theme } {
+  const q = new URLSearchParams(window.location.search);
+  return {
+    palette: q.get("palette") === "carbon" ? "carbon" : "blueprint",
+    theme: q.get("theme") === "dark" ? "dark" : "light",
+  };
+}
+
 function App() {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [palette, setPalette] = useState<Palette>(() => initialAppearance().palette);
+  const [theme, setTheme] = useState<Theme>(() => initialAppearance().theme);
   const [indicatorId, setIndicatorId] = useState("coverage");
   const [period, setPeriod] = useState(PERIODS.length - 1);
   const [selectedId, setSelectedId] = useState<string | null>("H12");
@@ -70,11 +84,16 @@ function App() {
   const med = values.length ? median(values) : null;
   const selected = allRows.find((r) => r.id === selectedId) ?? null;
 
-  const toggleTheme = () => {
-    const next = theme === "light" ? "dark" : "light";
-    setTheme(next);
-    document.documentElement.dataset.theme = next;
-  };
+  useEffect(() => {
+    applyAppearance({ palette, theme });
+    const url = new URL(window.location.href);
+    if (palette === "blueprint") url.searchParams.delete("palette");
+    else url.searchParams.set("palette", palette);
+    if (theme === "light") url.searchParams.delete("theme");
+    else url.searchParams.set("theme", theme);
+    window.history.replaceState(null, "", url);
+  }, [palette, theme]);
+  const toggleTheme = () => setTheme((t) => (t === "light" ? "dark" : "light"));
   const addCompare = (id: string) =>
     setCompareIds((ids) => (ids.includes(id) ? ids : ids.length >= 4 ? ids : [...ids, id]));
 
@@ -98,6 +117,7 @@ function App() {
       asOf={PERIODS[period]}
       headerActions={
         <>
+          <PaletteSwitcher value={palette} onChange={setPalette} />
           <Button icon={<Download aria-hidden />}>Експорт</Button>
           <IconButton
             label={theme === "light" ? "Темна тема" : "Світла тема"}

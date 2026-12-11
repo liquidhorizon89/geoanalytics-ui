@@ -1,4 +1,4 @@
-// WCAG contrast check of the token pairs people read or must tell apart, in both themes.
+// WCAG contrast check of the token pairs people read or must tell apart, in every palette × theme.
 // Reads design-system/tokens.json (run npm run tokens:build first). Exits 1 on any failure.
 import { readFile } from "node:fs/promises";
 
@@ -39,16 +39,17 @@ for (const st of ["rest", "hover", "active"]) checks.push(["text-on-warning", `i
 checks.push(["map-labels", "map-land", 4.5], ["map-boundary-oblast", "map-land", 3]);
 
 let failures = 0;
-for (const theme of ["light", "dark"]) {
+const THEMES = ds.color.themes.map((t) => t.id);
+for (const theme of THEMES) {
   for (const [fg, bg, need] of checks) {
     let b = parse(C[bg][theme]);
     if (b.a < 1) b = { rgb: over(b, parse(C["surface-panel"][theme])), a: 1 };
     const r = ratio(parse(C[fg][theme]).rgb, b.rgb);
     if (r < need) {
       failures++;
-      console.log(`FAIL ${theme.padEnd(5)} ${fg.padEnd(20)} on ${bg.padEnd(22)} ${r.toFixed(2)} (need ${need})`);
+      console.log(`FAIL ${theme.padEnd(12)} ${fg.padEnd(20)} on ${bg.padEnd(22)} ${r.toFixed(2)} (need ${need})`);
     }
   }
 }
-console.log(`contrast: ${checks.length * 2} pairs checked, ${failures} failures`);
+console.log(`contrast: ${checks.length * THEMES.length} pairs checked (${THEMES.join(", ")}), ${failures} failures`);
 process.exit(failures ? 1 : 0);

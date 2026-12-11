@@ -1,0 +1,7 @@
+import { PaletteSwitcher } from "../index";
+
+export default { title: "Оболонка/PaletteSwitcher", component: PaletteSwitcher };
+
+export const Default = { args: { value: "blueprint", onChange: () => {} } };
+
+export const Carbon = { args: { value: "carbon", onChange: () => {} } };

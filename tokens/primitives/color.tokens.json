@@ -309,5 +309,172 @@
         "$value": "#999933"
       }
     }
+  },
+  "carbon": {
+    "$description": "IBM Carbon: @carbon/colors 11.63.0 і теми @carbon/themes 11.87.0 (Apache-2.0).",
+    "gray": {
+      "10": {
+        "$type": "color",
+        "$value": "#f4f4f4"
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#e0e0e0"
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#c6c6c6"
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#a8a8a8"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#8d8d8d"
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#6f6f6f"
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#525252"
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#393939"
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#262626"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#161616"
+      },
+      "10-hover": {
+        "$type": "color",
+        "$value": "#e8e8e8"
+      },
+      "90-hover": {
+        "$type": "color",
+        "$value": "#333333"
+      }
+    },
+    "blue": {
+      "40": {
+        "$type": "color",
+        "$value": "#78a9ff"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#4589ff"
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#0f62fe"
+      },
+      "60-hover": {
+        "$type": "color",
+        "$value": "#0050e6"
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#0043ce"
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#002d9c"
+      }
+    },
+    "red": {
+      "40": {
+        "$type": "color",
+        "$value": "#ff8389"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#fa4d56"
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#da1e28"
+      },
+      "60-hover": {
+        "$type": "color",
+        "$value": "#b81921"
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#750e13"
+      }
+    },
+    "orange": {
+      "40": {
+        "$type": "color",
+        "$value": "#ff832b"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#eb6200"
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#ba4e00"
+      }
+    },
+    "yellow": {
+      "30": {
+        "$type": "color",
+        "$value": "#f1c21b"
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#d2a106"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#b28600"
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#8e6a00"
+      }
+    },
+    "green": {
+      "40": {
+        "$type": "color",
+        "$value": "#42be65"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#24a148"
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#198038"
+      },
+      "60-hover": {
+        "$type": "color",
+        "$value": "#166f31"
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#0e6027"
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#044317"
+      }
+    },
+    "white": {
+      "$type": "color",
+      "$value": "#ffffff"
+    },
+    "black": {
+      "$type": "color",
+      "$value": "#000000"
+    }
   }
 }

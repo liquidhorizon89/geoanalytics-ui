@@ -39,7 +39,17 @@ export { AppShell, type AppShellProps } from "./components/shell/app-shell";
 export { SidePanel, type SidePanelProps } from "./components/shell/side-panel";
 export { FilterChip, type FilterChipProps } from "./components/shell/filter-chip";
 export { CompareTray, CompareNumber, type CompareTrayProps, type CompareItem } from "./components/shell/compare-tray";
+export {
+  PaletteSwitcher,
+  ThemeSwitcher,
+  applyAppearance,
+  readAppearance,
+  PALETTE_LABELS,
+  THEME_LABELS,
+  type PaletteSwitcherProps,
+  type ThemeSwitcherProps,
+} from "./components/shell/appearance";
 
 // Токени й утиліти
-export { colors, sizes, color, mapScale, type Theme, type ColorToken } from "./tokens/tokens";
+export { palettes, colors, sizes, color, mapScale, PALETTES, THEMES, type Palette, type Theme, type ColorToken } from "./tokens/tokens";
 export { cn } from "./lib/cn";

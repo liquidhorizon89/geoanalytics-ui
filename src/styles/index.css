@@ -1,11 +1,14 @@
 /*
  * Дизайн-система «Геоаналітика»: точка входу стилів.
  * Значення приходять лише з tokens-*.css (згенеровано з tokens/). Тут — тільки зв'язування.
- * Тема перемикається атрибутом data-theme="dark" на <html>.
+ * Тема перемикається атрибутом data-theme="dark" на <html>, палітра — data-palette="carbon"
+ * (без атрибута — Blueprint). Шкали даних карти однакові для обох палітр.
  */
 @import "tailwindcss" source(none);
 @import "./tokens-light.css";
 @import "./tokens-dark.css";
+@import "./tokens-carbon-light.css";
+@import "./tokens-carbon-dark.css";
 @import "./leaflet.css";
 
 /* Класи шукаються лише в src/. Застосунок додає свої файли: @source "../app"; */

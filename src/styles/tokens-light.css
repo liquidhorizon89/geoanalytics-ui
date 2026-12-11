@@ -1,5 +1,5 @@
 /**
- * Згенеровано з tokens/*.tokens.json командою npm run tokens:build.
+ * Blueprint · світла. Згенеровано з tokens/*.tokens.json командою npm run tokens:build.
  * Не редагуйте вручну.
  */
 
@@ -74,6 +74,44 @@
   --ga-dataviz-safe-6: #aa4499;
   --ga-dataviz-safe-7: #44aa99;
   --ga-dataviz-safe-8: #999933;
+  --ga-carbon-gray-10: #f4f4f4;
+  --ga-carbon-gray-20: #e0e0e0;
+  --ga-carbon-gray-30: #c6c6c6;
+  --ga-carbon-gray-40: #a8a8a8;
+  --ga-carbon-gray-50: #8d8d8d;
+  --ga-carbon-gray-60: #6f6f6f;
+  --ga-carbon-gray-70: #525252;
+  --ga-carbon-gray-80: #393939;
+  --ga-carbon-gray-90: #262626;
+  --ga-carbon-gray-100: #161616;
+  --ga-carbon-gray-10-hover: #e8e8e8;
+  --ga-carbon-gray-90-hover: #333333;
+  --ga-carbon-blue-40: #78a9ff;
+  --ga-carbon-blue-50: #4589ff;
+  --ga-carbon-blue-60: #0f62fe;
+  --ga-carbon-blue-70: #0043ce;
+  --ga-carbon-blue-80: #002d9c;
+  --ga-carbon-blue-60-hover: #0050e6;
+  --ga-carbon-red-40: #ff8389;
+  --ga-carbon-red-50: #fa4d56;
+  --ga-carbon-red-60: #da1e28;
+  --ga-carbon-red-80: #750e13;
+  --ga-carbon-red-60-hover: #b81921;
+  --ga-carbon-orange-40: #ff832b;
+  --ga-carbon-orange-50: #eb6200;
+  --ga-carbon-orange-60: #ba4e00;
+  --ga-carbon-yellow-30: #f1c21b;
+  --ga-carbon-yellow-40: #d2a106;
+  --ga-carbon-yellow-50: #b28600;
+  --ga-carbon-yellow-60: #8e6a00;
+  --ga-carbon-green-40: #42be65;
+  --ga-carbon-green-50: #24a148;
+  --ga-carbon-green-60: #198038;
+  --ga-carbon-green-70: #0e6027;
+  --ga-carbon-green-80: #044317;
+  --ga-carbon-green-60-hover: #166f31;
+  --ga-carbon-white: #ffffff;
+  --ga-carbon-black: #000000;
   --ga-map-land: #f6f7f9; /** Суходіл підкладки. Підкладка тиха: лише сірі. */
   --ga-map-water: #dce0e5; /** Водні об'єкти підкладки. */
   --ga-map-roads: #d3d8de; /** Дороги підкладки. */

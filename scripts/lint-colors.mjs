@@ -4,7 +4,8 @@ import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 
 const ROOTS = ["src", "demo"];
-const ALLOWED = new Set(["src/styles/tokens-light.css", "src/styles/tokens-dark.css", "src/tokens/tokens.ts"]);
+// Згенеровані файли токенів: src/styles/tokens-*.css і src/tokens/tokens.ts.
+const isGenerated = (file) => /^src\/styles\/tokens-[\w-]+\.css$/.test(file) || file === "src/tokens/tokens.ts";
 const PATTERN = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab)\(/g;
 
 async function* files(dir) {
@@ -18,7 +19,7 @@ async function* files(dir) {
 let problems = 0;
 for (const root of ROOTS) {
   for await (const file of files(root)) {
-    if (ALLOWED.has(file)) continue;
+    if (isGenerated(file.split("\\").join("/"))) continue;
     const lines = (await readFile(file, "utf8")).split("\n");
     lines.forEach((line, i) => {
       // Посилання на якір SVG url(#ga-nodata) — не колір.
