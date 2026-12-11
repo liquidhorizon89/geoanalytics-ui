@@ -1,6 +1,9 @@
 node_modules/
 dist/
 dist-demo/
+# Зібрані файли дизайн-системи Claude: npm run design-system:build
+design-system/project/
+design-system/.build/
 *.log
 .DS_Store
 .vite/

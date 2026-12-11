@@ -8,6 +8,7 @@
 - `npm run tokens:check` — контраст WCAG у всіх комбінаціях (Blueprint/Carbon/Astro × світла/темна × шкали CARTOColors/ColorBrewer); має бути 0 failures.
 - `npm run lint:colors` — жодних літеральних кольорів поза згенерованими файлами.
 - `npm run typecheck`, `npm run build`, `npm run dev` (демо).
+- `npm run design-system:build` — файли дизайн-системи Claude в `design-system/project/` (не комітяться): токени, зібрані компоненти, картки зі stories, правила з `docs/components/`.
 
 Перед завершенням роботи: `npm run build && npm run typecheck && npm run lint:colors`.
 
@@ -36,4 +37,5 @@
   - додайте коментар про відмінності, експорт у `src/index.ts`, story й `docs/components/<Назва>.md`.
 - **Компоненти мають працювати на React 18 і 19**: `forwardRef` для елементів із ref, без API лише з React 19.
 - **Новий компонент:** файл у `src/components/<група>/`, експорт у `src/index.ts`, `src/stories/<Назва>.stories.tsx` (title «Група/Назва»), правила в `docs/components/<Назва>.md` (перше речення — суть).
+- **Stories — це картки галереї дизайн-системи.** Кожна story має рендеритися сама, без застосунку; якщо компонент розтягується на ширину контейнера або відкриває список, задайте `parameters: { preview: { itemWidth, layout, height } }`. Правила користування системою для галереї — у `design-system/README.md`, обкладинка — `design-system/cover.html` (кольори лише `var(--<токен>)`).
 - **Стан фільтрів, вибору й часу** в застосунку тримайте в URL.

@@ -1,6 +1,6 @@
 import { Input, Label } from "../index";
 
-export default { title: "Основні/Label", component: Label };
+export default { title: "Основні/Label", component: Label, parameters: { preview: { height: 108 } } };
 
 export const Default = { args: { children: "Назва громади" } };
 

@@ -1,6 +1,6 @@
 import { Checkbox, Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input, Switch } from "../index";
 
-export default { title: "Основні/Field", component: Field };
+export default { title: "Основні/Field", component: Field, parameters: { preview: { itemWidth: 260, height: 127 } } };
 
 export const Default = {
   args: {

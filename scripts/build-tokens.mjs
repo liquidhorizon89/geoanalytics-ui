@@ -188,6 +188,17 @@ const colorTokens = light
     value: Object.fromEntries(VARIANTS.map((v) => [v.id, value(byName[v.id].get(t.name) ?? t)])),
     usage: desc(t),
   }));
+// Інші набори шкал — окремі токени «<набір>-<токен>»: сторінка дизайн-системи має до 8 тем, а шкали — третя вісь.
+// У коді це та сама змінна --ga-<токен>, яку перемикає data-scales.
+const scaleSetTokens = Object.entries(scaleColors)
+  .filter(([id]) => id !== "carto")
+  .flatMap(([id, set]) =>
+    Object.keys(set.light).map((name) => ({
+      name: `${id}-${name}`,
+      value: Object.fromEntries(VARIANTS.map((v) => [v.id, set[v.theme][name]])),
+      usage: `Набір шкал ${SCALE_NAMES[id]}: значення токена ${name}. У коді — та сама змінна --ga-${name} при data-scales="${id}".`,
+    })),
+  );
 const family = (prefix) =>
   light
     .filter((t) => t.path[0] === prefix)
@@ -207,12 +218,11 @@ const group = (name, names) => ({
 
 const designSystem = {
   name: "Геоаналітика",
-  version: 2,
+  version: 3,
   color: {
     themes: VARIANTS.map((v) => ({ id: v.id, name: v.name })),
-    tokens: colorTokens,
-    // Набори шкал даних карти: значення токенів шкал для світлої й темної теми. У themes вище — CARTOColors.
-    scales: Object.entries(scaleColors).map(([id, v]) => ({ id, name: SCALE_NAMES[id], value: v })),
+    // Токени шкал без префікса — набір CARTOColors; інші набори йдуть наприкінці з префіксом набору.
+    tokens: [...colorTokens, ...scaleSetTokens],
   },
   type: {
     fonts: [],
@@ -235,7 +245,7 @@ const designSystem = {
     source: "github",
     repo: "liquidhorizon89/geoanalytics-ui",
     generated: "npm run tokens:build з tokens/*.tokens.json",
-    css: 'У коді кожен токен — CSS-змінна --ga-<назва>. На <html>: палітра data-palette="carbon|astro", тема data-theme="dark", шкали data-scales="colorbrewer".',
+    css: 'У коді кожен токен — CSS-змінна --ga-<назва>. На <html>: палітра data-palette="carbon|astro", тема data-theme="dark", шкали data-scales="colorbrewer". Токени colorbrewer-<назва> у коді не мають окремих змінних: це значення --ga-<назва> при data-scales="colorbrewer".',
     sources: {
       blueprint: "@blueprintjs/colors 5.1.16 (Apache-2.0)",
       carbon: "@carbon/colors 11.63.0, @carbon/themes 11.87.0 — g10 і g100 (Apache-2.0)",

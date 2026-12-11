@@ -1,6 +1,6 @@
 import { Input } from "../index";
 
-export default { title: "Основні/Input", component: Input };
+export default { title: "Основні/Input", component: Input, parameters: { preview: { height: 88 } } };
 
 export const Default = { args: { "aria-label": "Пошук у таблиці", placeholder: "Пошук…" } };
 

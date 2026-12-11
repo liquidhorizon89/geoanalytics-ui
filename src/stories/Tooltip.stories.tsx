@@ -1,6 +1,6 @@
 import { Button, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, TooltipValues } from "../index";
 
-export default { title: "Основні/Tooltip", component: Tooltip };
+export default { title: "Основні/Tooltip", component: Tooltip, parameters: { preview: { height: 130 } } };
 
 export const Default = {
   render: () => (

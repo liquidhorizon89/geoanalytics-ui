@@ -1,6 +1,6 @@
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "../index";
 
-export default { title: "Основні/Select", component: Select };
+export default { title: "Основні/Select", component: Select, parameters: { preview: { height: 260 } } };
 
 export const Default = {
   args: {

@@ -1,6 +1,6 @@
 import { StatusBadge } from "../index";
 
-export default { title: "Дані/StatusBadge", component: StatusBadge };
+export default { title: "Дані/StatusBadge", component: StatusBadge, parameters: { preview: { height: 76 } } };
 
 export const Default = { args: { status: "caution" } };
 

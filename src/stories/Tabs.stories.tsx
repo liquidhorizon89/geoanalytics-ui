@@ -1,6 +1,6 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../index";
 
-export default { title: "Основні/Tabs", component: Tabs };
+export default { title: "Основні/Tabs", component: Tabs, parameters: { preview: { height: 122 } } };
 
 export const Default = {
   args: {

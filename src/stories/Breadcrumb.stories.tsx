@@ -1,6 +1,6 @@
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "../index";
 
-export default { title: "Основні/Breadcrumb", component: Breadcrumb };
+export default { title: "Основні/Breadcrumb", component: Breadcrumb, parameters: { preview: { height: 50 } } };
 
 export const Default = {
   args: {

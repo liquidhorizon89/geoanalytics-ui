@@ -141,11 +141,20 @@ applyAppearance({ palette: "carbon", theme: "dark", scales: "colorbrewer" }); //
 
 ## Дизайн-система в Claude
 
-Репозиторій готовий до синхронізації з дизайн-системою Claude:
+`npm run design-system:build` збирає з репозиторію файли дизайн-системи Claude в `design-system/project/` (тека не комітиться):
 
-- **Токени:** `design-system/tokens.json` уже у форматі сторінки, з шістьма темами (Blueprint, Carbon і Astro, світла й темна) і наборами шкал у `color.scales` — переноситься без змін.
-- **Компоненти:** вхід `src/index.ts` (PascalCase-експорти), стилі `dist/geoanalytics-ui.css` після `npm run build`, приклади в stories, правила в `docs/components/`.
-- **Як синхронізувати:** кнопкою синхронізації з GitHub на сторінці дизайн-системи або командою `/design-sync` у Claude Code. Живі прев'ю компонентів потребують збірки (Claude Code, з вашого дозволу на `npm install` і `npm run build`); прев'ю працюють на React 18, бібліотека це підтримує.
+| Файл дизайн-системи | Звідки |
+| --- | --- |
+| `tokens.json` | `design-system/tokens.json`: шість тем (Blueprint, Carbon і Astro, світла й темна); набір шкал ColorBrewer — токенами `colorbrewer-*` |
+| `README.md` | `design-system/README.md` — правила користування системою для того, хто з неї будує |
+| `components/bundle.js`, `bundle.css`, `index.d.ts` | `src/index.ts` одним скриптом (`window.GeoanalyticsUI`, React 18 зі сторінки), стилі й типи |
+| `components/<Назва>/preview.html` | `src/stories/<Назва>.stories.tsx`: кожна story — приклад на картці |
+| `components/<Назва>/README.md` | `docs/components/<Назва>.md` |
+| `components/Cover/preview.html` | `design-system/cover.html` — обкладинка |
+
+- **Теми на сторінці.** Сторінка оголошує токени як `--<назва>` для кожної теми, тому в зібраному `bundle.css` змінні компонентів посилаються на них: `--ga-<назва>: var(--<назва>)`. Перемикання теми й правки токенів на сторінці одразу видно в прев'ю.
+- **Вигляд картки** задає story: `parameters: { preview: { layout: "column", itemWidth: 280, height: 200 } }` (усі поля необов'язкові; опис — у `scripts/build-design-system.mjs`).
+- **Оновити систему після змін у коді:** зберіть файли й попросіть Claude опублікувати `design-system/project/` у дизайн-систему (або синхронізуйте кнопкою GitHub на її сторінці). Файл-індекс `design-system.json` пише той, хто публікує.
 
 ## Атрибуція
 

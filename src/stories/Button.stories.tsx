@@ -1,7 +1,7 @@
 import { Download } from "lucide-react";
 import { Button } from "../index";
 
-export default { title: "Основні/Button", component: Button };
+export default { title: "Основні/Button", component: Button, parameters: { preview: { height: 168 } } };
 
 export const Default = { args: { children: "Застосувати" } };
 

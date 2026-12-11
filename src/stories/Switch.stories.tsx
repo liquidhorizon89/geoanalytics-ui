@@ -1,6 +1,6 @@
 import { Field, FieldLabel, Switch } from "../index";
 
-export default { title: "Основні/Switch", component: Switch };
+export default { title: "Основні/Switch", component: Switch, parameters: { preview: { height: 76 } } };
 
 export const Default = { args: { "aria-label": "Підписи на карті", defaultChecked: true } };
 

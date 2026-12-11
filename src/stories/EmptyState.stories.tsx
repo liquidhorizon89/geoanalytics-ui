@@ -1,6 +1,6 @@
 import { EmptyState } from "../index";
 
-export default { title: "Дані/EmptyState", component: EmptyState };
+export default { title: "Дані/EmptyState", component: EmptyState, parameters: { preview: { itemWidth: 280, height: 200 } } };
 
 export const Default = { args: { variant: "no-data", description: "Для цієї громади немає даних за вибраний період." } };
 
