@@ -1,7 +1,7 @@
 // Збирає файли дизайн-системи Claude в design-system/project/ з того, що вже є в репозиторії:
 //   tokens.json                         design-system/tokens.json (npm run tokens:build) + примітка про джерело
 //   README.md                           design-system/README.md — правила користування системою
-//   components/bundle.js                src/index.ts одним скриптом: window.GeoanalyticsUI, React береться з window.React
+//   components/bundle.js                src/index.ts і Recharts одним скриптом: window.GeoanalyticsUI, React береться з window.React
 //   components/bundle.css               src/styles/index.css, де змінні --ga-<назва> посилаються на токени сторінки
 //   components/index.d.ts               типи з dist/types (npm run build)
 //   components/<Назва>/README.md        docs/components/<Назва>.md
@@ -56,7 +56,7 @@ const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
 const indexExports = [...(await read("src/index.ts")).matchAll(/export \{([^}]*)\} from "\.\/([^"]+)";/g)];
 const sourceFiles = Object.fromEntries(
   components.map((c) => {
-    const from = indexExports.find((m) => m[1].split(",").some((n) => n.trim() === c.name))?.[2];
+    const from = indexExports.find((m) => m[1].split(",").some((n) => n.trim().replace(/^type /, "") === c.name))?.[2];
     return [c.name, from ? `src/${from}.tsx` : c.story];
   }),
 );
@@ -132,7 +132,12 @@ const reactGlobals = {
   setup(b) {
     b.onResolve({ filter: /^react(-dom)?(\/client)?$/ }, (a) => ({ path: a.path.replace("/client", ""), namespace: "global" }));
     b.onResolve({ filter: /^react\/jsx-(dev-)?runtime$/ }, () => ({ path: "jsx", namespace: "global" }));
+    // Recharts бере з react-is лише isFragment. Пакет react-is має збігатися з версією React, а React тут дає сторінка,
+    // тож перевірка робиться через її ж React.Fragment. Інший імпорт із react-is зупинить збірку: такого експорту тут немає.
+    b.onResolve({ filter: /^react-is$/ }, () => ({ path: "react-is", namespace: "global" }));
     b.onLoad({ filter: /.*/, namespace: "global" }, (a) => {
+      if (a.path === "react-is")
+        return { contents: "export const isFragment = (o) => typeof o === 'object' && o !== null && o.type === window.React.Fragment;" };
       if (a.path === "react") return { contents: "module.exports = window.React;" };
       if (a.path === "react-dom") return { contents: "module.exports = window.ReactDOM;" };
       return {
@@ -152,9 +157,12 @@ exports.jsxDEV = (type, props, key) => el(type, props, key, Array.isArray(props 
   },
 };
 const common = { bundle: true, write: false, format: "iife", jsx: "automatic", target: "es2020", legalComments: "none", logLevel: "warning", define: { "process.env.NODE_ENV": '"production"' } };
+// Діаграми складаються з примітивів Recharts, а на сторінці дизайн-системи немає npm: Recharts їде в тому ж скрипті
+// як GeoanalyticsUI.Recharts.
+await write(join(TMP, "bundle-entry.ts"), `export * from ${JSON.stringify(resolve("src/index.ts"))};\nexport * as Recharts from "recharts";\n`);
 const lib = await esbuild({
   ...common,
-  entryPoints: ["src/index.ts"],
+  entryPoints: [join(TMP, "bundle-entry.ts")],
   globalName: "__ga",
   minify: true,
   plugins: [reactGlobals],
@@ -184,12 +192,16 @@ await write(
 );
 
 // ----------------------------------------------------------- картки компонентів
-// Імпорти бібліотеки в stories стають window.GeoanalyticsUI; значки lucide-react вбудовуються в картку.
+// Імпорти бібліотеки в stories стають window.GeoanalyticsUI, імпорти recharts — GeoanalyticsUI.Recharts;
+// значки lucide-react вбудовуються в картку.
 const libraryGlobal = {
   name: "library-global",
   setup(b) {
     b.onResolve({ filter: /^\.\.\/index$/ }, () => ({ path: "library", namespace: "library" }));
-    b.onLoad({ filter: /.*/, namespace: "library" }, () => ({ contents: `module.exports = window.${NAMESPACE};` }));
+    b.onResolve({ filter: /^recharts$/ }, () => ({ path: "recharts", namespace: "library" }));
+    b.onLoad({ filter: /.*/, namespace: "library" }, (a) => ({
+      contents: a.path === "recharts" ? `module.exports = window.${NAMESPACE}.Recharts;` : `module.exports = window.${NAMESPACE};`,
+    }));
   },
 };
 // Параметри картки — у stories: export default { …, parameters: { preview: { layout, itemWidth, height, width } } }.

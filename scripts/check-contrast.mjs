@@ -33,6 +33,8 @@ for (const s of surfaces) {
 for (const s of ["surface-panel", "surface-raised"]) {
   checks.push(["chart-axis", s, 4.5], ["chart-bar", s, 3], ["chart-bar-selected", s, 3], ["chart-reference", s, 3]);
 }
+// Серії діаграм shadcn Chart: --chart-1…4 (map-cat-1…4) і «Інше» (map-cat-8) як лінії й сектори на картці чи панелі.
+for (const s of ["surface-panel", "surface-raised"]) for (const n of [1, 2, 3, 4, 8]) checks.push([`map-cat-${n}`, s, 3]);
 checks.push(["text-primary", "surface-selected", 4.5]);
 for (const i of ["primary", "success", "danger"]) for (const st of ["rest", "hover", "active"]) checks.push(["text-on-intent", `intent-${i}-${st}`, 4.5]);
 for (const st of ["rest", "hover", "active"]) checks.push(["text-on-warning", `intent-warning-${st}`, 4.5]);

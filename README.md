@@ -3,7 +3,7 @@
 Токени, React-компоненти й стилі Leaflet для вебзастосунку геопросторової аналітики, на основі якого ухвалюють бізнес-рішення. Інтерфейс стриманий і щільний: колір лише для даних і статусів, поруч із кожним числом видно джерело й дату.
 
 - **Токени:** DTCG-файли в `tokens/` → Style Dictionary → CSS-змінні `--ga-*`, TypeScript-об'єкт і файл для дизайн-системи Claude.
-- **Компоненти:** 30 компонентів: базові — код shadcn/ui (Radix + Tailwind v4) з нашими розмірами й кольорами, решта — власні для геоаналітики. Кольори лише з токенів.
+- **Компоненти:** 32 компоненти: базові — код shadcn/ui (Radix + Tailwind v4) з нашими розмірами й кольорами, решта — власні для геоаналітики. Кольори лише з токенів.
 - **Карта:** стилі й помічники для Leaflet: хороплета класами CSS, штрихування «Немає даних», порядок шарів.
 - **Демо:** екран «Огляд області» на умовних територіях.
 
@@ -102,7 +102,7 @@ applyTheme("dark"); // атрибут data-theme на <html>
 
 | Група | Компоненти |
 | --- | --- |
-| Основні (shadcn/ui) | Button, Input, Label, Field, Select, Checkbox, Switch, Tabs, Breadcrumb, Tooltip, Slider, Separator; власний IconButton поверх Button і Tooltip |
+| Основні (shadcn/ui) | Button, Input, Label, Field, Select, Checkbox, Switch, Tabs, Breadcrumb, Tooltip, Slider, Separator, Card, ChartContainer (+ ChartTooltip, ChartLegend); власний IconButton поверх Button і Tooltip |
 | Дані | StatusBadge (+ StatusSymbol), DataQualityBadge, SourceFootnote, KpiCard, AttributeTable, EmptyState, TooltipValues |
 | Карта | MapLegend, LayerListItem, MapControls (+ BasemapSwitcher, ScaleBar), IndicatorPicker, TimeSlider |
 | Оболонка | AppShell, SidePanel, FilterChip, CompareTray (+ CompareNumber), ThemeSwitcher |
@@ -123,10 +123,37 @@ applyTheme("dark"); // атрибут data-theme на <html>
 | Підказка | темна плашка зі стрілкою | світла плашка з рамкою, затримка 300 мс |
 | Список Select | поверх поля | під полем від лівого краю; шар `z-overlay`, щоб бути над картою |
 | Refs | React 19 (ref як проп) | `forwardRef`, працює на React 18 і 19 |
+| Картка | кут 12 px, відступи 24 px, тінь | кут `radius-md`, відступи 16 px, без тіні |
+| Діаграми | кольори серій `--chart-1…5`, підписи осей сірі за замовчуванням Recharts | серії з ColorBrewer (`--chart-1…4` = `map-cat-1…4`), осі, сітка й лінії-орієнтири з токенів `chart-*`, числа у форматі uk-UA |
 
 **Додати ще один компонент shadcn** (Dialog, Popover, DropdownMenu, Table…): `npx shadcn@latest add <назва>`. Він одразу візьме наші кольори, радіуси й кнопки, бо стандартні змінні shadcn (`--color-background`, `--color-primary`, `--color-chart-1`, `--color-sidebar`…) прив'язані до токенів у `src/styles/index.css`, а `tw-animate-css` уже підключено. Після цього підженіть файл під систему (перелік — у [CLAUDE.md](CLAUDE.md)): `forwardRef`, шар `z-overlay` замість `z-50`, висоти й текст із токенів, відносні імпорти, story й правила.
 
 Код shadcn копіюється в репозиторій і сам не оновлюється. Щоб підтягнути зміни з оригіналу, порівняйте файл із поточною версією в [shadcn-ui/ui](https://github.com/shadcn-ui/ui) (`apps/v4/registry/new-york-v4/ui/`) і перенесіть потрібне, зберігши відмінності з коментаря на початку файлу. Поточний код узято з коміту `c666d3c` (8 грудня 2026).
+
+### Діаграми
+
+`ChartContainer`, `ChartTooltip` і `ChartLegend` — це компонент Chart із shadcn/ui на [Recharts](https://recharts.org) 3.8.0. Діаграму складають із примітивів Recharts усередині контейнера:
+
+```tsx
+import { Bar, BarChart, CartesianGrid, XAxis } from "recharts";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "geoanalytics-ui";
+
+const config = { coverage: { label: "Покриття, %", color: "var(--ga-chart-bar)" } } satisfies ChartConfig;
+
+<ChartContainer config={config} className="aspect-auto h-44 w-full">
+  <BarChart accessibilityLayer data={rows}>
+    <CartesianGrid vertical={false} />
+    <XAxis dataKey="year" tickLine={false} axisLine={false} />
+    <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+    <Bar dataKey="coverage" fill="var(--color-coverage)" radius={2} isAnimationActive={false} />
+  </BarChart>
+</ChartContainer>
+```
+
+- Приклади з документації shadcn працюють без змін: `color: "var(--chart-1)"` бере категоріальний колір даних.
+- Готові приклади: стовпчики, рейтинг із вибраною територією й медіаною, лінії порівняння, складені площі, кільцева діаграма — у `src/stories/ChartContainer.stories.tsx`; правила — у `docs/components/ChartContainer.md`.
+- `recharts` встановлюється разом із бібліотекою. На React 18 додайте в застосунок `react-is` тієї ж версії, що й React: цього вимагає Recharts.
+- Легенда переноситься на новий рядок у вузьких панелях: `ChartLegend` перевимірює її після зміни ширини.
 
 ## Дизайн-система в Claude
 
@@ -136,7 +163,7 @@ applyTheme("dark"); // атрибут data-theme на <html>
 | --- | --- |
 | `tokens.json` | `design-system/tokens.json`: дві теми, світла й темна |
 | `README.md` | `design-system/README.md` — правила користування системою для того, хто з неї будує |
-| `components/bundle.js`, `bundle.css`, `index.d.ts` | `src/index.ts` одним скриптом (`window.GeoanalyticsUI`, React 18 зі сторінки), стилі й типи |
+| `components/bundle.js`, `bundle.css`, `index.d.ts` | `src/index.ts` і Recharts одним скриптом (`window.GeoanalyticsUI`, примітиви діаграм у `GeoanalyticsUI.Recharts`, React 18 зі сторінки), стилі й типи |
 | `components/<Назва>/preview.html` | `src/stories/<Назва>.stories.tsx`: кожна story — приклад на картці |
 | `components/<Назва>/README.md` | `docs/components/<Назва>.md` |
 | `components/Cover/preview.html` | `design-system/cover.html` — обкладинка |

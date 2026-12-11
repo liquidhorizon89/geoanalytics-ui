@@ -44,6 +44,7 @@ export {
 export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "./components/ui/tooltip";
 export { Slider } from "./components/ui/slider";
 export { Separator } from "./components/ui/separator";
+export { Card, CardHeader, CardFooter, CardTitle, CardAction, CardDescription, CardContent } from "./components/ui/card";
 
 // Дані
 export { StatusBadge, StatusSymbol, STATUS_LABELS, type Status, type StatusBadgeProps } from "./components/data/status";
@@ -53,6 +54,16 @@ export { KpiCard, type KpiCardProps } from "./components/data/kpi-card";
 export { AttributeTable, type AttributeTableProps, type AttributeColumn } from "./components/data/attribute-table";
 export { EmptyState, type EmptyStateProps, type EmptyStateVariant } from "./components/data/empty-state";
 export { TooltipValues, type TooltipValue } from "./components/data/tooltip-values";
+// Діаграми: shadcn/ui Chart на Recharts. Примітиви (BarChart, Line, XAxis…) імпортуйте з "recharts".
+export {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartLegend,
+  ChartLegendContent,
+  ChartStyle,
+  type ChartConfig,
+} from "./components/ui/chart";
 
 // Карта
 export { MapLegend, type MapLegendProps } from "./components/map/map-legend";

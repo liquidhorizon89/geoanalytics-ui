@@ -22,8 +22,9 @@ for (const root of ROOTS) {
     if (isGenerated(file.split("\\").join("/"))) continue;
     const lines = (await readFile(file, "utf8")).split("\n");
     lines.forEach((line, i) => {
-      // Посилання на якір SVG url(#ga-nodata) — не колір.
-      const cleaned = line.replace(/url\(#[\w-]+\)/g, "");
+      // Посилання на якір SVG url(#ga-nodata) — не колір. Селектори атрибутів [stroke='#ccc'] у chart.tsx шукають
+      // кольори Recharts за замовчуванням, щоб замінити їх токенами.
+      const cleaned = line.replace(/url\(#[\w-]+\)/g, "").replace(/\[(?:stroke|fill)='#[0-9a-fA-F]{3,8}'\]/g, "");
       for (const m of cleaned.matchAll(PATTERN)) {
         problems++;
         console.log(`${file}:${i + 1}  ${m[0]}  → використайте токен var(--ga-…) або клас Tailwind`);

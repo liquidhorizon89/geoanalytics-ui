@@ -12,7 +12,7 @@
 
 ## Код компонентів
 
-- **shadcn/ui** — файли `src/components/ui/` (button, input, label, field, select, checkbox, switch, tabs, tooltip, slider, breadcrumb, separator) походять із реєстру new-york-v4 репозиторію shadcn-ui/ui (коміт `c666d3c`) і змінені: `forwardRef`, розміри, кольори й стани з токенів цієї системи. MIT License:
+- **shadcn/ui** — файли `src/components/ui/` (button, input, label, field, select, checkbox, switch, tabs, tooltip, slider, breadcrumb, separator, card, chart) походять із реєстру new-york-v4 репозиторію shadcn-ui/ui (коміт `c666d3c`) і змінені: `forwardRef`, розміри, кольори й стани з токенів цієї системи. MIT License:
 
   Copyright (c) 2023 shadcn
 
@@ -24,6 +24,6 @@
 
 ## Залежності
 
-Leaflet (BSD-2-Clause), React (MIT), Radix UI (пакет `radix-ui`, MIT), tw-animate-css (MIT), lucide-react (ISC), class-variance-authority (Apache-2.0), clsx (MIT), tailwind-merge (MIT), Tailwind CSS (MIT), Style Dictionary (Apache-2.0).
+Leaflet (BSD-2-Clause), React (MIT), Radix UI (пакет `radix-ui`, MIT), Recharts 3.8.0 (MIT, Copyright (c) 2015-present recharts; діаграми), tw-animate-css (MIT), lucide-react (ISC), class-variance-authority (Apache-2.0), clsx (MIT), tailwind-merge (MIT), Tailwind CSS (MIT), Style Dictionary (Apache-2.0).
 
 Шрифти Inter і IBM Plex Mono — SIL Open Font License 1.1, підключаються з Google Fonts.

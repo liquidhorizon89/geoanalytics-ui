@@ -162,6 +162,14 @@
   ::file-selector-button {
     border-color: var(--ga-border-default);
   }
+  /* Змінні серій shadcn Chart: color: "var(--chart-1)" у конфігу діаграми. Це категоріальні кольори даних. */
+  :root {
+    --chart-1: var(--ga-map-cat-1);
+    --chart-2: var(--ga-map-cat-2);
+    --chart-3: var(--ga-map-cat-3);
+    --chart-4: var(--ga-map-cat-4);
+    --chart-5: var(--ga-map-cat-5);
+  }
   html {
     background: var(--ga-surface-canvas);
     color: var(--ga-text-primary);

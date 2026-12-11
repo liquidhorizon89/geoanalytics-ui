@@ -3,7 +3,7 @@
 ## Як користуватися
 
 - Беріть кольори, відступи й радіуси лише з токенів: `var(--surface-panel)`, `var(--space-4)`. Не вписуйте hex, rgb чи власні відтінки.
-- Будуйте екран із компонентів `window.GeoanalyticsUI` (React 18): спершу шукайте готовий (`KpiCard`, `MapLegend`, `AttributeTable`), потім складайте з базових (`Button`, `Field`, `Select`). Базові компоненти — це shadcn/ui з тим самим API: `<Button variant="outline">`, `<Select><SelectTrigger>…`.
+- Будуйте екран із компонентів `window.GeoanalyticsUI` (React 18): спершу шукайте готовий (`KpiCard`, `MapLegend`, `AttributeTable`), потім складайте з базових (`Button`, `Field`, `Select`, `Card`, `ChartContainer`). Базові компоненти — це shadcn/ui з тим самим API: `<Button variant="outline">`, `<Select><SelectTrigger>…`.
 - У коді бібліотеки ті самі токени мають префікс: `--ga-surface-panel`, `--ga-space-4`. Стилі компонентів уже прив'язують `--ga-<назва>` до `--<назва>`.
 - Мова інтерфейсу — українська.
 
@@ -46,6 +46,8 @@
 - Підкладка тиха, лише сірі: `map-land`, `map-water`, `map-roads`; підписи — `map-labels` з ореолом `map-label-halo`. Для хороплети найчистіше без підкладки.
 - Легенда (`MapLegend`) показує назву, одиницю, класи, «Немає даних», метод класифікації й джерело.
 - У діаграмах основна серія — `chart-bar`, контекстні серії — `chart-bar-muted`, вибрана територія — `chart-bar-selected`; осі й підписи — `chart-axis`, сітка — `chart-grid`, медіана чи ціль — пунктир `chart-reference`.
+- Діаграми будуйте з `ChartContainer` і примітивів Recharts (`GeoanalyticsUI.Recharts`: `BarChart`, `LineChart`, `AreaChart`, `PieChart`) у `Card` із `SourceFootnote`. Одна серія — `var(--chart-bar)`; кілька серій — `map-cat-1`…`map-cat-4`, не більше чотирьох, решта йде в «Інше» кольором `map-cat-8`.
+- Стовпчики починайте від нуля, лінії й площі малюйте прямими, кільцеву діаграму беріть лише для часток одного цілого. Радарних і радіальних діаграм немає. Анімацію серій вимикайте: `isAnimationActive={false}`.
 - Порівнюйте до 4 територій на спільній шкалі, з номерами 1–4 (`CompareTray`).
 
 ## Типографіка
