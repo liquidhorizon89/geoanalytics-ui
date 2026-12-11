@@ -17,6 +17,12 @@ npm run typecheck
 npm run lint:colors  # жодних літеральних кольорів поза токенами
 ```
 
+## Демо на GitHub Pages
+
+Демо публікується автоматично при кожному push у `main` (`.github/workflows/deploy-pages.yml`): https://liquidhorizon89.github.io/geoanalytics-ui/
+
+Один раз увімкніть публікацію: **Settings → Pages → Build and deployment → Source: GitHub Actions**. Збірка також перевіряє контраст токенів і відсутність літеральних кольорів.
+
 ## Підключення в застосунку
 
 ```tsx
