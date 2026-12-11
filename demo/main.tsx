@@ -31,7 +31,7 @@ import {
 } from "../src";
 import { classLabels, quantileBreaks } from "../src/leaflet";
 import { INDICATORS, PERIODS, rowsFor, type HromadaRow } from "./data";
-import { MapView } from "./map-view";
+import { BASEMAP_KEY, MapView } from "./map-view";
 import { StripPlot } from "./strip-plot";
 
 const fmt = (n: number | null | undefined, digits = 0) =>
@@ -248,7 +248,9 @@ function App() {
         onHover={setHoveredId}
       />
       <div className="pointer-events-none absolute inset-0 z-panel">
-        <BasemapSwitcher className="pointer-events-auto absolute right-3 top-3" value={basemap} onChange={setBasemap} />
+        {BASEMAP_KEY && (
+          <BasemapSwitcher className="pointer-events-auto absolute right-3 top-3" value={basemap} onChange={setBasemap} />
+        )}
         {compareIds.length > 0 && (
           <CompareTray
             className="pointer-events-auto absolute left-1/2 top-3 -translate-x-1/2"

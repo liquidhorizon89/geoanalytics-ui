@@ -12,9 +12,16 @@ import {
 import type { Basemap } from "../src";
 import { HROMADAS, type HromadaRow } from "./data";
 
+// Ключ CARTO Basemaps (carto.com/basemaps/apikey) приходить зі змінної середовища під час збірки.
+// Без ключа CARTO малює водяний знак, тож тоді лишається тільки «Без підкладки».
+export const BASEMAP_KEY = import.meta.env.VITE_CARTO_BASEMAP_KEY ?? "";
+
+const tileUrl = (style: string) =>
+  `https://basemaps.cartocdn.com/rastertiles/${style}/{z}/{x}/{y}.png?key=${encodeURIComponent(BASEMAP_KEY)}`;
+
 const TILES: Record<Exclude<Basemap, "none">, string> = {
-  light: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-  dark: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+  light: tileUrl("light_all"),
+  dark: tileUrl("dark_all"),
 };
 
 function Panes() {
@@ -113,11 +120,10 @@ export function MapView(props: MapViewProps) {
       attributionControl
     >
       <Panes />
-      {props.basemap !== "none" && (
+      {props.basemap !== "none" && BASEMAP_KEY && (
         <TileLayer
           key={props.basemap}
           url={TILES[props.basemap]}
-          subdomains="abcd"
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
         />
       )}

@@ -4,3 +4,8 @@ dist-demo/
 *.log
 .DS_Store
 .vite/
+
+# Локальні ключі (VITE_CARTO_BASEMAP_KEY тощо) — ніколи не комітьте
+.env
+.env.*
+!.env.example

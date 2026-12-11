@@ -23,6 +23,8 @@ npm run lint:colors  # жодних літеральних кольорів по
 
 Один раз увімкніть публікацію: **Settings → Pages → Build and deployment → Source: GitHub Actions**. Збірка також перевіряє контраст токенів і відсутність літеральних кольорів.
 
+**Підкладка CARTO.** Растрові тайли CARTO потребують безкоштовного ключа (carto.com/basemaps/apikey). Додайте його як секрет репозиторію `CARTO_BASEMAP_KEY` (Settings → Secrets and variables → Actions), а для локальної роботи — у `.env.local` (зразок у `.env.example`). Без ключа демо працює без підкладки. Ключ видно в адресах тайлів у браузері — це нормально для ключа підкладки; не комітьте його в репозиторій.
+
 ## Підключення в застосунку
 
 ```tsx
@@ -74,7 +76,7 @@ document.documentElement.dataset.theme = "light"; // або "dark" — лише 
 - **«Немає даних»:** `installNodataPattern(map)` після додавання першого векторного шару.
 - **Порядок шарів:** `createMapPanes(map)` → панелі `choropleth` → `boundaries` → `labels` → `selection`.
 - **Контроли:** рідні контроли Leaflet уже стилізовані токенами; `BasemapSwitcher` — з бібліотеки. Контроли Leaflet мають z-index 1000, тож `AppShell` ізолює область карти.
-- **Підкладка:** для хороплет найчистіше без підкладки. Демо вміє CARTO light/dark — перевірте умови використання й атрибуцію постачальника тайлів.
+- **Підкладка:** для хороплет найчистіше без підкладки. Демо вміє CARTO Positron і Dark Matter з ключем `VITE_CARTO_BASEMAP_KEY`; перевірте умови CARTO Basemaps для свого використання.
 
 ## Компоненти
 
