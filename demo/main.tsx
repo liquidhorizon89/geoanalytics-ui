@@ -27,10 +27,14 @@ import {
   TabsList,
   TabsTrigger,
   TimeSlider,
+  ScaleSetSwitcher,
   applyAppearance,
+  PALETTES,
+  SCALE_SETS,
   type AttributeColumn,
   type Basemap,
   type Palette,
+  type ScaleSet,
   type Theme,
 } from "../src";
 import { classLabels, quantileBreaks } from "../src/leaflet";
@@ -48,18 +52,20 @@ const median = (xs: number[]) => {
 
 const SOURCE = { source: "Демо-дані", date: "31.03.2026", coverage: "92% громад" };
 
-// Палітра й тема живуть в URL (?palette=carbon&theme=dark), щоб посилання відкривалося так само.
-function initialAppearance(): { palette: Palette; theme: Theme } {
+// Палітра, тема й шкали живуть в URL (?palette=astro&theme=dark&scales=colorbrewer), щоб посилання відкривалося так само.
+function initialAppearance(): { palette: Palette; theme: Theme; scales: ScaleSet } {
   const q = new URLSearchParams(window.location.search);
   return {
-    palette: q.get("palette") === "carbon" ? "carbon" : "blueprint",
+    palette: PALETTES.find((p) => p === q.get("palette")) ?? "blueprint",
     theme: q.get("theme") === "dark" ? "dark" : "light",
+    scales: SCALE_SETS.find((s) => s === q.get("scales")) ?? "carto",
   };
 }
 
 function App() {
   const [palette, setPalette] = useState<Palette>(() => initialAppearance().palette);
   const [theme, setTheme] = useState<Theme>(() => initialAppearance().theme);
+  const [scales, setScales] = useState<ScaleSet>(() => initialAppearance().scales);
   const [indicatorId, setIndicatorId] = useState("coverage");
   const [period, setPeriod] = useState(PERIODS.length - 1);
   const [selectedId, setSelectedId] = useState<string | null>("H12");
@@ -85,14 +91,16 @@ function App() {
   const selected = allRows.find((r) => r.id === selectedId) ?? null;
 
   useEffect(() => {
-    applyAppearance({ palette, theme });
+    applyAppearance({ palette, theme, scales });
     const url = new URL(window.location.href);
     if (palette === "blueprint") url.searchParams.delete("palette");
     else url.searchParams.set("palette", palette);
     if (theme === "light") url.searchParams.delete("theme");
     else url.searchParams.set("theme", theme);
+    if (scales === "carto") url.searchParams.delete("scales");
+    else url.searchParams.set("scales", scales);
     window.history.replaceState(null, "", url);
-  }, [palette, theme]);
+  }, [palette, theme, scales]);
   const toggleTheme = () => setTheme((t) => (t === "light" ? "dark" : "light"));
   const addCompare = (id: string) =>
     setCompareIds((ids) => (ids.includes(id) ? ids : ids.length >= 4 ? ids : [...ids, id]));
@@ -146,6 +154,7 @@ function App() {
             </section>
             <section className="flex flex-col gap-1">
               <h3 className="type-label text-fg-secondary">Шари</h3>
+              <ScaleSetSwitcher value={scales} onChange={setScales} className="mb-1 self-start" />
               <LayerListItem
                 name={indicator.name}
                 description="Громади"

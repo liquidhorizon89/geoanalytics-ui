@@ -1,29 +1,33 @@
 import { cn } from "../../lib/cn";
-import type { Palette, Theme } from "../../tokens/tokens";
+import { PALETTES, SCALE_SETS, type Palette, type ScaleSet, type Theme } from "../../tokens/tokens";
 
-export const PALETTE_LABELS: Record<Palette, string> = { blueprint: "Blueprint", carbon: "Carbon" };
+export const PALETTE_LABELS: Record<Palette, string> = { blueprint: "Blueprint", carbon: "Carbon", astro: "Astro" };
 export const THEME_LABELS: Record<Theme, string> = { light: "Світла", dark: "Темна" };
+export const SCALE_SET_LABELS: Record<ScaleSet, string> = { carto: "CARTOColors", colorbrewer: "ColorBrewer" };
 
 /**
- * Застосовує палітру й тему до всієї сторінки: атрибути data-palette і data-theme на <html>.
+ * Застосовує палітру, тему й набір шкал до всієї сторінки: атрибути data-palette, data-theme і data-scales на <html>.
  * Лише на <html>: стандартні змінні shadcn обчислюються на :root.
  */
-export function applyAppearance({ palette, theme }: { palette?: Palette; theme?: Theme }) {
+export function applyAppearance({ palette, theme, scales }: { palette?: Palette; theme?: Theme; scales?: ScaleSet }) {
   const root = document.documentElement;
   if (palette) {
     if (palette === "blueprint") delete root.dataset.palette;
     else root.dataset.palette = palette;
   }
   if (theme) root.dataset.theme = theme;
+  if (scales) {
+    if (scales === "carto") delete root.dataset.scales;
+    else root.dataset.scales = scales;
+  }
 }
 
-/** Поточні палітра й тема з атрибутів <html>. */
-export function readAppearance(): { palette: Palette; theme: Theme } {
+/** Поточні палітра, тема й набір шкал з атрибутів <html>. */
+export function readAppearance(): { palette: Palette; theme: Theme; scales: ScaleSet } {
   const root = document.documentElement;
-  return {
-    palette: root.dataset.palette === "carbon" ? "carbon" : "blueprint",
-    theme: root.dataset.theme === "dark" ? "dark" : "light",
-  };
+  const palette = PALETTES.find((p) => p === root.dataset.palette) ?? "blueprint";
+  const scales = SCALE_SETS.find((s) => s === root.dataset.scales) ?? "carto";
+  return { palette, theme: root.dataset.theme === "dark" ? "dark" : "light", scales };
 }
 
 interface SegmentedProps<T extends string> {
@@ -63,13 +67,13 @@ export interface PaletteSwitcherProps {
   className?: string;
 }
 
-/** Перемикач палітри кольорів інтерфейсу: Blueprint або Carbon. Шкали даних карти не змінюються. */
+/** Перемикач палітри кольорів інтерфейсу: Blueprint, Carbon або Astro. Шкали даних карти не змінюються. */
 export function PaletteSwitcher({ value, onChange, className }: PaletteSwitcherProps) {
   return (
     <Segmented
       label="Палітра кольорів"
       value={value}
-      options={["blueprint", "carbon"] as const}
+      options={PALETTES}
       labels={PALETTE_LABELS}
       onChange={onChange}
       className={className}
@@ -91,6 +95,26 @@ export function ThemeSwitcher({ value, onChange, className }: ThemeSwitcherProps
       value={value}
       options={["light", "dark"] as const}
       labels={THEME_LABELS}
+      onChange={onChange}
+      className={className}
+    />
+  );
+}
+
+export interface ScaleSetSwitcherProps {
+  value: ScaleSet;
+  onChange: (scales: ScaleSet) => void;
+  className?: string;
+}
+
+/** Перемикач набору шкал даних карти й діаграм: CARTOColors або ColorBrewer. Палітра інтерфейсу не змінюється. */
+export function ScaleSetSwitcher({ value, onChange, className }: ScaleSetSwitcherProps) {
+  return (
+    <Segmented
+      label="Шкали карти"
+      value={value}
+      options={SCALE_SETS}
+      labels={SCALE_SET_LABELS}
       onChange={onChange}
       className={className}
     />

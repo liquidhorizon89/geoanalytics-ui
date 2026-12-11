@@ -5,7 +5,7 @@
 ## Команди
 
 - `npm run tokens:build` — після будь-якої зміни в `tokens/`.
-- `npm run tokens:check` — контраст WCAG у всіх чотирьох комбінаціях (Blueprint/Carbon × світла/темна); має бути 0 failures.
+- `npm run tokens:check` — контраст WCAG у всіх комбінаціях (Blueprint/Carbon/Astro × світла/темна × шкали CARTOColors/ColorBrewer); має бути 0 failures.
 - `npm run lint:colors` — жодних літеральних кольорів поза згенерованими файлами.
 - `npm run typecheck`, `npm run build`, `npm run dev` (демо).
 
@@ -15,8 +15,9 @@
 
 - **Єдине джерело значень — `tokens/*.tokens.json` (DTCG).** Не редагуйте `src/styles/tokens-*.css`, `src/tokens/tokens.ts`, `design-system/tokens.json`: їх генерує `npm run tokens:build`.
 - **Жодних hex/rgb/hsl/oklch у компонентах, CSS і стилях карти.** Кольори — класи Tailwind з `src/styles/index.css` (`bg-panel`, `text-fg-secondary`, `border-line`…) або `var(--ga-…)`.
-- **Новий колір = новий токен** з `$description` (для чого він), заданий для обох палітр (Blueprint і Carbon, `tokens/palettes/carbon/`) у світлій і темній темах, з перевіркою контрасту. Шкали даних карти спільні для палітр.
-- **Палітра й тема — лише атрибути на `<html>`** (`data-palette`, `data-theme`) через `applyAppearance()`; не ставте їх на вкладені елементи.
+- **Новий колір = новий токен** з `$description` (для чого він), заданий для всіх палітр (Blueprint, `tokens/palettes/carbon/`, `tokens/palettes/astro/`) у світлій і темній темах, з перевіркою контрасту.
+- **Шкали даних** (`map-seq-*`, `map-div-change-*` крім середини, `map-cat-*`, `chart-bar*`) задає набір шкал, а не палітра: CARTOColors у `tokens/semantic/` і `tokens/themes/dark/`, ColorBrewer у `tokens/scales/colorbrewer/`. Новий токен шкали додайте в обидва набори; збірка зупиниться, якщо ColorBrewer його не задає.
+- **Палітра, тема й шкали — лише атрибути на `<html>`** (`data-palette`, `data-theme`, `data-scales`) через `applyAppearance()`; не ставте їх на вкладені елементи.
 - **Текст — утиліти `type-*`** (`type-body`, `type-kpi`…). Не поєднуйте їх з `font-*` чи `text-[size]`.
 - **Leaflet, SVG-шари:** клас через `choroplethStyle()` / `className`, колір через CSS `var(--ga-map-…)`. **Canvas-шари:** лише `choroplethCanvasStyle()` з кольорами з `tokens.ts`.
 - **Порядок шарів:** панелі з `createMapPanes()`: choropleth → boundaries → labels → selection. Оверлеї над картою — `z-panel` і вище; контроли Leaflet мають z-index 1000.

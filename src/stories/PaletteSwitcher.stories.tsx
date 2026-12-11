@@ -5,3 +5,5 @@ export default { title: "Оболонка/PaletteSwitcher", component: PaletteSw
 export const Default = { args: { value: "blueprint", onChange: () => {} } };
 
 export const Carbon = { args: { value: "carbon", onChange: () => {} } };
+
+export const Astro = { args: { value: "astro", onChange: () => {} } };

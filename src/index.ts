@@ -42,14 +42,31 @@ export { CompareTray, CompareNumber, type CompareTrayProps, type CompareItem } f
 export {
   PaletteSwitcher,
   ThemeSwitcher,
+  ScaleSetSwitcher,
   applyAppearance,
   readAppearance,
   PALETTE_LABELS,
   THEME_LABELS,
+  SCALE_SET_LABELS,
   type PaletteSwitcherProps,
   type ThemeSwitcherProps,
+  type ScaleSetSwitcherProps,
 } from "./components/shell/appearance";
 
 // Токени й утиліти
-export { palettes, colors, sizes, color, mapScale, PALETTES, THEMES, type Palette, type Theme, type ColorToken } from "./tokens/tokens";
+export {
+  palettes,
+  scaleSets,
+  colors,
+  sizes,
+  color,
+  mapScale,
+  PALETTES,
+  THEMES,
+  SCALE_SETS,
+  type Palette,
+  type Theme,
+  type ScaleSet,
+  type ColorToken,
+} from "./tokens/tokens";
 export { cn } from "./lib/cn";

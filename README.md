@@ -34,23 +34,36 @@ import { AppShell, KpiCard, MapLegend } from "geoanalytics-ui";
 import { choroplethStyle, classIndex, quantileBreaks, installNodataPattern } from "geoanalytics-ui/leaflet";
 
 import { applyAppearance } from "geoanalytics-ui";
-applyAppearance({ palette: "carbon", theme: "dark" }); // атрибути data-palette і data-theme на <html>
+applyAppearance({ palette: "carbon", theme: "dark", scales: "colorbrewer" }); // атрибути data-palette, data-theme, data-scales на <html>
 ```
 
-## Палітри: Blueprint і Carbon
+## Палітри й шкали
 
-Кольори інтерфейсу можна перемикати між двома палітрами, кожна у світлій і темній темі:
+Вигляд задають три незалежні вибори, кожен — атрибут на `<html>` (через `applyAppearance()`):
 
-| Палітра | Світла | Темна | Звідки значення |
-| --- | --- | --- | --- |
-| Blueprint (за замовчуванням) | `<html>` без атрибутів | `data-theme="dark"` | `@blueprintjs/colors` 5.1.16 |
-| Carbon | `data-palette="carbon"` | `data-palette="carbon" data-theme="dark"` | `@carbon/colors` 11.63.0, теми g10 і g100 з `@carbon/themes` 11.87.0 |
+**Палітра інтерфейсу** (`data-palette`) — фони, текст, межі, кнопки, статуси й нейтральні кольори карти:
 
-- Палітра змінює фони, текст, межі, кнопки, статуси й нейтральні кольори карти (підкладка, межі, підписи, графіки).
-- Шкали даних карти (CARTOColors, ColorBrewer) однакові в обох палітрах, щоб карти лишалися порівнянними.
-- Перемикачі: `PaletteSwitcher`, `ThemeSwitcher`, функція `applyAppearance()`. У демо вибір зберігається в URL: `?palette=carbon&theme=dark`.
-- Кольори Carbon у токенах трохи скориговані там, де оригінал не проходить контраст на наших фонах: посилання світлої теми — `blue70`, статуси «Серйозно» й «Увага» у світлій темі — `orange60` і `yellow60`.
-- Перевірка контрасту проходить усі чотири комбінації.
+| Палітра | Атрибут | Звідки значення |
+| --- | --- | --- |
+| Blueprint (за замовчуванням) | — | `@blueprintjs/colors` 5.1.16 |
+| Carbon | `data-palette="carbon"` | `@carbon/colors` 11.63.0, теми g10 і g100 з `@carbon/themes` 11.87.0 |
+| Astro UXDS | `data-palette="astro"` | `@astrouxds/tokens` 1.14.0: темна тема Astro (основна) і light-theme |
+
+**Тема** (`data-theme="dark"`) — світла або темна, для будь-якої палітри.
+
+**Набір шкал даних** (`data-scales`) — кольори даних на карті й у діаграмах, незалежно від палітри:
+
+| Шкала | CARTOColors (за замовчуванням) | ColorBrewer (`data-scales="colorbrewer"`) |
+| --- | --- | --- |
+| Основна послідовна | Teal | YlGnBu |
+| Потреба або ризик | BurgYl | YlOrRd |
+| Карта зміни | Earth | PuOr |
+| Категорії | Safe | Dark2 (світла), Set2 (темна) |
+
+- Перемикачі: `PaletteSwitcher`, `ThemeSwitcher`, `ScaleSetSwitcher`. У демо вибір зберігається в URL: `?palette=astro&theme=dark&scales=colorbrewer`.
+- Нейтральна середина карти зміни належить палітрі й темі, а не набору шкал.
+- Де оригінальні кольори не проходять контраст на наших фонах, взято сусідній крок того ж відтінку, і це описано в `$description` токена. Carbon: посилання світлої теми — `blue70`, статуси «Серйозно» й «Увага» у світлій темі — `orange60` і `yellow60`. Astro: статуси світлої теми на кілька кроків темніші за офіційні (яскраві статуси Astro розраховані на темний фон).
+- Перевірка контрасту проходить усі шість комбінацій палітра × тема з обома наборами шкал.
 
 Якщо застосунок сам використовує Tailwind, імпортуйте `src/styles/index.css` у свій CSS і додайте свої файли: `@source "../app";`.
 
@@ -69,21 +82,22 @@ applyAppearance({ palette: "carbon", theme: "dark" }); // атрибути data-
 
 | Файл | Що всередині |
 | --- | --- |
-| `tokens/primitives/color.tokens.json` | Палітра Blueprint і шкали CARTOColors / ColorBrewer |
+| `tokens/primitives/color.tokens.json` | Палітри Blueprint, Carbon, Astro і шкали CARTOColors / ColorBrewer |
 | `tokens/semantic/ui.tokens.json` | Фони, текст, межі, фокус, інтенти, статуси, якість |
 | `tokens/semantic/map.tokens.json` | Підкладка, межі, шкали даних, «Немає даних», стани карти, графіки |
 | `tokens/themes/dark/*.tokens.json` | Перевизначення для темної теми |
-| `tokens/palettes/carbon/light.tokens.json`, `dark.tokens.json` | Палітра Carbon: перевизначення кольорів для світлої й темної тем |
+| `tokens/palettes/carbon/`, `tokens/palettes/astro/` (`light`, `dark`) | Палітри Carbon і Astro: перевизначення кольорів інтерфейсу для світлої й темної тем |
+| `tokens/scales/colorbrewer/` (`light`, `dark`) | Набір шкал ColorBrewer: усі токени шкал даних |
 | `tokens/size.tokens.json` | Відступи, радіуси, лінії, прозорість якості, висоти, шари, брейкпоінти, рух, тіні |
 | `tokens/typography.tokens.json` | Шрифти й 10 текстових стилів |
 
 `npm run tokens:build` генерує:
 
-- `src/styles/tokens-light.css`, `tokens-dark.css`, `tokens-carbon-light.css`, `tokens-carbon-dark.css` — змінні `--ga-<назва>` для чотирьох комбінацій;
+- `src/styles/tokens-*.css` — змінні `--ga-<назва>`: базові (`light`, `dark`), палітри (`carbon-*`, `astro-*`) і набори шкал (`scales-colorbrewer-*`);
 - `src/tokens/tokens.ts` — кольори як рядки для Leaflet Canvas, PNG-експорту й тестів;
 - `design-system/tokens.json` — той самий набір у форматі сторінки дизайн-системи Claude.
 
-**Щоб змінити колір:** правте лише `tokens/*.tokens.json`, потім `npm run tokens:build` і `npm run tokens:check` (контраст WCAG у всіх чотирьох комбінаціях: текст ≥ 4.5:1, межі полів, фокус, статуси й графіки ≥ 3:1).
+**Щоб змінити колір:** правте лише `tokens/*.tokens.json`, потім `npm run tokens:build` і `npm run tokens:check` (контраст WCAG у всіх комбінаціях палітра × тема × шкали: текст ≥ 4.5:1, межі полів, фокус, статуси й графіки ≥ 3:1).
 
 ## Карта (Leaflet)
 
@@ -112,10 +126,10 @@ applyAppearance({ palette: "carbon", theme: "dark" }); // атрибути data-
 
 Репозиторій готовий до синхронізації з дизайн-системою Claude:
 
-- **Токени:** `design-system/tokens.json` уже у форматі сторінки, з чотирма темами (Blueprint і Carbon, світла й темна) — переноситься без змін.
+- **Токени:** `design-system/tokens.json` уже у форматі сторінки, з шістьма темами (Blueprint, Carbon і Astro, світла й темна) і наборами шкал у `color.scales` — переноситься без змін.
 - **Компоненти:** вхід `src/index.ts` (PascalCase-експорти), стилі `dist/geoanalytics-ui.css` після `npm run build`, приклади в stories, правила в `docs/components/`.
 - **Як синхронізувати:** кнопкою синхронізації з GitHub на сторінці дизайн-системи або командою `/design-sync` у Claude Code. Живі прев'ю компонентів потребують збірки (Claude Code, з вашого дозволу на `npm install` і `npm run build`); прев'ю працюють на React 18, бібліотека це підтримує.
 
 ## Атрибуція
 
-Палітри й ліцензії — у [NOTICE.md](NOTICE.md). Кольори Carbon — IBM, Apache 2.0. This product includes color specifications and designs developed by Cynthia Brewer (http://colorbrewer.org/). CARTOColors by CARTO, CC-BY 4.0.
+Палітри й ліцензії — у [NOTICE.md](NOTICE.md). Кольори Carbon — IBM, Apache 2.0. Кольори Astro — Rocket Communications. This product includes color specifications and designs developed by Cynthia Brewer (http://colorbrewer.org/). CARTOColors by CARTO, CC-BY 4.0.

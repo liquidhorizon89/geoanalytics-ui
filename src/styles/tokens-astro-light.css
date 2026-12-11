@@ -1,0 +1,60 @@
+/**
+ * Astro UXDS · світла. Згенеровано з tokens/*.tokens.json командою npm run tokens:build.
+ * Не редагуйте вручну.
+ */
+
+[data-palette="astro"] {
+  --ga-map-land: #f5f6f9;
+  --ga-map-water: #cbdee9;
+  --ga-map-roads: #e0e5eb;
+  --ga-map-labels: #51555b;
+  --ga-map-label-halo: #ffffff;
+  --ga-map-boundary-oblast: #51555b;
+  --ga-map-boundary-raion: #a4abb6;
+  --ga-map-boundary-hromada: #ffffff;
+  --ga-map-div-change-0: #f7f7f7; /** Карта зміни: без змін. Нейтральна середина належить палітрі й темі, а не набору шкал (у темній темі темно-сіра). */
+  --ga-map-nodata: #e0e5eb;
+  --ga-map-hover: #292a2d;
+  --ga-map-selection: #000000;
+  --ga-chart-axis: #51555b;
+  --ga-chart-grid: #e0e5eb;
+  --ga-chart-reference: #292a2d;
+  --ga-chart-bar-muted: #abb3bf; /** Контекстні серії: інші громади, попередні періоди. */
+  --ga-surface-canvas: #eaeef4; /** Astro light: background-base-default. */
+  --ga-surface-panel: #ffffff; /** Astro light: background-surface-default. */
+  --ga-surface-raised: #ffffff;
+  --ga-surface-overlay: #ffffff;
+  --ga-surface-hover: #daeeff; /** Astro light: background-surface-hover. */
+  --ga-surface-selected: #cee9fc; /** Astro light: background-surface-selected. */
+  --ga-text-primary: #292a2d; /** Astro light: text-primary. */
+  --ga-text-secondary: #51555b; /** Astro light: text-secondary. */
+  --ga-text-disabled: rgba(41, 42, 45, 0.4); /** Astro: вимкнені елементи мають прозорість 40%. */
+  --ga-text-inverse: #ffffff;
+  --ga-text-on-intent: #ffffff;
+  --ga-text-on-warning: #292a2d;
+  --ga-text-link: #005a8f; /** Astro light: text-interactive-default. */
+  --ga-border-subtle: #e0e5eb;
+  --ga-border-default: #d4d8dd;
+  --ga-border-control: #7b8089; /** Astro light: text-placeholder / container-border. */
+  --ga-focus-ring: #b534ce; /** Astro light: border-focus-default. */
+  --ga-intent-primary-rest: #005a8f; /** Astro light: background-interactive-default. */
+  --ga-intent-primary-hover: #1c3f5e; /** Astro light: background-interactive-hover. */
+  --ga-intent-primary-active: #172635;
+  --ga-intent-success-rest: #007a33;
+  --ga-intent-success-hover: #005a00;
+  --ga-intent-success-active: #005a00;
+  --ga-intent-warning-rest: #fad800;
+  --ga-intent-warning-hover: #fce83a;
+  --ga-intent-warning-active: #c7ab00;
+  --ga-intent-danger-rest: #c8102e; /** Astro light: text-error. */
+  --ga-intent-danger-hover: #8b1703;
+  --ga-intent-danger-active: #661102;
+  --ga-intent-disabled: #d4d8dd;
+  --ga-status-critical: #c8102e; /** Astro: офіційні кольори статусів світлої теми не дають 3:1 на білому, тому тут темніші кроки тих самих відтінків; форма значка — як в Astro. */
+  --ga-status-serious: #975f0e;
+  --ga-status-caution: #917d01;
+  --ga-status-normal: #007a33;
+  --ga-status-standby: #35798e;
+  --ga-status-off: #7b8089;
+  --ga-quality-mark: #51555b;
+}

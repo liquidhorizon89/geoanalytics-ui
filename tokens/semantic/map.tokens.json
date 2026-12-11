@@ -102,28 +102,28 @@
       "change": {
         "m2": {
           "$type": "color",
-          "$value": "{dataviz.puor.m2}",
-          "$description": "Карта зміни: сильне зменшення. У темній темі середина темно-сіра."
+          "$value": "{dataviz.earth.m2}",
+          "$description": "Карта зміни: сильне зменшення. Набір CARTOColors — Earth (коричневий = зменшення, бірюзовий = зростання); ColorBrewer — PuOr."
         },
         "m1": {
           "$type": "color",
-          "$value": "{dataviz.puor.m1}",
-          "$description": "Карта зміни: зменшення. У темній темі середина темно-сіра."
+          "$value": "{dataviz.earth.m1}",
+          "$description": "Карта зміни: зменшення. Набір CARTOColors — Earth (коричневий = зменшення, бірюзовий = зростання); ColorBrewer — PuOr."
         },
         "0": {
           "$type": "color",
           "$value": "{dataviz.puor.0}",
-          "$description": "Карта зміни: без змін. У темній темі середина темно-сіра."
+          "$description": "Карта зміни: без змін. Нейтральна середина належить палітрі й темі, а не набору шкал (у темній темі темно-сіра)."
         },
         "p1": {
           "$type": "color",
-          "$value": "{dataviz.puor.p1}",
-          "$description": "Карта зміни: зростання. У темній темі середина темно-сіра."
+          "$value": "{dataviz.earth.p1}",
+          "$description": "Карта зміни: зростання. Набір CARTOColors — Earth (коричневий = зменшення, бірюзовий = зростання); ColorBrewer — PuOr."
         },
         "p2": {
           "$type": "color",
-          "$value": "{dataviz.puor.p2}",
-          "$description": "Карта зміни: сильне зростання. У темній темі середина темно-сіра."
+          "$value": "{dataviz.earth.p2}",
+          "$description": "Карта зміни: сильне зростання. Набір CARTOColors — Earth (коричневий = зменшення, бірюзовий = зростання); ColorBrewer — PuOr."
         }
       }
     },

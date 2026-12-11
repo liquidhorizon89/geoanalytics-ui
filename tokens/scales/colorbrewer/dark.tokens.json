@@ -1,0 +1,121 @@
+{
+  "$description": "Набір шкал ColorBrewer, темна тема: перекриває лише шкали даних карти й кольори серій діаграм (data-scales=\"colorbrewer\"). Має містити всі токени шкал.",
+  "map": {
+    "seq": {
+      "default": {
+        "1": {
+          "$type": "color",
+          "$value": "{dataviz.ylgnbu.5}",
+          "$description": "ColorBrewer YlGnBu. У темній темі порядок обернено: більші значення світліші."
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{dataviz.ylgnbu.4}"
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{dataviz.ylgnbu.3}"
+        },
+        "4": {
+          "$type": "color",
+          "$value": "{dataviz.ylgnbu.2}"
+        },
+        "5": {
+          "$type": "color",
+          "$value": "{dataviz.ylgnbu.1}"
+        }
+      },
+      "alert": {
+        "1": {
+          "$type": "color",
+          "$value": "{dataviz.ylorrd.5}",
+          "$description": "ColorBrewer YlOrRd. У темній темі порядок обернено."
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{dataviz.ylorrd.4}"
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{dataviz.ylorrd.3}"
+        },
+        "4": {
+          "$type": "color",
+          "$value": "{dataviz.ylorrd.2}"
+        },
+        "5": {
+          "$type": "color",
+          "$value": "{dataviz.ylorrd.1}"
+        }
+      }
+    },
+    "div": {
+      "change": {
+        "m2": {
+          "$type": "color",
+          "$value": "{dataviz.puor.m2}",
+          "$description": "ColorBrewer PuOr: помаранчевий = зменшення, фіолетовий = зростання."
+        },
+        "m1": {
+          "$type": "color",
+          "$value": "{dataviz.puor.m1}"
+        },
+        "p1": {
+          "$type": "color",
+          "$value": "{dataviz.puor.p1}"
+        },
+        "p2": {
+          "$type": "color",
+          "$value": "{dataviz.puor.p2}"
+        }
+      }
+    },
+    "cat": {
+      "1": {
+        "$type": "color",
+        "$value": "{dataviz.set2.1}",
+        "$description": "ColorBrewer Set2: світліші категорії для темного фону."
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{dataviz.set2.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{dataviz.set2.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{dataviz.set2.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{dataviz.set2.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{dataviz.set2.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{dataviz.set2.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{dataviz.set2.8}"
+      }
+    }
+  },
+  "chart": {
+    "bar": {
+      "$type": "color",
+      "$value": "{dataviz.ylgnbu.2}",
+      "$description": "Основна серія діаграм у тон шкали YlGnBu."
+    },
+    "bar-selected": {
+      "$type": "color",
+      "$value": "{dataviz.ylgnbu.1}",
+      "$description": "Вибрана громада в діаграмі."
+    }
+  }
+}
