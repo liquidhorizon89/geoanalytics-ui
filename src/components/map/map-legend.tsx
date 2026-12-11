@@ -19,7 +19,7 @@ export interface MapLegendProps {
   className?: string;
 }
 
-/** Легенда хороплети: класи, «Немає даних», якість, метод і джерело. */
+/** Легенда хороплети: класи, «Немає даних», якість, метод і джерело. Фон напівпрозорий (surface-on-map): легенда лежить над картою. */
 export function MapLegend({
   title,
   unit,
@@ -32,7 +32,7 @@ export function MapLegend({
   className,
 }: MapLegendProps) {
   return (
-    <section aria-label={`Легенда: ${title}`} className={cn("w-60 rounded-lg border border-line bg-raised p-3 shadow-sm", className)}>
+    <section aria-label={`Легенда: ${title}`} className={cn("w-60 rounded-lg border border-line bg-on-map p-3 shadow-sm", className)}>
       <h3 className="type-subheading text-fg">{title}</h3>
       {unit && <p className="type-caption text-fg-secondary">{unit}</p>}
       <ul className="mt-2 flex flex-col gap-1">

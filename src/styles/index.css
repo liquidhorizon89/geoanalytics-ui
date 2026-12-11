@@ -25,6 +25,7 @@
   --color-overlay: var(--ga-surface-overlay);
   --color-hover: var(--ga-surface-hover);
   --color-selected: var(--ga-surface-selected);
+  --color-on-map: var(--ga-surface-on-map);
 
   --color-fg: var(--ga-text-primary);
   --color-fg-secondary: var(--ga-text-secondary);

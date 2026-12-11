@@ -27,7 +27,8 @@
 
 ## Колір
 
-- **Фони.** Сторінка — `surface-canvas`; панелі — `surface-panel`; картки, легенда й плаваючі контроли карти — `surface-raised`; меню, поповери й підказки — `surface-overlay`. Рядок під курсором — `surface-hover`, виділений рядок — `surface-selected`.
+- **Фони.** Сторінка — `surface-canvas`; панелі — `surface-panel`; картки — `surface-raised`; легенда й контроли над картою (зум, підкладка, масштаб) — `surface-on-map`, той самий фон із непрозорістю 90%, щоб карта проглядала; меню, поповери й підказки — `surface-overlay`. Рядок під курсором — `surface-hover`, виділений рядок — `surface-selected`.
+- **Прозорість фону.** Напівпрозорий лише `surface-on-map`. На ньому ставте тільки `text-primary` і `text-secondary`; усе з посиланнями, полями чи статусами над картою (атрибуція, `CompareTray`) кладіть на суцільний `surface-raised`. Іншим фонам прозорості не додавайте.
 - **Текст.** Основний текст і числа — `text-primary`; підписи, одиниці й рядок джерела — `text-secondary` (це мінімум для дрібного тексту); `text-disabled` лише для вимкнених елементів; посилання — `text-link`.
 - **Межі.** Панелі й картки — `border-default`; розділювачі рядків — `border-subtle`; поля, чекбокси й селекти — `border-control` (контраст не менше 3:1).
 - **Один акцент.** `intent-primary-rest` — лише для основної дії екрана, з текстом `text-on-intent`; під курсором і натиснутий — `intent-primary-hover` і `intent-primary-active`. Небезпечна дія — `intent-danger-rest`. На заливці `intent-warning-rest` текст `text-on-warning`. Вимкнена кнопка — `intent-disabled` з `text-disabled`. Не фарбуйте інтентами дані на карті.

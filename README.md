@@ -95,6 +95,7 @@ applyTheme("dark"); // атрибут data-theme на <html>
 - **«Немає даних»:** `installNodataPattern(map)` після додавання першого векторного шару.
 - **Порядок шарів:** `createMapPanes(map)` → панелі `choropleth` → `boundaries` → `labels` → `selection`.
 - **Контроли:** рідні контроли Leaflet уже стилізовані токенами; `BasemapSwitcher` — з бібліотеки. Контроли Leaflet мають z-index 1000, тож `AppShell` ізолює область карти.
+- **Фон над картою:** легенда, зум, перемикач підкладки й масштаб мають напівпрозорий фон `surface-on-map` (клас `bg-on-map`, непрозорість 90%). На ньому лише основний і другорядний текст; атрибуція й `CompareTray` лишаються на суцільному `surface-raised`. `npm run tokens:check` перевіряє цей фон над кожною заливкою карти, чорним і білим.
 - **Підкладка:** для хороплет найчистіше без підкладки. Демо вміє CARTO Positron і Dark Matter з ключем `VITE_CARTO_BASEMAP_KEY`; перевірте умови CARTO Basemaps для свого використання.
 
 ## Компоненти

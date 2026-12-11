@@ -24,6 +24,10 @@
     "selected": {
       "$type": "color",
       "$value": "{carbon.gray.80}"
+    },
+    "on-map": {
+      "$type": "color",
+      "$value": "rgba(57, 57, 57, 0.9)"
     }
   },
   "text": {

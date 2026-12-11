@@ -50,6 +50,7 @@
   --ga-surface-overlay: #393939;
   --ga-surface-hover: #333333;
   --ga-surface-selected: #393939;
+  --ga-surface-on-map: rgba(57, 57, 57, 0.9);
   --ga-text-primary: #f4f4f4;
   --ga-text-secondary: #c6c6c6;
   --ga-text-disabled: rgba(244, 244, 244, 0.25);

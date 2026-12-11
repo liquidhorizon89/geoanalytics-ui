@@ -26,7 +26,7 @@
   width: var(--ga-size-control-md);
   height: var(--ga-size-control-md);
   line-height: var(--ga-size-control-md);
-  background: var(--ga-surface-raised);
+  background: var(--ga-surface-on-map);
   color: var(--ga-text-primary);
   border-bottom: 1px solid var(--ga-border-subtle);
   font: 500 16px/var(--ga-size-control-md) var(--ga-font-family-sans);
@@ -37,7 +37,7 @@
   color: var(--ga-text-primary);
 }
 .leaflet-bar a.leaflet-disabled {
-  background: var(--ga-surface-raised);
+  background: var(--ga-surface-on-map);
   color: var(--ga-text-disabled);
 }
 .leaflet-touch .leaflet-bar a:first-child,
@@ -47,7 +47,7 @@
 
 /* Масштаб */
 .leaflet-control-scale-line {
-  background: var(--ga-surface-raised);
+  background: var(--ga-surface-on-map);
   border: 1.5px solid var(--ga-text-secondary);
   border-top: none;
   color: var(--ga-text-secondary);
@@ -55,7 +55,7 @@
   padding: 0 4px;
 }
 
-/* Атрибуція */
+/* Атрибуція: суцільний фон, бо в ній посилання (на напівпрозорому surface-on-map вони не проходять контраст) */
 .leaflet-container .leaflet-control-attribution {
   background: var(--ga-surface-raised);
   color: var(--ga-text-secondary);

@@ -38,11 +38,34 @@ for (const i of ["primary", "success", "danger"]) for (const st of ["rest", "hov
 for (const st of ["rest", "hover", "active"]) checks.push(["text-on-warning", `intent-warning-${st}`, 4.5]);
 checks.push(["map-labels", "map-land", 4.5], ["map-boundary-oblast", "map-land", 3]);
 
+// surface-on-map напівпрозорий: крізь нього видно карту, тож пари перевіряються над кожною заливкою карти,
+// а також над чорним і білим (будь-яка растрова підкладка).
+const ON_MAP = [["text-primary", 4.5], ["text-secondary", 4.5], ["focus-ring", 3]];
+const UNDER_MAP = [
+  ...Object.keys(C).filter((n) => /^map-(seq|div-change|cat)-/.test(n)),
+  "map-land",
+  "map-water",
+  "map-nodata",
+  "#000000",
+  "#ffffff",
+];
+
 let failures = 0;
 let pairs = 0;
 const THEMES = ds.color.themes.map((t) => t.id);
 for (const theme of THEMES) {
   const val = (name) => C[name][theme];
+  for (const [fg, need] of ON_MAP) {
+    for (const under of UNDER_MAP) {
+      pairs++;
+      const bg = over(parse(val("surface-on-map")), parse(under.startsWith("#") ? under : val(under)));
+      const r = ratio(parse(val(fg)).rgb, bg);
+      if (r < need) {
+        failures++;
+        console.log(`FAIL ${theme.padEnd(6)} ${fg.padEnd(20)} on surface-on-map over ${under.padEnd(18)} ${r.toFixed(2)} (need ${need})`);
+      }
+    }
+  }
   for (const [fg, bg, need] of checks) {
     pairs++;
     let b = parse(val(bg));
