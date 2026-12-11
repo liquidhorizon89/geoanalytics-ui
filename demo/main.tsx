@@ -40,6 +40,7 @@ import { classLabels, quantileBreaks } from "../src/leaflet";
 import { INDICATORS, PERIODS, rowsFor, type HromadaRow } from "./data";
 import { BASEMAP_KEY, MapView } from "./map-view";
 import { StripPlot } from "./strip-plot";
+import { TrendChart } from "./trend-chart";
 
 const fmt = (n: number | null | undefined, digits = 0) =>
   n == null ? "—" : n.toLocaleString("uk-UA", { maximumFractionDigits: digits, minimumFractionDigits: digits });
@@ -70,7 +71,8 @@ function App() {
 
   const indicator = INDICATORS.find((i) => i.id === indicatorId)!;
   const field = indicator.id as "coverage" | "gap";
-  const allRows = useMemo(() => rowsFor(period), [period]);
+  const periodRows = useMemo(() => PERIODS.map((_, p) => rowsFor(p)), []);
+  const allRows = periodRows[period]!;
   const rows = useMemo(
     () => (minPopulation == null ? allRows : allRows.filter((r) => r.population > minPopulation)),
     [allRows, minPopulation],
@@ -78,7 +80,28 @@ function App() {
   const values = rows.map((r) => r[field]).filter((v): v is number => v != null);
   const breaks = useMemo(() => quantileBreaks(values, 5).map((b) => Math.round(b)), [values.join(",")]);
   const med = values.length ? median(values) : null;
+  // Картка KPI завжди про покриття, тож і медіана в ній — покриття, а не вибраного показника.
+  const coverages = rows.map((r) => r.coverage).filter((v): v is number => v != null);
+  const coverageMedian = coverages.length ? median(coverages) : null;
   const selected = allRows.find((r) => r.id === selectedId) ?? null;
+  // Динаміка вибраної громади й медіани області за всі періоди, з тим самим фільтром, що й карта.
+  const trend = useMemo(
+    () =>
+      PERIODS.map((label, p) => {
+        const all = periodRows[p]!;
+        const shown = minPopulation == null ? all : all.filter((r) => r.population > minPopulation);
+        const vals = shown.map((r) => r[field]).filter((v): v is number => v != null);
+        return {
+          period: label,
+          hromada: all.find((r) => r.id === selectedId)?.[field] ?? null,
+          median: vals.length ? Math.round(median(vals) * 10) / 10 : null,
+        };
+      }),
+    [periodRows, field, minPopulation, selectedId],
+  );
+  // Зміна покриття проти попереднього кварталу: та сама, що видно на діаграмі.
+  const previous = period > 0 ? (periodRows[period - 1]!.find((r) => r.id === selectedId)?.coverage ?? null) : null;
+  const change = selected?.coverage != null && previous != null ? Math.round((selected.coverage - previous) * 10) / 10 : null;
 
   useEffect(() => {
     applyTheme(theme);
@@ -232,8 +255,17 @@ function App() {
                       title="Покриття первинною медициною"
                       value={fmt(selected.coverage, 1)}
                       unit="% населення"
-                      context={{ label: "Медіана області", value: fmt(med, 1) }}
-                      trend={{ direction: "up", text: "+2,1 п. п. за рік" }}
+                      context={{ label: "Медіана області", value: fmt(coverageMedian, 1) }}
+                      trend={
+                        change == null
+                          ? undefined
+                          : change === 0
+                            ? { direction: "flat", text: "без змін за квартал" }
+                            : {
+                                direction: change > 0 ? "up" : "down",
+                                text: `${change > 0 ? "+" : "−"}${fmt(Math.abs(change), 1)} п. п. за квартал`,
+                              }
+                      }
                       quality={selected.quality === "missing" ? undefined : selected.quality}
                       source={SOURCE}
                     />
@@ -241,6 +273,14 @@ function App() {
                       <KpiCard compact title="Розрив, бали" value={fmt(selected.gap)} />
                       <KpiCard compact title="Населення" value={fmt(selected.population)} unit="осіб" />
                     </div>
+                    <TrendChart
+                      title={field === "coverage" ? "Покриття за періодами" : "Розрив за періодами"}
+                      unit={field === "coverage" ? "% населення" : "Бали, 0–100"}
+                      name={selected.name}
+                      points={trend}
+                      currentIndex={period}
+                      source={SOURCE}
+                    />
                     <section className="flex flex-col gap-1 rounded-md border border-line bg-raised p-3">
                       <h3 className="type-label text-fg-secondary">Місце серед громад області</h3>
                       <StripPlot
