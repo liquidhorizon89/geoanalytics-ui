@@ -1,84 +1,14 @@
 /**
- * Blueprint · світла. Згенеровано з tokens/*.tokens.json командою npm run tokens:build.
+ * Світла тема. Згенеровано з tokens/*.tokens.json командою npm run tokens:build.
  * Не редагуйте вручну.
  */
 
 :root {
-  --ga-palette-gray-1: #5f6b7c;
-  --ga-palette-gray-2: #738091;
-  --ga-palette-gray-3: #8f99a8;
-  --ga-palette-gray-4: #abb3bf;
-  --ga-palette-gray-5: #c5cbd3;
-  --ga-palette-gray-black: #111418;
-  --ga-palette-gray-dark-1: #1c2127;
-  --ga-palette-gray-dark-2: #252a31;
-  --ga-palette-gray-dark-3: #2f343c;
-  --ga-palette-gray-dark-4: #383e47;
-  --ga-palette-gray-dark-5: #404854;
-  --ga-palette-gray-light-1: #d3d8de;
-  --ga-palette-gray-light-2: #dce0e5;
-  --ga-palette-gray-light-3: #e5e8eb;
-  --ga-palette-gray-light-4: #edeff2;
-  --ga-palette-gray-light-5: #f6f7f9;
-  --ga-palette-gray-white: #ffffff;
-  --ga-palette-blue-1: #184a90;
-  --ga-palette-blue-2: #215db0;
-  --ga-palette-blue-3: #2d72d2;
-  --ga-palette-blue-4: #4c90f0;
-  --ga-palette-blue-5: #8abbff;
-  --ga-palette-green-1: #165a36;
-  --ga-palette-green-2: #1c6e42;
-  --ga-palette-green-3: #238551;
-  --ga-palette-green-4: #32a467;
-  --ga-palette-green-5: #72ca9b;
-  --ga-palette-orange-1: #77450d;
-  --ga-palette-orange-2: #935610;
-  --ga-palette-orange-3: #c87619;
-  --ga-palette-orange-4: #ec9a3c;
-  --ga-palette-orange-5: #fbb360;
-  --ga-palette-red-1: #8e292c;
-  --ga-palette-red-2: #ac2f33;
-  --ga-palette-red-3: #cd4246;
-  --ga-palette-red-4: #e76a6e;
-  --ga-palette-red-5: #fa999c;
-  --ga-palette-cerulean-1: #0c5174;
-  --ga-palette-cerulean-2: #0f6894;
-  --ga-palette-cerulean-3: #147eb3;
-  --ga-palette-cerulean-4: #3fa6da;
-  --ga-palette-cerulean-5: #68c1ee;
-  --ga-palette-gold-1: #5c4405;
-  --ga-palette-gold-2: #866103;
-  --ga-palette-gold-3: #d1980b;
-  --ga-palette-gold-4: #f0b726;
-  --ga-palette-gold-5: #fbd065;
-  --ga-dataviz-teal-1: #d1eeea;
-  --ga-dataviz-teal-2: #96d0d1;
-  --ga-dataviz-teal-3: #68abb8;
-  --ga-dataviz-teal-4: #45829b;
-  --ga-dataviz-teal-5: #2a5674;
-  --ga-dataviz-burgyl-1: #fbe6c5;
-  --ga-dataviz-burgyl-2: #f2a28a;
-  --ga-dataviz-burgyl-3: #dc7176;
-  --ga-dataviz-burgyl-4: #b24b65;
-  --ga-dataviz-burgyl-5: #70284a;
   --ga-dataviz-puor-0: #f7f7f7;
   --ga-dataviz-puor-m2: #e66101;
   --ga-dataviz-puor-m1: #fdb863;
   --ga-dataviz-puor-p1: #b2abd2;
   --ga-dataviz-puor-p2: #5e3c99;
-  --ga-dataviz-safe-1: #88ccee;
-  --ga-dataviz-safe-2: #cc6677;
-  --ga-dataviz-safe-3: #ddcc77;
-  --ga-dataviz-safe-4: #117733;
-  --ga-dataviz-safe-5: #332288;
-  --ga-dataviz-safe-6: #aa4499;
-  --ga-dataviz-safe-7: #44aa99;
-  --ga-dataviz-safe-8: #999933;
-  --ga-dataviz-earth-0: #edeac2;
-  --ga-dataviz-earth-m2: #a16928;
-  --ga-dataviz-earth-m1: #caa873;
-  --ga-dataviz-earth-p1: #98b7b2;
-  --ga-dataviz-earth-p2: #2887a1;
   --ga-dataviz-ylgnbu-1: #ffffcc;
   --ga-dataviz-ylgnbu-2: #a1dab4;
   --ga-dataviz-ylgnbu-3: #41b6c4;
@@ -143,114 +73,59 @@
   --ga-carbon-green-60-hover: #166f31;
   --ga-carbon-white: #ffffff;
   --ga-carbon-black: #000000;
-  --ga-astro-blue-800: #0033a0;
-  --ga-astro-brightblue-100: #daeeff;
-  --ga-astro-brightblue-200: #cee9fc;
-  --ga-astro-brightblue-300: #b7dcff;
-  --ga-astro-brightblue-400: #92cbff;
-  --ga-astro-brightblue-500: #4dacff;
-  --ga-astro-brightblue-600: #3a87cf;
-  --ga-astro-brightblue-700: #2b659b;
-  --ga-astro-brightblue-800: #1c3851;
-  --ga-astro-brightblue-850: #142435;
-  --ga-astro-brightblue-900: #101923;
-  --ga-astro-cyan-500: #64d9ff;
-  --ga-astro-cyan-600: #2dccff;
-  --ga-astro-cyan-800: #35798e;
-  --ga-astro-darkblue-100: #cbdee9;
-  --ga-astro-darkblue-200: #98bdd3;
-  --ga-astro-darkblue-500: #005a8f;
-  --ga-astro-darkblue-600: #004872;
-  --ga-astro-darkblue-700: #1c3f5e;
-  --ga-astro-darkblue-800: #1b2d3e;
-  --ga-astro-darkblue-900: #172635;
-  --ga-astro-darkblue-950: #080c11;
-  --ga-astro-green-500: #56f000;
-  --ga-astro-green-600: #00e200;
-  --ga-astro-green-700: #00ad23;
-  --ga-astro-green-800: #007a33;
-  --ga-astro-green-900: #005a00;
-  --ga-astro-grey-100: #f5f6f9;
-  --ga-astro-grey-200: #eaeef4;
-  --ga-astro-grey-250: #e0e5eb;
-  --ga-astro-grey-300: #d4d8dd;
-  --ga-astro-grey-400: #bbc1c9;
-  --ga-astro-grey-500: #a4abb6;
-  --ga-astro-grey-600: #7b8089;
-  --ga-astro-grey-700: #51555b;
-  --ga-astro-grey-800: #3c3e42;
-  --ga-astro-grey-900: #292a2d;
-  --ga-astro-orange-400: #ffcc57;
-  --ga-astro-orange-500: #ffb302;
-  --ga-astro-orange-800: #975f0e;
-  --ga-astro-pink-200: #da9ce7;
-  --ga-astro-pink-400: #b534ce;
-  --ga-astro-red-400: #ff5f60;
-  --ga-astro-red-500: #ff3838;
-  --ga-astro-red-600: #ff2a04;
-  --ga-astro-red-700: #c8102e;
-  --ga-astro-red-800: #8b1703;
-  --ga-astro-red-900: #661102;
-  --ga-astro-yellow-400: #fded61;
-  --ga-astro-yellow-500: #fce83a;
-  --ga-astro-yellow-600: #fad800;
-  --ga-astro-yellow-700: #c7ab00;
-  --ga-astro-yellow-800: #917d01;
-  --ga-astro-white: #ffffff;
-  --ga-astro-black: #000000;
-  --ga-map-land: #f6f7f9; /** Суходіл підкладки. Підкладка тиха: лише сірі. */
-  --ga-map-water: #dce0e5; /** Водні об'єкти підкладки. */
-  --ga-map-roads: #d3d8de; /** Дороги підкладки. */
-  --ga-map-labels: #5f6b7c; /** Підписи населених пунктів і територій на карті. */
+  --ga-map-land: #f4f4f4; /** Суходіл підкладки. Підкладка тиха: лише сірі. */
+  --ga-map-water: #e0e0e0; /** Водні об'єкти підкладки. */
+  --ga-map-roads: #c6c6c6; /** Дороги підкладки. */
+  --ga-map-labels: #525252; /** Підписи населених пунктів і територій на карті. */
   --ga-map-label-halo: #ffffff; /** Ореол 2px навколо підписів, щоб вони читалися поверх хороплети. */
-  --ga-map-boundary-oblast: #5f6b7c; /** Межа області, товщина stroke-oblast. */
-  --ga-map-boundary-raion: #8f99a8; /** Межа району, товщина stroke-raion. */
+  --ga-map-boundary-oblast: #525252; /** Межа області, товщина stroke-oblast. */
+  --ga-map-boundary-raion: #8d8d8d; /** Межа району, товщина stroke-raion. */
   --ga-map-boundary-hromada: #ffffff; /** Межа громади поверх хороплети, товщина stroke-hromada. */
-  --ga-map-seq-default-1: #d1eeea; /** Основна послідовна шкала, клас 1 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими. */
-  --ga-map-seq-default-2: #96d0d1; /** Основна послідовна шкала, клас 2 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими. */
-  --ga-map-seq-default-3: #68abb8; /** Основна послідовна шкала, клас 3 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими. */
-  --ga-map-seq-default-4: #45829b; /** Основна послідовна шкала, клас 4 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими. */
-  --ga-map-seq-default-5: #2a5674; /** Основна послідовна шкала, клас 5 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими. */
-  --ga-map-seq-alert-1: #fbe6c5; /** Шкала потреби або ризику, клас 1 з 5. Лише там, де більше = гірше. У темній темі порядок обернено. */
-  --ga-map-seq-alert-2: #f2a28a; /** Шкала потреби або ризику, клас 2 з 5. Лише там, де більше = гірше. У темній темі порядок обернено. */
-  --ga-map-seq-alert-3: #dc7176; /** Шкала потреби або ризику, клас 3 з 5. Лише там, де більше = гірше. У темній темі порядок обернено. */
-  --ga-map-seq-alert-4: #b24b65; /** Шкала потреби або ризику, клас 4 з 5. Лише там, де більше = гірше. У темній темі порядок обернено. */
-  --ga-map-seq-alert-5: #70284a; /** Шкала потреби або ризику, клас 5 з 5. Лише там, де більше = гірше. У темній темі порядок обернено. */
-  --ga-map-div-change-0: #f7f7f7; /** Карта зміни: без змін. Нейтральна середина належить палітрі й темі, а не набору шкал (у темній темі темно-сіра). */
-  --ga-map-div-change-m2: #a16928; /** Карта зміни: сильне зменшення. Набір CARTOColors — Earth (коричневий = зменшення, бірюзовий = зростання); ColorBrewer — PuOr. */
-  --ga-map-div-change-m1: #caa873; /** Карта зміни: зменшення. Набір CARTOColors — Earth (коричневий = зменшення, бірюзовий = зростання); ColorBrewer — PuOr. */
-  --ga-map-div-change-p1: #98b7b2; /** Карта зміни: зростання. Набір CARTOColors — Earth (коричневий = зменшення, бірюзовий = зростання); ColorBrewer — PuOr. */
-  --ga-map-div-change-p2: #2887a1; /** Карта зміни: сильне зростання. Набір CARTOColors — Earth (коричневий = зменшення, бірюзовий = зростання); ColorBrewer — PuOr. */
-  --ga-map-cat-1: #88ccee; /** Категорія 1 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-cat-2: #cc6677; /** Категорія 2 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-cat-3: #ddcc77; /** Категорія 3 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-cat-4: #117733; /** Категорія 4 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-cat-5: #332288; /** Категорія 5 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-cat-6: #aa4499; /** Категорія 6 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-cat-7: #44aa99; /** Категорія 7 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-cat-8: #999933; /** Категорія 8 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-nodata: #e5e8eb; /** «Немає даних»: окремий клас легенди, завжди зі штрихуванням; ніколи не нульовий клас шкали. */
-  --ga-map-hover: #1c2127; /** Контур території під курсором, stroke-hover. Заливку не змінює. */
-  --ga-map-selection: #111418; /** Контур вибраної або порівнюваної території, stroke-selection. */
-  --ga-chart-axis: #5f6b7c; /** Осі, позначки й підписи осей у діаграмах. */
-  --ga-chart-grid: #e5e8eb; /** Тихі лінії сітки діаграм. */
-  --ga-chart-reference: #1c2127; /** Опорна лінія: медіана області, ціль. Пунктир 1px. */
-  --ga-chart-bar: #45829b; /** Стовпчики й лінії основної серії. */
-  --ga-chart-bar-muted: #abb3bf; /** Контекстні серії: інші громади, попередні періоди. */
-  --ga-chart-bar-selected: #2a5674; /** Вибрана громада в діаграмі; той самий об'єкт, що й виділений на карті. */
-  --ga-surface-canvas: #f6f7f9; /** Фон застосунку під панелями. */
+  --ga-map-seq-default-1: #ffffcc; /** Основна послідовна шкала (ColorBrewer YlGnBu), клас 1 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими. */
+  --ga-map-seq-default-2: #a1dab4; /** Основна послідовна шкала, клас 2 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими. */
+  --ga-map-seq-default-3: #41b6c4; /** Основна послідовна шкала, клас 3 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими. */
+  --ga-map-seq-default-4: #2c7fb8; /** Основна послідовна шкала, клас 4 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими. */
+  --ga-map-seq-default-5: #253494; /** Основна послідовна шкала, клас 5 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими. */
+  --ga-map-seq-alert-1: #ffffb2; /** Шкала потреби або ризику (ColorBrewer YlOrRd), клас 1 з 5. Лише там, де більше = гірше. У темній темі порядок обернено. */
+  --ga-map-seq-alert-2: #fecc5c; /** Шкала потреби або ризику, клас 2 з 5. Лише там, де більше = гірше. У темній темі порядок обернено. */
+  --ga-map-seq-alert-3: #fd8d3c; /** Шкала потреби або ризику, клас 3 з 5. Лише там, де більше = гірше. У темній темі порядок обернено. */
+  --ga-map-seq-alert-4: #f03b20; /** Шкала потреби або ризику, клас 4 з 5. Лише там, де більше = гірше. У темній темі порядок обернено. */
+  --ga-map-seq-alert-5: #bd0026; /** Шкала потреби або ризику, клас 5 з 5. Лише там, де більше = гірше. У темній темі порядок обернено. */
+  --ga-map-div-change-0: #f7f7f7; /** Карта зміни: без змін. Нейтральна середина: світло-сіра у світлій темі, темно-сіра в темній. */
+  --ga-map-div-change-m2: #e66101; /** Карта зміни: сильне зменшення. ColorBrewer PuOr: помаранчевий = зменшення, фіолетовий = зростання. */
+  --ga-map-div-change-m1: #fdb863; /** Карта зміни: зменшення. ColorBrewer PuOr: помаранчевий = зменшення, фіолетовий = зростання. */
+  --ga-map-div-change-p1: #b2abd2; /** Карта зміни: зростання. ColorBrewer PuOr: помаранчевий = зменшення, фіолетовий = зростання. */
+  --ga-map-div-change-p2: #5e3c99; /** Карта зміни: сильне зростання. ColorBrewer PuOr: помаранчевий = зменшення, фіолетовий = зростання. */
+  --ga-map-cat-1: #1b9e77; /** Категорія 1 з 8 (ColorBrewer Dark2 у світлій темі, Set2 у темній). Понад 8 категорій — групуйте в «Інше». */
+  --ga-map-cat-2: #d95f02; /** Категорія 2 з 8. Понад 8 категорій — групуйте в «Інше». */
+  --ga-map-cat-3: #7570b3; /** Категорія 3 з 8. Понад 8 категорій — групуйте в «Інше». */
+  --ga-map-cat-4: #e7298a; /** Категорія 4 з 8. Понад 8 категорій — групуйте в «Інше». */
+  --ga-map-cat-5: #66a61e; /** Категорія 5 з 8. Понад 8 категорій — групуйте в «Інше». */
+  --ga-map-cat-6: #e6ab02; /** Категорія 6 з 8. Понад 8 категорій — групуйте в «Інше». */
+  --ga-map-cat-7: #a6761d; /** Категорія 7 з 8. Понад 8 категорій — групуйте в «Інше». */
+  --ga-map-cat-8: #666666; /** Категорія 8 з 8. Понад 8 категорій — групуйте в «Інше». */
+  --ga-map-nodata: #e0e0e0; /** «Немає даних»: окремий клас легенди, завжди зі штрихуванням; ніколи не нульовий клас шкали. */
+  --ga-map-hover: #161616; /** Контур території під курсором, stroke-hover. Заливку не змінює. */
+  --ga-map-selection: #000000; /** Контур вибраної або порівнюваної території, stroke-selection. */
+  --ga-chart-axis: #525252; /** Осі, позначки й підписи осей у діаграмах. */
+  --ga-chart-grid: #e0e0e0; /** Тихі лінії сітки діаграм. */
+  --ga-chart-reference: #161616; /** Опорна лінія: медіана області, ціль. Пунктир 1px. */
+  --ga-chart-bar: #2c7fb8; /** Стовпчики й лінії основної серії, у тон шкали YlGnBu. */
+  --ga-chart-bar-muted: #a8a8a8; /** Контекстні серії: інші громади, попередні періоди. */
+  --ga-chart-bar-selected: #253494; /** Вибрана громада в діаграмі; той самий об'єкт, що й виділений на карті. */
+  --ga-surface-canvas: #f4f4f4; /** Фон застосунку під панелями. */
   --ga-surface-panel: #ffffff; /** Бічні, нижня й верхня панелі. */
   --ga-surface-raised: #ffffff; /** Картки KPI, легенда, плаваючі контроли карти. */
   --ga-surface-overlay: #ffffff; /** Меню, поповери, тултіпи (разом із shadow-md). */
-  --ga-surface-hover: #edeff2; /** Фон рядка таблиці або пункту списку під курсором. */
-  --ga-surface-selected: rgba(45, 114, 210, 0.1); /** Фон виділеного рядка таблиці; синхронізований з виділенням на карті. */
-  --ga-text-primary: #1c2127; /** Основний текст і числа на будь-якій surface-*. */
-  --ga-text-secondary: #5f6b7c; /** Підписи, одиниці, рядок джерела й дати. Мінімум для дрібного тексту. */
-  --ga-text-disabled: #8f99a8; /** Лише вимкнені елементи. */
+  --ga-surface-hover: #e8e8e8; /** Фон рядка таблиці або пункту списку під курсором. */
+  --ga-surface-selected: #e0e0e0; /** Фон виділеного рядка таблиці; синхронізований з виділенням на карті. */
+  --ga-text-primary: #161616; /** Основний текст і числа на будь-якій surface-*. */
+  --ga-text-secondary: #525252; /** Підписи, одиниці, рядок джерела й дати. Мінімум для дрібного тексту. */
+  --ga-text-disabled: rgba(22, 22, 22, 0.25); /** Лише вимкнені елементи. */
   --ga-text-inverse: #ffffff; /** Текст на протилежному фоні. */
   --ga-text-on-intent: #ffffff; /** Текст і значки на заливці intent-primary, -success, -danger. */
-  --ga-text-on-warning: #1c2127; /** Текст і значки на заливці intent-warning. */
-  --ga-text-link: #215db0; /** Посилання, зокрема на джерело даних. */
+  --ga-text-on-warning: #161616; /** Текст і значки на заливці intent-warning. */
+  --ga-text-link: #0043ce; /** Посилання, зокрема на джерело даних. У світлій темі крок blue70: blue60 не дає 4.5:1 на surface-hover. */
   --ga-text-title: 600 22px/28px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Назва екрана. */
   --ga-text-heading: 600 17px/24px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Заголовок панелі. */
   --ga-text-subheading: 600 14px/20px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Заголовок групи в панелі. */
@@ -261,30 +136,30 @@
   --ga-text-kpi: 600 28px/32px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Значення KPI. Завжди з tabular-nums. */
   --ga-text-kpi-sm: 600 20px/24px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Значення в компактних картках. */
   --ga-text-code: 400 13px/18px 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace; /** Моноширинний текст. */
-  --ga-border-subtle: #e5e8eb; /** Розділювачі рядків таблиці й секцій панелі. */
-  --ga-border-default: #d3d8de; /** Межі панелей і карток. */
-  --ga-border-control: #738091; /** Межі полів вводу, чекбоксів, селектів (контраст не менше 3:1). */
-  --ga-focus-ring: #2d72d2; /** Кільце фокусу клавіатури, 2px. */
-  --ga-intent-primary-rest: #2d72d2; /** Основна дія. Єдиний акцентний колір інтерфейсу; не для даних на карті. */
-  --ga-intent-primary-hover: #215db0; /** intent-primary під курсором. */
-  --ga-intent-primary-active: #184a90; /** intent-primary натиснутий. */
-  --ga-intent-success-rest: #238551; /** Підтвердження успішної дії (не статус об'єкта). */
-  --ga-intent-success-hover: #1c6e42; /** intent-success під курсором. */
-  --ga-intent-success-active: #165a36; /** intent-success натиснутий. */
-  --ga-intent-warning-rest: #fbb360; /** Попередження про дію (не статус об'єкта). Текст на заливці — text-on-warning. */
-  --ga-intent-warning-hover: #ec9a3c; /** intent-warning під курсором. */
-  --ga-intent-warning-active: #c87619; /** intent-warning натиснутий. */
-  --ga-intent-danger-rest: #cd4246; /** Небезпечна дія: видалення, скидання фільтрів. */
-  --ga-intent-danger-hover: #ac2f33; /** intent-danger під курсором. */
-  --ga-intent-danger-active: #8e292c; /** intent-danger натиснутий. */
-  --ga-intent-disabled: #dce0e5; /** Заливка вимкненої кнопки будь-якого інтенту. */
-  --ga-status-critical: #cd4246; /** Критично: потрібне негайне рішення. Значок — ромб. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом. */
-  --ga-status-serious: #c87619; /** Серйозно: потребує уваги. Значок — трикутник. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом. */
-  --ga-status-caution: #866103; /** Увага: нестабільно, варто стежити. Значок — квадрат. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом. */
-  --ga-status-normal: #238551; /** Норма. Значок — коло. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом. */
-  --ga-status-standby: #147eb3; /** Очікування, доступно. Значок — кільце. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом. */
-  --ga-status-off: #738091; /** Вимкнено, недоступно. Значок — коло з рискою. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом. */
-  --ga-quality-mark: #5f6b7c; /** Поділки DataQualityBadge. Якість — не статус і не колір даних. */
+  --ga-border-subtle: #e0e0e0; /** Розділювачі рядків таблиці й секцій панелі. */
+  --ga-border-default: #c6c6c6; /** Межі панелей і карток. */
+  --ga-border-control: #6f6f6f; /** Межі полів вводу, чекбоксів, селектів (контраст не менше 3:1). */
+  --ga-focus-ring: #0f62fe; /** Кільце фокусу клавіатури, 2px. */
+  --ga-intent-primary-rest: #0f62fe; /** Основна дія. Єдиний акцентний колір інтерфейсу; не для даних на карті. */
+  --ga-intent-primary-hover: #0050e6; /** intent-primary під курсором. */
+  --ga-intent-primary-active: #002d9c; /** intent-primary натиснутий. */
+  --ga-intent-success-rest: #198038; /** Підтвердження успішної дії (не статус об'єкта). */
+  --ga-intent-success-hover: #166f31; /** intent-success під курсором. */
+  --ga-intent-success-active: #044317; /** intent-success натиснутий. */
+  --ga-intent-warning-rest: #f1c21b; /** Попередження про дію (не статус об'єкта). Текст на заливці — text-on-warning. */
+  --ga-intent-warning-hover: #d2a106; /** intent-warning під курсором. */
+  --ga-intent-warning-active: #b28600; /** intent-warning натиснутий. */
+  --ga-intent-danger-rest: #da1e28; /** Небезпечна дія: видалення, скидання фільтрів. */
+  --ga-intent-danger-hover: #b81921; /** intent-danger під курсором. */
+  --ga-intent-danger-active: #750e13; /** intent-danger натиснутий. */
+  --ga-intent-disabled: #c6c6c6; /** Заливка вимкненої кнопки будь-якого інтенту. */
+  --ga-status-critical: #da1e28; /** Критично: потрібне негайне рішення. Значок — ромб. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом. */
+  --ga-status-serious: #ba4e00; /** Серйозно: потребує уваги. Значок — трикутник. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом. */
+  --ga-status-caution: #8e6a00; /** Увага: нестабільно, варто стежити. Значок — квадрат. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом. */
+  --ga-status-normal: #198038; /** Норма. Значок — коло. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом. */
+  --ga-status-standby: #0043ce; /** Очікування, доступно. Значок — кільце. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом. */
+  --ga-status-off: #6f6f6f; /** Вимкнено, недоступно. Значок — коло з рискою. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом. */
+  --ga-quality-mark: #525252; /** Поділки DataQualityBadge. Якість — не статус і не колір даних. */
   --ga-space-1: 4px; /** Відступ між значком і текстом. */
   --ga-space-2: 8px; /** Між елементами всередині контролу; щільний режим. */
   --ga-space-3: 12px; /** Внутрішній відступ картки в щільному режимі. */
@@ -318,8 +193,8 @@
   --ga-motion-duration-fast: 120ms; /** Наведення, перемикачі. */
   --ga-motion-duration-base: 200ms; /** Розгортання панелей. Найдовша дозволена анімація. */
   --ga-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1); /** Стандартна крива для всіх переходів. */
-  --ga-shadow-sm: 0px 1px 2px 0px rgba(17, 20, 24, 0.12); /** Плаваючі контроли карти й легенда. Найбільша тінь для елементів на сторінці. */
-  --ga-shadow-md: 0px 4px 12px 0px rgba(17, 20, 24, 0.16); /** Лише меню, поповери й тултіпи над усім іншим. */
+  --ga-shadow-sm: 0px 1px 2px 0px rgba(0, 0, 0, 0.12); /** Плаваючі контроли карти й легенда. Найбільша тінь для елементів на сторінці. */
+  --ga-shadow-md: 0px 4px 12px 0px rgba(0, 0, 0, 0.16); /** Лише меню, поповери й тултіпи над усім іншим. */
   --ga-font-family-sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Інтерфейс. Inter з Google Fonts, з кирилицею. */
   --ga-font-family-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace; /** Коди, ідентифікатори КАТОТТГ. */
 }

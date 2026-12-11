@@ -1,74 +1,75 @@
 {
+  "$description": "Темна тема (data-theme=\"dark\"): нейтралі карти з Carbon g100; послідовні шкали ColorBrewer в оберненому порядку, категорії Set2.",
   "map": {
     "land": {
       "$type": "color",
-      "$value": "{palette.gray.dark-2}"
+      "$value": "{carbon.gray.90}"
     },
     "water": {
       "$type": "color",
-      "$value": "{palette.gray.black}"
+      "$value": "{carbon.black}"
     },
     "roads": {
       "$type": "color",
-      "$value": "{palette.gray.dark-4}"
+      "$value": "{carbon.gray.80}"
     },
     "labels": {
       "$type": "color",
-      "$value": "{palette.gray.3}"
+      "$value": "{carbon.gray.40}"
     },
     "label-halo": {
       "$type": "color",
-      "$value": "{palette.gray.dark-1}"
+      "$value": "{carbon.gray.100}"
     },
     "boundary": {
       "oblast": {
         "$type": "color",
-        "$value": "{palette.gray.4}"
+        "$value": "{carbon.gray.30}"
       },
       "raion": {
         "$type": "color",
-        "$value": "{palette.gray.1}"
+        "$value": "{carbon.gray.60}"
       },
       "hromada": {
         "$type": "color",
-        "$value": "{palette.gray.dark-1}"
+        "$value": "{carbon.gray.100}"
       }
     },
     "seq": {
       "default": {
         "1": {
           "$type": "color",
-          "$value": "{dataviz.teal.5}"
+          "$value": "{dataviz.ylgnbu.5}"
         },
         "2": {
           "$type": "color",
-          "$value": "{dataviz.teal.4}"
+          "$value": "{dataviz.ylgnbu.4}"
         },
         "4": {
           "$type": "color",
-          "$value": "{dataviz.teal.2}"
+          "$value": "{dataviz.ylgnbu.2}"
         },
         "5": {
           "$type": "color",
-          "$value": "{dataviz.teal.1}"
+          "$value": "{dataviz.ylgnbu.1}"
         }
       },
       "alert": {
         "1": {
           "$type": "color",
-          "$value": "{dataviz.burgyl.5}"
+          "$value": "{dataviz.ylorrd.5}"
         },
         "2": {
           "$type": "color",
-          "$value": "{dataviz.burgyl.4}"
+          "$value": "{dataviz.ylorrd.4}"
         },
         "4": {
           "$type": "color",
-          "$value": "{dataviz.burgyl.2}"
+          "$value": "{dataviz.ylorrd.2}"
         },
         "5": {
           "$type": "color",
-          "$value": "{dataviz.burgyl.1}"
+          "$value": "{dataviz.ylorrd.1}"
         }
       }
     },
@@ -76,47 +77,81 @@
       "change": {
         "0": {
           "$type": "color",
-          "$value": "{palette.gray.dark-5}"
+          "$value": "{carbon.gray.70}"
         }
       }
     },
     "nodata": {
       "$type": "color",
-      "$value": "{palette.gray.dark-4}"
+      "$value": "{carbon.gray.80}"
     },
     "hover": {
       "$type": "color",
-      "$value": "{palette.gray.white}"
+      "$value": "{carbon.white}"
     },
     "selection": {
       "$type": "color",
-      "$value": "{palette.gray.white}"
+      "$value": "{carbon.white}"
+    },
+    "cat": {
+      "1": {
+        "$type": "color",
+        "$value": "{dataviz.set2.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{dataviz.set2.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{dataviz.set2.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{dataviz.set2.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{dataviz.set2.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{dataviz.set2.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{dataviz.set2.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{dataviz.set2.8}"
+      }
     }
   },
   "chart": {
     "axis": {
       "$type": "color",
-      "$value": "{palette.gray.4}"
+      "$value": "{carbon.gray.30}"
     },
     "grid": {
       "$type": "color",
-      "$value": "{palette.gray.dark-3}"
+      "$value": "{carbon.gray.80}"
     },
     "reference": {
       "$type": "color",
-      "$value": "{palette.gray.light-5}"
+      "$value": "{carbon.gray.10}"
     },
     "bar": {
       "$type": "color",
-      "$value": "{dataviz.teal.2}"
+      "$value": "{dataviz.ylgnbu.2}"
     },
     "bar-muted": {
       "$type": "color",
-      "$value": "{palette.gray.2}"
+      "$value": "{carbon.gray.60}"
     },
     "bar-selected": {
       "$type": "color",
-      "$value": "{dataviz.teal.1}"
+      "$value": "{dataviz.ylgnbu.1}"
     }
   }
 }

@@ -1,4 +1,4 @@
-// WCAG contrast check of the token pairs people read or must tell apart, in every palette × theme × набір шкал.
+// WCAG contrast check of the token pairs people read or must tell apart, in both themes.
 // Reads design-system/tokens.json (run npm run tokens:build first). Exits 1 on any failure.
 import { readFile } from "node:fs/promises";
 
@@ -41,27 +41,18 @@ checks.push(["map-labels", "map-land", 4.5], ["map-boundary-oblast", "map-land",
 let failures = 0;
 let pairs = 0;
 const THEMES = ds.color.themes.map((t) => t.id);
-const SCALES = ds.color.scales ?? [{ id: "carto", value: { light: {}, dark: {} } }];
-const modeOf = (themeId) => (themeId === "dark" || themeId.endsWith("-dark") ? "dark" : "light");
 for (const theme of THEMES) {
-  for (const scales of SCALES) {
-    // Значення токена: спершу з набору шкал (для токенів шкал), інакше з палітри й теми.
-    const val = (name) => scales.value[modeOf(theme)][name] ?? C[name][theme];
-    // Пари без токенів шкал однакові для всіх наборів: перевіряємо їх лише раз.
-    const own = scales === SCALES[0] ? checks : checks.filter(([fg, bg]) => fg in scales.value.light || bg in scales.value.light);
-    for (const [fg, bg, need] of own) {
-      pairs++;
-      let b = parse(val(bg));
-      if (b.a < 1) b = { rgb: over(b, parse(val("surface-panel"))), a: 1 };
-      const r = ratio(parse(val(fg)).rgb, b.rgb);
-      if (r < need) {
-        failures++;
-        console.log(`FAIL ${theme.padEnd(12)} ${scales.id.padEnd(11)} ${fg.padEnd(20)} on ${bg.padEnd(22)} ${r.toFixed(2)} (need ${need})`);
-      }
+  const val = (name) => C[name][theme];
+  for (const [fg, bg, need] of checks) {
+    pairs++;
+    let b = parse(val(bg));
+    if (b.a < 1) b = { rgb: over(b, parse(val("surface-panel"))), a: 1 };
+    const r = ratio(parse(val(fg)).rgb, b.rgb);
+    if (r < need) {
+      failures++;
+      console.log(`FAIL ${theme.padEnd(6)} ${fg.padEnd(20)} on ${bg.padEnd(22)} ${r.toFixed(2)} (need ${need})`);
     }
   }
 }
-console.log(
-  `contrast: ${pairs} pairs checked (${THEMES.join(", ")} × шкали ${SCALES.map((s) => s.id).join(", ")}), ${failures} failures`,
-);
+console.log(`contrast: ${pairs} pairs checked (${THEMES.join(", ")}), ${failures} failures`);
 process.exit(failures ? 1 : 0);

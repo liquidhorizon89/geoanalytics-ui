@@ -6,7 +6,7 @@
  * Canvas-рендерер (preferCanvas): CSS не діє, використовуйте choroplethCanvasStyle().
  */
 import type { Map as LeafletMap, Path, PathOptions } from "leaflet";
-import { color, sizes, type ColorToken, type Palette, type ScaleSet, type Theme } from "../tokens/tokens";
+import { color, sizes, type ColorToken, type Theme } from "../tokens/tokens";
 import type { MapScale } from "../components/map/scales";
 
 export type { MapScale } from "../components/map/scales";
@@ -75,16 +75,10 @@ export function choroplethStyle(index: number | null, state: ChoroplethState = {
 const px = (v: string | number) => (typeof v === "number" ? v : parseFloat(v));
 const CHANGE = ["m2", "m1", "0", "p1", "p2"];
 
-/** PathOptions для Canvas-рендерера: кольори з токенів як рядки для заданої теми, палітри й набору шкал. */
-export function choroplethCanvasStyle(
-  index: number | null,
-  state: ChoroplethState = {},
-  theme: Theme = "light",
-  palette: Palette = "blueprint",
-  scales: ScaleSet = "carto",
-): PathOptions {
+/** PathOptions для Canvas-рендерера: кольори з токенів як рядки для заданої теми. */
+export function choroplethCanvasStyle(index: number | null, state: ChoroplethState = {}, theme: Theme = "light"): PathOptions {
   const { scale = "default", quality = "high", hovered, selected, compared } = state;
-  const c = (n: string) => color(n as ColorToken, theme, palette, scales);
+  const c = (n: string) => color(n as ColorToken, theme);
   const fill =
     index == null
       ? c("map-nodata")

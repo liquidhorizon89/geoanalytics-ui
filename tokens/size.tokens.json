@@ -195,7 +195,7 @@
     "sm": {
       "$type": "shadow",
       "$value": {
-        "color": "rgba(17, 20, 24, 0.12)",
+        "color": "rgba(0, 0, 0, 0.12)",
         "offsetX": "0px",
         "offsetY": "1px",
         "blur": "2px",
@@ -206,7 +206,7 @@
     "md": {
       "$type": "shadow",
       "$value": {
-        "color": "rgba(17, 20, 24, 0.16)",
+        "color": "rgba(0, 0, 0, 0.16)",
         "offsetX": "0px",
         "offsetY": "4px",
         "blur": "12px",

@@ -1,20 +1,12 @@
 /*
  * Дизайн-система «Геоаналітика»: точка входу стилів.
  * Значення приходять лише з tokens-*.css (згенеровано з tokens/). Тут — тільки зв'язування.
- * Атрибути на <html>: тема data-theme="dark", палітра data-palette="carbon" | "astro"
- * (без атрибута — Blueprint), шкали даних карти data-scales="colorbrewer" (без атрибута — CARTOColors).
- * Шкали не залежать від палітри.
+ * Кольори інтерфейсу — IBM Carbon, шкали даних — ColorBrewer. Темну тему вмикає data-theme="dark" на <html>.
  */
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
 @import "./tokens-light.css";
 @import "./tokens-dark.css";
-@import "./tokens-carbon-light.css";
-@import "./tokens-carbon-dark.css";
-@import "./tokens-astro-light.css";
-@import "./tokens-astro-dark.css";
-@import "./tokens-scales-colorbrewer-light.css";
-@import "./tokens-scales-colorbrewer-dark.css";
 @import "./leaflet.css";
 
 /* Класи шукаються лише в src/. Застосунок додає свої файли: @source "../app"; */
@@ -97,7 +89,7 @@
   --color-border: var(--ga-border-default);
   --color-input: var(--ga-border-control);
   --color-ring: var(--ga-focus-ring);
-  /* Серії діаграм shadcn (Chart) — категоріальні кольори даних; залежать від набору шкал. */
+  /* Серії діаграм shadcn (Chart) — категоріальні кольори даних. */
   --color-chart-1: var(--ga-map-cat-1);
   --color-chart-2: var(--ga-map-cat-2);
   --color-chart-3: var(--ga-map-cat-3);

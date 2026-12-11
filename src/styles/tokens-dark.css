@@ -1,84 +1,84 @@
 /**
- * Blueprint · темна. Згенеровано з tokens/*.tokens.json командою npm run tokens:build.
+ * Темна тема. Згенеровано з tokens/*.tokens.json командою npm run tokens:build.
  * Не редагуйте вручну.
  */
 
 [data-theme="dark"] {
-  --ga-map-land: #252a31;
-  --ga-map-water: #111418;
-  --ga-map-roads: #383e47;
-  --ga-map-labels: #8f99a8;
-  --ga-map-label-halo: #1c2127;
-  --ga-map-boundary-oblast: #abb3bf;
-  --ga-map-boundary-raion: #5f6b7c;
-  --ga-map-boundary-hromada: #1c2127;
-  --ga-map-seq-default-1: #2a5674;
-  --ga-map-seq-default-2: #45829b;
-  --ga-map-seq-default-3: #68abb8; /** Основна послідовна шкала, клас 3 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими. */
-  --ga-map-seq-default-4: #96d0d1;
-  --ga-map-seq-default-5: #d1eeea;
-  --ga-map-seq-alert-1: #70284a;
-  --ga-map-seq-alert-2: #b24b65;
-  --ga-map-seq-alert-3: #dc7176; /** Шкала потреби або ризику, клас 3 з 5. Лише там, де більше = гірше. У темній темі порядок обернено. */
-  --ga-map-seq-alert-4: #f2a28a;
-  --ga-map-seq-alert-5: #fbe6c5;
-  --ga-map-div-change-0: #404854;
-  --ga-map-div-change-m2: #a16928; /** Карта зміни: сильне зменшення. Набір CARTOColors — Earth (коричневий = зменшення, бірюзовий = зростання); ColorBrewer — PuOr. */
-  --ga-map-div-change-m1: #caa873; /** Карта зміни: зменшення. Набір CARTOColors — Earth (коричневий = зменшення, бірюзовий = зростання); ColorBrewer — PuOr. */
-  --ga-map-div-change-p1: #98b7b2; /** Карта зміни: зростання. Набір CARTOColors — Earth (коричневий = зменшення, бірюзовий = зростання); ColorBrewer — PuOr. */
-  --ga-map-div-change-p2: #2887a1; /** Карта зміни: сильне зростання. Набір CARTOColors — Earth (коричневий = зменшення, бірюзовий = зростання); ColorBrewer — PuOr. */
-  --ga-map-cat-1: #88ccee; /** Категорія 1 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-cat-2: #cc6677; /** Категорія 2 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-cat-3: #ddcc77; /** Категорія 3 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-cat-4: #117733; /** Категорія 4 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-cat-5: #332288; /** Категорія 5 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-cat-6: #aa4499; /** Категорія 6 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-cat-7: #44aa99; /** Категорія 7 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-cat-8: #999933; /** Категорія 8 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-nodata: #383e47;
+  --ga-map-land: #262626;
+  --ga-map-water: #000000;
+  --ga-map-roads: #393939;
+  --ga-map-labels: #a8a8a8;
+  --ga-map-label-halo: #161616;
+  --ga-map-boundary-oblast: #c6c6c6;
+  --ga-map-boundary-raion: #6f6f6f;
+  --ga-map-boundary-hromada: #161616;
+  --ga-map-seq-default-1: #253494;
+  --ga-map-seq-default-2: #2c7fb8;
+  --ga-map-seq-default-3: #41b6c4; /** Основна послідовна шкала, клас 3 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими. */
+  --ga-map-seq-default-4: #a1dab4;
+  --ga-map-seq-default-5: #ffffcc;
+  --ga-map-seq-alert-1: #bd0026;
+  --ga-map-seq-alert-2: #f03b20;
+  --ga-map-seq-alert-3: #fd8d3c; /** Шкала потреби або ризику, клас 3 з 5. Лише там, де більше = гірше. У темній темі порядок обернено. */
+  --ga-map-seq-alert-4: #fecc5c;
+  --ga-map-seq-alert-5: #ffffb2;
+  --ga-map-div-change-0: #525252;
+  --ga-map-div-change-m2: #e66101; /** Карта зміни: сильне зменшення. ColorBrewer PuOr: помаранчевий = зменшення, фіолетовий = зростання. */
+  --ga-map-div-change-m1: #fdb863; /** Карта зміни: зменшення. ColorBrewer PuOr: помаранчевий = зменшення, фіолетовий = зростання. */
+  --ga-map-div-change-p1: #b2abd2; /** Карта зміни: зростання. ColorBrewer PuOr: помаранчевий = зменшення, фіолетовий = зростання. */
+  --ga-map-div-change-p2: #5e3c99; /** Карта зміни: сильне зростання. ColorBrewer PuOr: помаранчевий = зменшення, фіолетовий = зростання. */
+  --ga-map-cat-1: #66c2a5;
+  --ga-map-cat-2: #fc8d62;
+  --ga-map-cat-3: #8da0cb;
+  --ga-map-cat-4: #e78ac3;
+  --ga-map-cat-5: #a6d854;
+  --ga-map-cat-6: #ffd92f;
+  --ga-map-cat-7: #e5c494;
+  --ga-map-cat-8: #b3b3b3;
+  --ga-map-nodata: #393939;
   --ga-map-hover: #ffffff;
   --ga-map-selection: #ffffff;
-  --ga-chart-axis: #abb3bf;
-  --ga-chart-grid: #2f343c;
-  --ga-chart-reference: #f6f7f9;
-  --ga-chart-bar: #96d0d1;
-  --ga-chart-bar-muted: #738091;
-  --ga-chart-bar-selected: #d1eeea;
-  --ga-surface-canvas: #1c2127;
-  --ga-surface-panel: #252a31;
-  --ga-surface-raised: #2f343c;
-  --ga-surface-overlay: #383e47;
-  --ga-surface-hover: #383e47;
-  --ga-surface-selected: rgba(76, 144, 240, 0.2);
-  --ga-text-primary: #f6f7f9;
-  --ga-text-secondary: #abb3bf;
-  --ga-text-disabled: #5f6b7c;
-  --ga-text-inverse: #1c2127;
+  --ga-chart-axis: #c6c6c6;
+  --ga-chart-grid: #393939;
+  --ga-chart-reference: #f4f4f4;
+  --ga-chart-bar: #a1dab4;
+  --ga-chart-bar-muted: #6f6f6f;
+  --ga-chart-bar-selected: #ffffcc;
+  --ga-surface-canvas: #161616;
+  --ga-surface-panel: #262626;
+  --ga-surface-raised: #393939;
+  --ga-surface-overlay: #393939;
+  --ga-surface-hover: #333333;
+  --ga-surface-selected: #393939;
+  --ga-text-primary: #f4f4f4;
+  --ga-text-secondary: #c6c6c6;
+  --ga-text-disabled: rgba(244, 244, 244, 0.25);
+  --ga-text-inverse: #161616;
   --ga-text-on-intent: #ffffff; /** Текст і значки на заливці intent-primary, -success, -danger. */
-  --ga-text-on-warning: #1c2127; /** Текст і значки на заливці intent-warning. */
-  --ga-text-link: #8abbff;
-  --ga-border-subtle: #2f343c;
-  --ga-border-default: #404854;
-  --ga-border-control: #8f99a8;
-  --ga-focus-ring: #4c90f0;
-  --ga-intent-primary-rest: #2d72d2; /** Основна дія. Єдиний акцентний колір інтерфейсу; не для даних на карті. */
-  --ga-intent-primary-hover: #215db0; /** intent-primary під курсором. */
-  --ga-intent-primary-active: #184a90; /** intent-primary натиснутий. */
-  --ga-intent-success-rest: #238551; /** Підтвердження успішної дії (не статус об'єкта). */
-  --ga-intent-success-hover: #1c6e42; /** intent-success під курсором. */
-  --ga-intent-success-active: #165a36; /** intent-success натиснутий. */
-  --ga-intent-warning-rest: #fbb360; /** Попередження про дію (не статус об'єкта). Текст на заливці — text-on-warning. */
-  --ga-intent-warning-hover: #ec9a3c; /** intent-warning під курсором. */
-  --ga-intent-warning-active: #c87619; /** intent-warning натиснутий. */
-  --ga-intent-danger-rest: #cd4246; /** Небезпечна дія: видалення, скидання фільтрів. */
-  --ga-intent-danger-hover: #ac2f33; /** intent-danger під курсором. */
-  --ga-intent-danger-active: #8e292c; /** intent-danger натиснутий. */
-  --ga-intent-disabled: #383e47;
-  --ga-status-critical: #e76a6e;
-  --ga-status-serious: #ec9a3c;
-  --ga-status-caution: #f0b726;
-  --ga-status-normal: #32a467;
-  --ga-status-standby: #3fa6da;
-  --ga-status-off: #8f99a8;
-  --ga-quality-mark: #abb3bf;
+  --ga-text-on-warning: #161616; /** Текст і значки на заливці intent-warning. */
+  --ga-text-link: #78a9ff;
+  --ga-border-subtle: #393939;
+  --ga-border-default: #525252;
+  --ga-border-control: #8d8d8d;
+  --ga-focus-ring: #ffffff;
+  --ga-intent-primary-rest: #0f62fe; /** Основна дія. Єдиний акцентний колір інтерфейсу; не для даних на карті. */
+  --ga-intent-primary-hover: #0050e6; /** intent-primary під курсором. */
+  --ga-intent-primary-active: #002d9c; /** intent-primary натиснутий. */
+  --ga-intent-success-rest: #198038; /** Підтвердження успішної дії (не статус об'єкта). */
+  --ga-intent-success-hover: #166f31; /** intent-success під курсором. */
+  --ga-intent-success-active: #044317; /** intent-success натиснутий. */
+  --ga-intent-warning-rest: #f1c21b; /** Попередження про дію (не статус об'єкта). Текст на заливці — text-on-warning. */
+  --ga-intent-warning-hover: #d2a106; /** intent-warning під курсором. */
+  --ga-intent-warning-active: #b28600; /** intent-warning натиснутий. */
+  --ga-intent-danger-rest: #da1e28; /** Небезпечна дія: видалення, скидання фільтрів. */
+  --ga-intent-danger-hover: #b81921; /** intent-danger під курсором. */
+  --ga-intent-danger-active: #750e13; /** intent-danger натиснутий. */
+  --ga-intent-disabled: #393939;
+  --ga-status-critical: #fa4d56;
+  --ga-status-serious: #ff832b;
+  --ga-status-caution: #f1c21b;
+  --ga-status-normal: #42be65;
+  --ga-status-standby: #4589ff;
+  --ga-status-off: #8d8d8d;
+  --ga-quality-mark: #c6c6c6;
 }

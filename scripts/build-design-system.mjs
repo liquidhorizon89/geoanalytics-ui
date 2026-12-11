@@ -53,13 +53,12 @@ const tokens = JSON.parse(await read("design-system/tokens.json"));
 const firstTheme = tokens.color.themes[0].id;
 const firstValue = (t) => (typeof t.value === "string" ? t.value : t.value[firstTheme]);
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
+const indexExports = [...(await read("src/index.ts")).matchAll(/export \{([^}]*)\} from "\.\/([^"]+)";/g)];
 const sourceFiles = Object.fromEntries(
-  await Promise.all(
-    components.map(async (c) => {
-      const exportLine = (await read("src/index.ts")).split("\n").find((l) => new RegExp(`[{,]\\s*${c.name}[,\\s}]`).test(l));
-      return [c.name, exportLine ? `src/${/from "\.\/(.+)"/.exec(exportLine)[1]}.tsx` : c.story];
-    }),
-  ),
+  components.map((c) => {
+    const from = indexExports.find((m) => m[1].split(",").some((n) => n.trim() === c.name))?.[2];
+    return [c.name, from ? `src/${from}.tsx` : c.story];
+  }),
 );
 tokens.meta = {
   ...tokens.meta,
@@ -78,16 +77,15 @@ await write(join(OUT, "tokens.json"), JSON.stringify(tokens, null, 2) + "\n");
 // -------------------------------------------------- змінні --ga-* → токени сторінки
 // Сторінка дизайн-системи оголошує кожен токен як --<назва> для кожної теми, а компоненти читають --ga-<назва>.
 // Тут --ga-<назва> посилається на --<назва> (із запасним значенням першої теми), тож тема й правки на сторінці
-// одразу видно в прев'ю. Примітивні кроки палітр компонентам не потрібні й сюди не потрапляють.
+// одразу видно в прев'ю. Примітивні кроки Carbon і ColorBrewer компонентам не потрібні й сюди не потрапляють.
 const pageTokens = new Map(
   Object.values(tokens)
     .flatMap((family) => (Array.isArray(family?.tokens) ? family.tokens : []))
     .map((t) => [t.name, t]),
 );
-const SCALE_SETS = [...new Set([...pageTokens.keys()].map((n) => /^([a-z]+)-(?:map|chart)-/.exec(n)?.[1]).filter(Boolean))];
 const families = tokens.type.families;
 const declared = [...(await read("src/styles/tokens-light.css")).matchAll(/^\s*--ga-([a-z0-9-]+):\s*(.+?);/gm)].map((m) => [m[1], m[2]]);
-const PRIMITIVE = /^(palette|dataviz|carbon|astro)-/;
+const PRIMITIVE = /^(carbon|dataviz)-/;
 const lines = [];
 for (const [name, value] of declared) {
   if (PRIMITIVE.test(name)) continue;
@@ -97,16 +95,11 @@ for (const [name, value] of declared) {
     lines.push(`  --ga-${name}: ${value.replace(families.sans, "var(--ga-font-family-sans)").replace(families.mono, "var(--ga-font-family-mono)")};`);
   else lines.push(`  --ga-${name}: ${value};`);
 }
-const scaleBlocks = SCALE_SETS.map((set) => {
-  const own = [...pageTokens.keys()].filter((n) => n.startsWith(`${set}-`));
-  return `[data-scales="${set}"] {\n${own.map((n) => `  --ga-${n.slice(set.length + 1)}: var(--${n}, ${firstValue(pageTokens.get(n))});`).join("\n")}\n}`;
-});
 const aliases = [
   "/* Згенеровано scripts/build-design-system.mjs: змінні компонентів беруть значення з токенів сторінки. */",
   `:root {\n${lines.join("\n")}\n}`,
-  ...scaleBlocks,
-  // Теми сторінки називаються light, dark, carbon-light, carbon-dark…; у коді темну тему вмикає data-theme="dark".
-  'html[data-theme$="-dark"] { color-scheme: dark; }',
+  // Тема сторінки ставить data-theme на <html> кадру: light або dark, як і в коді.
+  'html[data-theme="dark"] { color-scheme: dark; }',
 ].join("\n\n");
 await write(join(TMP, "aliases.css"), aliases + "\n");
 
@@ -187,7 +180,7 @@ for (const dir of ["ui", "data", "map", "shell"]) {
 }
 await write(
   join(OUT, "components/index.d.ts"),
-  `// Типи компонентів «Геоаналітики», зібрані з dist/types як довідка (імпорти між файлами прибрано).\nimport type * as React from "react";\nexport type Palette = "blueprint" | "carbon" | "astro";\nexport type Theme = "light" | "dark";\nexport type ScaleSet = "carto" | "colorbrewer";\n\n${dts.join("\n\n")}\n`,
+  `// Типи компонентів «Геоаналітики», зібрані з dist/types як довідка (імпорти між файлами прибрано).\nimport type * as React from "react";\nexport type Theme = "light" | "dark";\n\n${dts.join("\n\n")}\n`,
 );
 
 // ----------------------------------------------------------- картки компонентів
