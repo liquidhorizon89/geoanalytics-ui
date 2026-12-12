@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
-import { GeoJSON, MapContainer, ScaleControl, TileLayer, useMap } from "react-leaflet";
+import { GeoJSON, MapContainer, ScaleControl, TileLayer, ZoomControl, useMap } from "react-leaflet";
 import { geoJSON, type Path } from "leaflet";
 import {
   choroplethStyle,
@@ -43,6 +43,8 @@ export interface MapViewProps {
   compareIds: string[];
   onSelect: (id: string) => void;
   onHover: (id: string | null) => void;
+  /** Ширина лівої панелі під час першого показу: від неї залежить, куди вписати території. */
+  leftPanelWidth: number;
 }
 
 function Choropleth(props: MapViewProps) {
@@ -107,13 +109,22 @@ function Choropleth(props: MapViewProps) {
 
 const BOUNDS = geoJSON(HROMADAS).getBounds();
 
+// Плаваючий макет: карта лежить під панелями, тож території вписуємо у вільну область
+// праворуч від лівої панелі й легенди, ліворуч від профілю й над таблицею.
+const fitPadding = (leftPanelWidth: number) => ({
+  paddingTopLeft: [12 + leftPanelWidth + 12 + 12 + 210 + 16, 12 + 48 + 12 + 12] as [number, number],
+  paddingBottomRight: [12 + 360 + 12 + 16, 12 + Math.round(0.34 * (window.innerHeight - 84)) + 12 + 16] as [number, number],
+});
+
 /** Карта демо: Leaflet із підкладкою CARTO, якщо є ключ (типово в тон темі), хороплета класами з токенів. */
 export function MapView(props: MapViewProps) {
   return (
     <MapContainer
       bounds={BOUNDS}
-      // Місце під легенду ліворуч і під перемикач підкладки вгорі.
-      boundsOptions={{ paddingTopLeft: [280, 56], paddingBottomRight: [24, 24] }}
+      boundsOptions={fitPadding(props.leftPanelWidth)}
+      zoomSnap={0.25}
+      // Зум стоїть унизу праворуч, над атрибуцією: лівий бік вільної області лишається легенді.
+      zoomControl={false}
       minZoom={6}
       maxZoom={12}
       className="absolute inset-0"
@@ -128,6 +139,7 @@ export function MapView(props: MapViewProps) {
         />
       )}
       <Choropleth {...props} />
+      <ZoomControl position="bottomright" zoomInTitle="Наблизити" zoomOutTitle="Віддалити" />
       <ScaleControl position="bottomleft" imperial={false} />
     </MapContainer>
   );

@@ -21,7 +21,7 @@
 - **Тема — лише атрибут `data-theme` на `<html>`** через `applyTheme()`; не ставте його на вкладені елементи.
 - **Текст — утиліти `type-*`** (`type-body`, `type-kpi`…). Не поєднуйте їх з `font-*` чи `text-[size]`.
 - **Leaflet, SVG-шари:** клас через `choroplethStyle()` / `className`, колір через CSS `var(--ga-map-…)`. **Canvas-шари:** лише `choroplethCanvasStyle()` з кольорами з `tokens.ts`.
-- **Порядок шарів:** панелі з `createMapPanes()`: choropleth → boundaries → labels → selection. Оверлеї над картою — `z-panel` і вище; контроли Leaflet мають z-index 1000.
+- **Порядок шарів:** панелі з `createMapPanes()`: choropleth → boundaries → labels → selection. Оверлеї над картою — `z-panel` і вище; контроли Leaflet мають z-index 1000. Легенду, перемикач підкладки й `CompareTray` передавайте в `mapOverlay` оболонки `AppShell`, а не в `children`: у макеті `floating` вони стають у вільну від панелей область карти.
 - **Кожен KPI, легенда й таблиця мають `SourceFootnote`** (джерело, дата, покриття) і, де є оцінка, `DataQualityBadge`.
 - **Хороплета — до 5 класів**; «Немає даних» — окремий клас зі штрихуванням; виділення — контуром, а не заливкою.
 - **Напівпрозорий фон — лише `bg-on-map`** (легенда й контроли над картою), а на ньому лише `text-fg` і `text-fg-secondary`. Посилання, поля й статуси над картою — на суцільному `bg-raised`. Модифікаторів прозорості на фонах (`bg-raised/80`) не додавати.

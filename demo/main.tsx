@@ -2,7 +2,7 @@ import "leaflet/dist/leaflet.css";
 import "./styles.css";
 import { StrictMode, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Download, FilePlus2, GitCompareArrows, Moon, Sun } from "lucide-react";
+import { ChevronDown, ChevronUp, Download, FilePlus2, GitCompareArrows, Moon, Sun } from "lucide-react";
 import {
   AppShell,
   AttributeTable,
@@ -50,6 +50,7 @@ const median = (xs: number[]) => {
   return s.length % 2 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
 };
 
+const NARROW = window.innerWidth < 1200;
 const SOURCE = { source: "Демо-дані", date: "31.03.2026", coverage: "92% громад" };
 
 // Демо відкривається в темній темі. Світла живе в URL (?theme=light), щоб посилання відкривалося так само.
@@ -69,7 +70,9 @@ function App() {
   const [opacity, setOpacity] = useState(1);
   const [boundaries, setBoundaries] = useState(true);
   const [minPopulation, setMinPopulation] = useState<number | null>(5000);
-  const [leftCollapsed, setLeftCollapsed] = useState(false);
+  // У вузькому вікні ліва панель стартує згорнутою, щоб карті й таблиці вистачило місця.
+  const [leftCollapsed, setLeftCollapsed] = useState(NARROW);
+  const [tableOpen, setTableOpen] = useState(true);
 
   const indicator = INDICATORS.find((i) => i.id === indicatorId)!;
   const field = indicator.id as "coverage" | "gap";
@@ -117,7 +120,7 @@ function App() {
     setCompareIds((ids) => (ids.includes(id) ? ids : ids.length >= 4 ? ids : [...ids, id]));
 
   const columns: AttributeColumn<HromadaRow>[] = [
-    { key: "name", header: "Громада", sortable: true },
+    { key: "name", header: "Громада", sortable: true, format: (v) => <span className="whitespace-nowrap">{v as string}</span> },
     { key: "population", header: "Населення, осіб", align: "right", sortable: true, format: (v) => fmt(v as number) },
     { key: "coverage", header: "Покриття, %", align: "right", sortable: true, format: (v) => fmt(v as number | null, 1) },
     { key: "gap", header: "Розрив, бали", align: "right", sortable: true, format: (v) => fmt(v as number | null) },
@@ -127,6 +130,7 @@ function App() {
 
   return (
     <AppShell
+      layout="floating"
       title="Геоаналітика"
       breadcrumb={
         <Breadcrumb aria-label="Територія">
@@ -306,17 +310,58 @@ function App() {
         </SidePanel>
       }
       bottom={
-        <AttributeTable
-          caption="Громади умовної області"
-          columns={columns}
-          rows={rows}
-          selectedId={selectedId}
-          onSelect={setSelectedId}
-          onHover={setHoveredId}
-          pinnedIds={compareIds}
-          searchable
-          compact
-        />
+        <>
+          <div className={`flex h-10 shrink-0 items-center gap-2 pl-4 pr-1.5 ${tableOpen ? "border-b border-line-subtle" : ""}`}>
+            <h2 className="type-subheading text-fg">Громади області</h2>
+            <span className="type-body-sm text-fg-secondary tabular-nums">{rows.length}</span>
+            <span className="flex-1" />
+            <IconButton
+              size="sm"
+              label={tableOpen ? "Згорнути таблицю" : "Розгорнути таблицю"}
+              icon={tableOpen ? <ChevronDown /> : <ChevronUp />}
+              onClick={() => setTableOpen((open) => !open)}
+              tooltipSide="top"
+            />
+          </div>
+          {tableOpen && (
+            <AttributeTable
+              caption="Громади умовної області"
+              columns={columns}
+              rows={rows}
+              selectedId={selectedId}
+              onSelect={setSelectedId}
+              onHover={setHoveredId}
+              pinnedIds={compareIds}
+              searchable
+              compact
+            />
+          )}
+        </>
+      }
+      mapOverlay={
+        <>
+          {BASEMAP_KEY && (
+            <BasemapSwitcher className="pointer-events-auto absolute right-3 top-3" value={basemap} onChange={setBasemapChoice} />
+          )}
+          {compareIds.length > 0 && (
+            <CompareTray
+              className="pointer-events-auto absolute left-1/2 top-3 -translate-x-1/2"
+              items={compareIds.map((id) => ({ id, name: allRows.find((r) => r.id === id)?.name ?? id }))}
+              onRemove={(id) => setCompareIds((ids) => ids.filter((x) => x !== id))}
+              onClear={() => setCompareIds([])}
+            />
+          )}
+          <MapLegend
+            className="pointer-events-auto absolute bottom-10 left-3"
+            title={indicator.name}
+            unit={indicator.unit}
+            scale={indicator.scale}
+            classes={classLabels(breaks)}
+            showQuality
+            method="Квантилі серед громад області"
+            source={SOURCE}
+          />
+        </>
       }
     >
       <MapView
@@ -332,30 +377,8 @@ function App() {
         compareIds={compareIds}
         onSelect={setSelectedId}
         onHover={setHoveredId}
+        leftPanelWidth={NARROW ? 44 : 280}
       />
-      <div className="pointer-events-none absolute inset-0 z-panel">
-        {BASEMAP_KEY && (
-          <BasemapSwitcher className="pointer-events-auto absolute right-3 top-3" value={basemap} onChange={setBasemapChoice} />
-        )}
-        {compareIds.length > 0 && (
-          <CompareTray
-            className="pointer-events-auto absolute left-1/2 top-3 -translate-x-1/2"
-            items={compareIds.map((id) => ({ id, name: allRows.find((r) => r.id === id)?.name ?? id }))}
-            onRemove={(id) => setCompareIds((ids) => ids.filter((x) => x !== id))}
-            onClear={() => setCompareIds([])}
-          />
-        )}
-        <MapLegend
-          className="pointer-events-auto absolute bottom-10 left-3"
-          title={indicator.name}
-          unit={indicator.unit}
-          scale={indicator.scale}
-          classes={classLabels(breaks)}
-          showQuality
-          method="Квантилі серед громад області"
-          source={SOURCE}
-        />
-      </div>
     </AppShell>
   );
 }

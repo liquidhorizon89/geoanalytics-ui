@@ -1,6 +1,6 @@
 import { AppShell, SidePanel } from "../index";
 
-export default { title: "Оболонка/AppShell", component: AppShell, parameters: { preview: { layout: "column", height: 312 } } };
+export default { title: "Оболонка/AppShell", component: AppShell, parameters: { preview: { layout: "column", height: 720 } } };
 
 export const Default = {
   args: {
@@ -19,5 +19,20 @@ export const Default = {
       </SidePanel>
     ),
     children: <div className="grid h-full place-items-center bg-map-land type-body-sm text-fg-secondary">Карта</div>,
+  },
+};
+
+// Карта на весь екран, панелі плавають над нею; легенда йде в mapOverlay і стає у вільну область карти.
+export const Floating = {
+  args: {
+    ...Default.args,
+    layout: "floating",
+    className: "h-96",
+    bottom: <div className="px-4 py-2 type-body-sm text-fg-secondary">Таблиця громад</div>,
+    mapOverlay: (
+      <div className="pointer-events-auto absolute bottom-0 left-0 rounded-lg border border-line bg-on-map px-3 py-2 type-body-sm text-fg shadow-sm">
+        Легенда
+      </div>
+    ),
   },
 };

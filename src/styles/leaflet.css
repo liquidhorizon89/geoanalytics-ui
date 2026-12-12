@@ -12,6 +12,20 @@
   color: var(--ga-text-link);
 }
 
+/* Плаваючий макет AppShell: кути контролів зсуваються на відступи вільної області карти. */
+.leaflet-container .leaflet-top {
+  top: var(--ga-map-inset-top, 0px);
+}
+.leaflet-container .leaflet-bottom {
+  bottom: var(--ga-map-inset-bottom, 0px);
+}
+.leaflet-container .leaflet-left {
+  left: var(--ga-map-inset-left, 0px);
+}
+.leaflet-container .leaflet-right {
+  right: var(--ga-map-inset-right, 0px);
+}
+
 /* Зум і будь-які .leaflet-bar */
 .leaflet-touch .leaflet-bar,
 .leaflet-bar {

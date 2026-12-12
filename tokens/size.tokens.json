@@ -34,17 +34,17 @@
   "radius": {
     "sm": {
       "$type": "dimension",
-      "$value": "2px",
+      "$value": "4px",
       "$description": "Чіпи, бейджі, позначки легенди."
     },
     "md": {
       "$type": "dimension",
-      "$value": "4px",
+      "$value": "8px",
       "$description": "Кнопки, поля вводу, картки."
     },
     "lg": {
       "$type": "dimension",
-      "$value": "6px",
+      "$value": "12px",
       "$description": "Панелі, що плавають над картою; поповери."
     }
   },
