@@ -33,7 +33,6 @@
   --color-fg-disabled: var(--ga-text-disabled);
   --color-fg-inverse: var(--ga-text-inverse);
   --color-fg-on-intent: var(--ga-text-on-intent);
-  --color-fg-on-warning: var(--ga-text-on-warning);
   --color-link: var(--ga-text-link);
 
   --color-line-subtle: var(--ga-border-subtle);
@@ -44,12 +43,6 @@
   --color-primary: var(--ga-intent-primary-rest);
   --color-primary-hover: var(--ga-intent-primary-hover);
   --color-primary-active: var(--ga-intent-primary-active);
-  --color-success: var(--ga-intent-success-rest);
-  --color-success-hover: var(--ga-intent-success-hover);
-  --color-success-active: var(--ga-intent-success-active);
-  --color-warning: var(--ga-intent-warning-rest);
-  --color-warning-hover: var(--ga-intent-warning-hover);
-  --color-warning-active: var(--ga-intent-warning-active);
   --color-danger: var(--ga-intent-danger-rest);
   --color-danger-hover: var(--ga-intent-danger-hover);
   --color-danger-active: var(--ga-intent-danger-active);
@@ -91,12 +84,11 @@
   --color-border: var(--ga-border-default);
   --color-input: var(--ga-border-control);
   --color-ring: var(--ga-focus-ring);
-  /* Серії діаграм shadcn (Chart) — категоріальні кольори даних. */
+  /* Серії діаграм shadcn (Chart) — категоріальні кольори даних, не більше чотирьох. */
   --color-chart-1: var(--ga-map-cat-1);
   --color-chart-2: var(--ga-map-cat-2);
   --color-chart-3: var(--ga-map-cat-3);
   --color-chart-4: var(--ga-map-cat-4);
-  --color-chart-5: var(--ga-map-cat-5);
   /* Бічна панель shadcn (Sidebar) виглядає як наші панелі. */
   --color-sidebar: var(--ga-surface-panel);
   --color-sidebar-foreground: var(--ga-text-primary);
@@ -110,7 +102,7 @@
   --radius-sm: var(--ga-radius-sm);
   --radius-md: var(--ga-radius-md);
   --radius-lg: var(--ga-radius-lg);
-  /* У системі три радіуси; більші й менші класи shadcn зводяться до крайніх, щоб кути лишалися майже прямими. */
+  /* У системі три радіуси (4, 8, 12 px); класи shadcn xs, xl і 2xl зводяться до крайніх, щоб більших кутів не з'являлося. */
   --radius-xs: var(--ga-radius-sm);
   --radius-xl: var(--ga-radius-lg);
   --radius-2xl: var(--ga-radius-lg);
@@ -163,13 +155,12 @@
   ::file-selector-button {
     border-color: var(--ga-border-default);
   }
-  /* Змінні серій shadcn Chart: color: "var(--chart-1)" у конфігу діаграми. Це категоріальні кольори даних. */
+  /* Змінні серій shadcn Chart: color: "var(--chart-1)" у конфігу діаграми. Це категоріальні кольори даних, до 4 серій. */
   :root {
     --chart-1: var(--ga-map-cat-1);
     --chart-2: var(--ga-map-cat-2);
     --chart-3: var(--ga-map-cat-3);
     --chart-4: var(--ga-map-cat-4);
-    --chart-5: var(--ga-map-cat-5);
   }
   html {
     background: var(--ga-surface-canvas);

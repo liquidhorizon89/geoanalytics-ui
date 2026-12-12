@@ -138,7 +138,7 @@ export function AttributeTable<Row extends { id: string }>({
                   onMouseEnter={() => onHover?.(row.id)}
                   onMouseLeave={() => onHover?.(null)}
                   className={cn(
-                    "cursor-pointer border-b border-line-subtle outline-none hover:bg-hover focus-visible:bg-hover",
+                    "cursor-pointer border-b border-line-subtle hover:bg-hover focus-visible:bg-hover",
                     compact ? "h-row-compact" : "h-row",
                     selected && "bg-selected hover:bg-selected",
                   )}

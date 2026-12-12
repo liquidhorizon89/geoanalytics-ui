@@ -66,12 +66,7 @@
     "on-intent": {
       "$type": "color",
       "$value": "{carbon.white}",
-      "$description": "Текст і значки на заливці intent-primary, -success, -danger."
-    },
-    "on-warning": {
-      "$type": "color",
-      "$value": "{carbon.gray.100}",
-      "$description": "Текст і значки на заливці intent-warning."
+      "$description": "Текст і значки на заливці intent-primary і intent-danger."
     },
     "link": {
       "$type": "color",
@@ -119,40 +114,6 @@
         "$type": "color",
         "$value": "{carbon.blue.80}",
         "$description": "intent-primary натиснутий."
-      }
-    },
-    "success": {
-      "rest": {
-        "$type": "color",
-        "$value": "{carbon.green.60}",
-        "$description": "Підтвердження успішної дії (не статус об'єкта)."
-      },
-      "hover": {
-        "$type": "color",
-        "$value": "{carbon.green.60-hover}",
-        "$description": "intent-success під курсором."
-      },
-      "active": {
-        "$type": "color",
-        "$value": "{carbon.green.80}",
-        "$description": "intent-success натиснутий."
-      }
-    },
-    "warning": {
-      "rest": {
-        "$type": "color",
-        "$value": "{carbon.yellow.30}",
-        "$description": "Попередження про дію (не статус об'єкта). Текст на заливці — text-on-warning."
-      },
-      "hover": {
-        "$type": "color",
-        "$value": "{carbon.yellow.40}",
-        "$description": "intent-warning під курсором."
-      },
-      "active": {
-        "$type": "color",
-        "$value": "{carbon.yellow.50}",
-        "$description": "intent-warning натиснутий."
       }
     },
     "danger": {

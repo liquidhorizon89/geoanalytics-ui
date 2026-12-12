@@ -311,7 +311,7 @@ function App() {
       }
       bottom={
         <>
-          <div className={`flex h-10 shrink-0 items-center gap-2 pl-4 pr-1.5 ${tableOpen ? "border-b border-line-subtle" : ""}`}>
+          <div className={`flex h-control-lg shrink-0 items-center gap-2 pl-4 pr-1.5 ${tableOpen ? "border-b border-line-subtle" : ""}`}>
             <h2 className="type-subheading text-fg">Громади області</h2>
             <span className="type-body-sm text-fg-secondary tabular-nums">{rows.length}</span>
             <span className="flex-1" />

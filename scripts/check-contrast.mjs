@@ -36,8 +36,7 @@ for (const s of ["surface-panel", "surface-raised"]) {
 // Серії діаграм shadcn Chart: --chart-1…4 (map-cat-1…4) і «Інше» (map-cat-8) як лінії й сектори на картці чи панелі.
 for (const s of ["surface-panel", "surface-raised"]) for (const n of [1, 2, 3, 4, 8]) checks.push([`map-cat-${n}`, s, 3]);
 checks.push(["text-primary", "surface-selected", 4.5]);
-for (const i of ["primary", "success", "danger"]) for (const st of ["rest", "hover", "active"]) checks.push(["text-on-intent", `intent-${i}-${st}`, 4.5]);
-for (const st of ["rest", "hover", "active"]) checks.push(["text-on-warning", `intent-warning-${st}`, 4.5]);
+for (const i of ["primary", "danger"]) for (const st of ["rest", "hover", "active"]) checks.push(["text-on-intent", `intent-${i}-${st}`, 4.5]);
 checks.push(["map-labels", "map-land", 4.5], ["map-boundary-oblast", "map-land", 3]);
 
 // Напівпрозорі фони: крізь них видно карту, тож пари перевіряються над кожною заливкою карти,

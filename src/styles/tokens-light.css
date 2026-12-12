@@ -53,24 +53,16 @@
   --ga-carbon-blue-70: #0043ce;
   --ga-carbon-blue-80: #002d9c;
   --ga-carbon-blue-60-hover: #0050e6;
-  --ga-carbon-red-40: #ff8389;
   --ga-carbon-red-50: #fa4d56;
   --ga-carbon-red-60: #da1e28;
   --ga-carbon-red-80: #750e13;
   --ga-carbon-red-60-hover: #b81921;
   --ga-carbon-orange-40: #ff832b;
-  --ga-carbon-orange-50: #eb6200;
   --ga-carbon-orange-60: #ba4e00;
   --ga-carbon-yellow-30: #f1c21b;
-  --ga-carbon-yellow-40: #d2a106;
-  --ga-carbon-yellow-50: #b28600;
   --ga-carbon-yellow-60: #8e6a00;
   --ga-carbon-green-40: #42be65;
-  --ga-carbon-green-50: #24a148;
   --ga-carbon-green-60: #198038;
-  --ga-carbon-green-70: #0e6027;
-  --ga-carbon-green-80: #044317;
-  --ga-carbon-green-60-hover: #166f31;
   --ga-carbon-white: #ffffff;
   --ga-carbon-black: #000000;
   --ga-map-land: #f4f4f4; /** Суходіл підкладки. Підкладка тиха: лише сірі. */
@@ -125,8 +117,7 @@
   --ga-text-secondary: #525252; /** Підписи, одиниці, рядок джерела й дати. Мінімум для дрібного тексту. */
   --ga-text-disabled: rgba(22, 22, 22, 0.25); /** Лише вимкнені елементи. */
   --ga-text-inverse: #ffffff; /** Текст на протилежному фоні. */
-  --ga-text-on-intent: #ffffff; /** Текст і значки на заливці intent-primary, -success, -danger. */
-  --ga-text-on-warning: #161616; /** Текст і значки на заливці intent-warning. */
+  --ga-text-on-intent: #ffffff; /** Текст і значки на заливці intent-primary і intent-danger. */
   --ga-text-link: #0043ce; /** Посилання, зокрема на джерело даних. У світлій темі крок blue70: blue60 не дає 4.5:1 на surface-hover. */
   --ga-text-title: 600 22px/28px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Назва екрана. */
   --ga-text-heading: 600 17px/24px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Заголовок панелі. */
@@ -145,12 +136,6 @@
   --ga-intent-primary-rest: #0f62fe; /** Основна дія. Єдиний акцентний колір інтерфейсу; не для даних на карті. */
   --ga-intent-primary-hover: #0050e6; /** intent-primary під курсором. */
   --ga-intent-primary-active: #002d9c; /** intent-primary натиснутий. */
-  --ga-intent-success-rest: #198038; /** Підтвердження успішної дії (не статус об'єкта). */
-  --ga-intent-success-hover: #166f31; /** intent-success під курсором. */
-  --ga-intent-success-active: #044317; /** intent-success натиснутий. */
-  --ga-intent-warning-rest: #f1c21b; /** Попередження про дію (не статус об'єкта). Текст на заливці — text-on-warning. */
-  --ga-intent-warning-hover: #d2a106; /** intent-warning під курсором. */
-  --ga-intent-warning-active: #b28600; /** intent-warning натиснутий. */
   --ga-intent-danger-rest: #da1e28; /** Небезпечна дія: видалення, скидання фільтрів. */
   --ga-intent-danger-hover: #b81921; /** intent-danger під курсором. */
   --ga-intent-danger-active: #750e13; /** intent-danger натиснутий. */
@@ -170,7 +155,7 @@
   --ga-space-8: 32px; /** Між великими секціями сторінки друку. */
   --ga-radius-sm: 4px; /** Чіпи, бейджі, позначки легенди. */
   --ga-radius-md: 8px; /** Кнопки, поля вводу, картки. */
-  --ga-radius-lg: 12px; /** Панелі, що плавають над картою; поповери. */
+  --ga-radius-lg: 12px; /** Панелі, що плавають над картою, і легенда. Меню, поповери й підказки — radius-md. */
   --ga-stroke-oblast: 1.5px; /** Товщина межі області. */
   --ga-stroke-raion: 1px; /** Товщина межі району. */
   --ga-stroke-hromada: 0.5px; /** Товщина межі громади. */
