@@ -45,12 +45,12 @@
   --ga-chart-bar-muted: #6f6f6f;
   --ga-chart-bar-selected: #ffffcc;
   --ga-surface-canvas: #161616;
-  --ga-surface-panel: #262626;
-  --ga-surface-raised: #393939;
-  --ga-surface-overlay: #393939;
+  --ga-surface-panel: #161616;
+  --ga-surface-raised: #262626;
+  --ga-surface-overlay: #262626;
   --ga-surface-hover: #333333;
   --ga-surface-selected: #393939;
-  --ga-surface-on-map: rgba(57, 57, 57, 0.9);
+  --ga-surface-on-map: rgba(22, 22, 22, 0.9);
   --ga-text-primary: #f4f4f4;
   --ga-text-secondary: #c6c6c6;
   --ga-text-disabled: rgba(244, 244, 244, 0.25);
@@ -58,8 +58,8 @@
   --ga-text-on-intent: #ffffff; /** Текст і значки на заливці intent-primary, -success, -danger. */
   --ga-text-on-warning: #161616; /** Текст і значки на заливці intent-warning. */
   --ga-text-link: #78a9ff;
-  --ga-border-subtle: #393939;
-  --ga-border-default: #525252;
+  --ga-border-subtle: #262626;
+  --ga-border-default: #393939;
   --ga-border-control: #8d8d8d;
   --ga-focus-ring: #ffffff;
   --ga-intent-primary-rest: #0f62fe; /** Основна дія. Єдиний акцентний колір інтерфейсу; не для даних на карті. */

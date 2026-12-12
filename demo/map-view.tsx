@@ -107,13 +107,20 @@ function Choropleth(props: MapViewProps) {
 
 const BOUNDS = geoJSON(HROMADAS).getBounds();
 
+// Плаваючий макет: карта лежить під панелями, тож території вписуємо у вільну область
+// праворуч від лівої панелі й легенди, ліворуч від профілю й над таблицею.
+const fitPadding = () => ({
+  paddingTopLeft: [12 + 280 + 12 + 12 + 210 + 16, 12 + 48 + 12 + 12] as [number, number],
+  paddingBottomRight: [12 + 360 + 12 + 16, 12 + Math.round(0.34 * (window.innerHeight - 84)) + 12 + 16] as [number, number],
+});
+
 /** Карта демо: Leaflet із підкладкою CARTO, якщо є ключ (типово в тон темі), хороплета класами з токенів. */
 export function MapView(props: MapViewProps) {
   return (
     <MapContainer
       bounds={BOUNDS}
-      // Місце під легенду ліворуч і під перемикач підкладки вгорі.
-      boundsOptions={{ paddingTopLeft: [280, 56], paddingBottomRight: [24, 24] }}
+      boundsOptions={fitPadding()}
+      zoomSnap={0.25}
       minZoom={6}
       maxZoom={12}
       className="absolute inset-0"

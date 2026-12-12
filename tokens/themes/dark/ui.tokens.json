@@ -7,15 +7,15 @@
     },
     "panel": {
       "$type": "color",
-      "$value": "{carbon.gray.90}"
+      "$value": "{carbon.gray.100}"
     },
     "raised": {
       "$type": "color",
-      "$value": "{carbon.gray.80}"
+      "$value": "{carbon.gray.90}"
     },
     "overlay": {
       "$type": "color",
-      "$value": "{carbon.gray.80}"
+      "$value": "{carbon.gray.90}"
     },
     "hover": {
       "$type": "color",
@@ -27,7 +27,7 @@
     },
     "on-map": {
       "$type": "color",
-      "$value": "rgba(57, 57, 57, 0.9)"
+      "$value": "rgba(22, 22, 22, 0.9)"
     }
   },
   "text": {
@@ -55,11 +55,11 @@
   "border": {
     "subtle": {
       "$type": "color",
-      "$value": "{carbon.gray.80}"
+      "$value": "{carbon.gray.90}"
     },
     "default": {
       "$type": "color",
-      "$value": "{carbon.gray.70}"
+      "$value": "{carbon.gray.80}"
     },
     "control": {
       "$type": "color",
