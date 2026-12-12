@@ -32,7 +32,7 @@ export function MapLegend({
   className,
 }: MapLegendProps) {
   return (
-    <section aria-label={`Легенда: ${title}`} className={cn("w-60 rounded-lg border border-line bg-on-map p-3 shadow-sm", className)}>
+    <section aria-label={`Легенда: ${title}`} className={cn("w-60 rounded-lg border border-line bg-on-map p-3 shadow-sm backdrop-blur-md", className)}>
       <h3 className="type-subheading text-fg">{title}</h3>
       {unit && <p className="type-caption text-fg-secondary">{unit}</p>}
       <ul className="mt-2 flex flex-col gap-1">

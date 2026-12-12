@@ -21,7 +21,7 @@ export interface AppShellProps {
   mapOverlay?: React.ReactNode;
   /**
    * `docked` — панелі прилягають до країв, карта між ними (типово).
-   * `floating` — карта на весь екран, верхня, бічні й нижня панелі плавають над нею заокругленими блоками.
+   * `floating` — карта на весь екран, верхня, бічні й нижня панелі плавають над нею заокругленими напівпрозорими блоками.
    */
   layout?: "docked" | "floating";
   /** Карта. Leaflet ізольовано: його z-index не виходять за межі області карти. */
@@ -32,9 +32,10 @@ export interface AppShellProps {
 // На сервері useLayoutEffect лише попереджає, тож там беремо useEffect.
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
 
-const FLOAT = "pointer-events-auto overflow-hidden rounded-lg border border-line bg-panel shadow-sm";
-// Бічна панель у плаваючому макеті: власну бічну лінію прибрано; згорнута панель стискається до кнопки вгорі.
-const SIDE = "flex min-h-0 [&>aside]:border-0 has-[aside[data-collapsed]]:self-start";
+// Плаваюча панель: напівпрозорий фон bg-panel-floating і розмита карта під ним.
+const FLOAT = "pointer-events-auto overflow-hidden rounded-lg border border-line bg-panel-floating shadow-sm backdrop-blur-md";
+// Бічна панель у плаваючому макеті: власні бічну лінію й фон прибрано (фон дає обгортка); згорнута панель стискається до кнопки вгорі.
+const SIDE = "flex min-h-0 [&>aside]:border-0 [&>aside]:bg-transparent has-[aside[data-collapsed]]:self-start";
 
 /** Оболонка аналітичного екрана: верхня панель, ліва й права панелі, карта, нижня панель. */
 export function AppShell({

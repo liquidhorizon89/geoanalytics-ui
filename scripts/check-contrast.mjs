@@ -40,9 +40,22 @@ for (const i of ["primary", "success", "danger"]) for (const st of ["rest", "hov
 for (const st of ["rest", "hover", "active"]) checks.push(["text-on-warning", `intent-warning-${st}`, 4.5]);
 checks.push(["map-labels", "map-land", 4.5], ["map-boundary-oblast", "map-land", 3]);
 
-// surface-on-map напівпрозорий: крізь нього видно карту, тож пари перевіряються над кожною заливкою карти,
-// а також над чорним і білим (будь-яка растрова підкладка).
-const ON_MAP = [["text-primary", 4.5], ["text-secondary", 4.5], ["focus-ring", 3]];
+// Напівпрозорі фони: крізь них видно карту, тож пари перевіряються над кожною заливкою карти,
+// а також над чорним і білим (будь-яка растрова підкладка). Розмиття під фоном найгіршого випадку не змінює.
+// surface-on-map: легенда й контроли, на ньому лише текст.
+// surface-panel-floating: плаваючі панелі AppShell, на них усе, що буває на surface-panel,
+// крім серій діаграм (map-cat-*): діаграми стоять у Card із суцільним фоном.
+const TRANSLUCENT = {
+  "surface-on-map": [["text-primary", 4.5], ["text-secondary", 4.5], ["focus-ring", 3]],
+  "surface-panel-floating": [
+    ["text-primary", 4.5],
+    ["text-secondary", 4.5],
+    ["text-link", 4.5],
+    ["chart-axis", 4.5],
+    ...["border-control", "focus-ring", "status-critical", "status-serious", "status-caution", "status-normal", "status-standby", "status-off"].map((t) => [t, 3]),
+    ...["chart-bar", "chart-bar-selected", "chart-reference"].map((t) => [t, 3]),
+  ],
+};
 const UNDER_MAP = [
   ...Object.keys(C).filter((n) => /^map-(seq|div-change|cat)-/.test(n)),
   "map-land",
@@ -57,14 +70,16 @@ let pairs = 0;
 const THEMES = ds.color.themes.map((t) => t.id);
 for (const theme of THEMES) {
   const val = (name) => C[name][theme];
-  for (const [fg, need] of ON_MAP) {
-    for (const under of UNDER_MAP) {
-      pairs++;
-      const bg = over(parse(val("surface-on-map")), parse(under.startsWith("#") ? under : val(under)));
-      const r = ratio(parse(val(fg)).rgb, bg);
-      if (r < need) {
-        failures++;
-        console.log(`FAIL ${theme.padEnd(6)} ${fg.padEnd(20)} on surface-on-map over ${under.padEnd(18)} ${r.toFixed(2)} (need ${need})`);
+  for (const [surface, onIt] of Object.entries(TRANSLUCENT)) {
+    for (const [fg, need] of onIt) {
+      for (const under of UNDER_MAP) {
+        pairs++;
+        const bg = over(parse(val(surface)), parse(under.startsWith("#") ? under : val(under)));
+        const r = ratio(parse(val(fg)).rgb, bg);
+        if (r < need) {
+          failures++;
+          console.log(`FAIL ${theme.padEnd(6)} ${fg.padEnd(20)} on ${surface} over ${under.padEnd(18)} ${r.toFixed(2)} (need ${need})`);
+        }
       }
     }
   }

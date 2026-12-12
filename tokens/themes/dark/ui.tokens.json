@@ -28,6 +28,10 @@
     "on-map": {
       "$type": "color",
       "$value": "rgba(57, 57, 57, 0.9)"
+    },
+    "panel-floating": {
+      "$type": "color",
+      "$value": "rgba(38, 38, 38, 0.9)"
     }
   },
   "text": {

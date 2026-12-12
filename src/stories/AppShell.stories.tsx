@@ -23,14 +23,22 @@ export const Default = {
 };
 
 // Карта на весь екран, панелі плавають над нею; легенда йде в mapOverlay і стає у вільну область карти.
+// Замість карти смуги заливок хороплети: видно, як вони проглядають крізь напівпрозорі панелі.
 export const Floating = {
   args: {
     ...Default.args,
     layout: "floating",
     className: "h-96",
+    children: (
+      <div className="grid h-full grid-cols-5">
+        {[1, 2, 3, 4, 5].map((n) => (
+          <div key={n} style={{ background: `var(--ga-map-seq-default-${n})` }} />
+        ))}
+      </div>
+    ),
     bottom: <div className="px-4 py-2 type-body-sm text-fg-secondary">Таблиця громад</div>,
     mapOverlay: (
-      <div className="pointer-events-auto absolute bottom-0 left-0 rounded-lg border border-line bg-on-map px-3 py-2 type-body-sm text-fg shadow-sm">
+      <div className="pointer-events-auto absolute bottom-0 left-0 rounded-lg border border-line bg-on-map px-3 py-2 type-body-sm text-fg shadow-sm backdrop-blur-md">
         Легенда
       </div>
     ),

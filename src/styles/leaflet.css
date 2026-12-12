@@ -34,6 +34,9 @@
   box-shadow: var(--ga-shadow-sm);
   overflow: hidden;
   background-clip: border-box;
+  /* Карта під напівпрозорим фоном розмита, як під легендою й плаваючими панелями (backdrop-blur-md). */
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 .leaflet-touch .leaflet-bar a,
 .leaflet-bar a {
@@ -62,6 +65,8 @@
 /* Масштаб */
 .leaflet-control-scale-line {
   background: var(--ga-surface-on-map);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border: 1.5px solid var(--ga-text-secondary);
   border-top: none;
   color: var(--ga-text-secondary);

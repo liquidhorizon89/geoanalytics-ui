@@ -19,7 +19,7 @@ export function BasemapSwitcher({ value, onChange, options = ["light", "dark", "
     <div
       role="radiogroup"
       aria-label="Підкладка карти"
-      className={cn("inline-flex rounded-md border border-line bg-on-map p-0.5 shadow-sm", className)}
+      className={cn("inline-flex rounded-md border border-line bg-on-map p-0.5 shadow-sm backdrop-blur-md", className)}
     >
       {options.map((o) => (
         <button
@@ -45,7 +45,7 @@ export function ScaleBar({ label, width = 80, className }: { label: string; widt
   return (
     <div className={cn("inline-flex flex-col items-start", className)}>
       <span
-        className="border-x-[1.5px] border-b-[1.5px] border-fg-secondary bg-on-map px-1 type-caption text-fg-secondary"
+        className="border-x-[1.5px] border-b-[1.5px] border-fg-secondary bg-on-map px-1 type-caption text-fg-secondary backdrop-blur-md"
         style={{ width }}
       >
         {label}
@@ -85,7 +85,7 @@ export function MapControls({
   return (
     <div className={cn("pointer-events-none absolute inset-0", className)}>
       {(onZoomIn || onZoomOut) && (
-        <div className="pointer-events-auto absolute left-3 top-3 flex flex-col overflow-hidden rounded-md border border-line bg-on-map shadow-sm">
+        <div className="pointer-events-auto absolute left-3 top-3 flex flex-col overflow-hidden rounded-md border border-line bg-on-map shadow-sm backdrop-blur-md">
           <button type="button" aria-label="Збільшити" onClick={onZoomIn} className={cn(btn, "border-b border-line-subtle")}>
             <Plus aria-hidden className="size-4" />
           </button>
