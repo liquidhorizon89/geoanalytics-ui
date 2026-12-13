@@ -1,17 +1,17 @@
 # Select
 
-Вибір одного значення зі списку.
+Picks one value from a list.
 
-Компонент shadcn/ui (new-york-v4) з розмірами й кольорами «Геоаналітики»; API — як у документації shadcn.
+A shadcn/ui component (new-york-v4) with Geoanalytics sizes and colors; the API is as in the shadcn docs.
 
-## Правила
+## Rules
 
-- Складається з частин: `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectItem`; групи — `SelectGroup` із `SelectLabel`.
-- До ~15 варіантів; більше — пошук.
-- `SelectTrigger` має ширину вмісту; у панелях додавайте `className="w-full"`.
-- Без видимого підпису передайте `aria-label` у `SelectTrigger`; з підписом — Field і `FieldLabel htmlFor`.
-- Список відкривається під полем і лежить на шарі `z-overlay`, тобто над картою.
+- Made of parts: `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectItem`; groups are `SelectGroup` with `SelectLabel`.
+- Up to ~15 options; beyond that, use search.
+- `SelectTrigger` is as wide as its content; in panels add `className="w-full"`.
+- Without a visible label pass `aria-label` to `SelectTrigger`; with a label use Field and `FieldLabel htmlFor`.
+- The list opens below the field on the `z-overlay` layer, that is, above the map.
 
-## Пропси
+## Props
 
-`Select`: `value`/`defaultValue`, `onValueChange`, `disabled`. `SelectTrigger`: `size` (`default`, `sm`). `SelectContent`: `position` (за замовчуванням `popper`), `align`. `SelectItem`: `value`, `disabled`.
+`Select`: `value`/`defaultValue`, `onValueChange`, `disabled`. `SelectTrigger`: `size` (`default`, `sm`). `SelectContent`: `position` (default `popper`), `align`. `SelectItem`: `value`, `disabled`.

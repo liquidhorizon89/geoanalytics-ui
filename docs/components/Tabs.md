@@ -1,15 +1,15 @@
 # Tabs
 
-Вкладки для 2–4 розділів одного контексту, наприклад у правій панелі.
+Tabs for 2–4 sections of one context, for example in the right panel.
 
-Компонент shadcn/ui (new-york-v4) з розмірами й кольорами «Геоаналітики»; API — як у документації shadcn.
+A shadcn/ui component (new-york-v4) with Geoanalytics sizes and colors; the API is as in the shadcn docs.
 
-## Правила
+## Rules
 
-- Не ховайте у вкладки те, що треба порівнювати одночасно.
-- `TabsList` за замовчуванням має варіант `line` (підкреслення активної вкладки): це основний вигляд у панелях.
-- `variant="default"` (сегменти на сірому тлі) — для перемикання режимів у щільних місцях: «Карта / Таблиця».
+- Do not hide in tabs what needs to be compared at the same time.
+- `TabsList` defaults to the `line` variant (an underline under the active tab): the main look in panels.
+- `variant="default"` (segments on a grey background) is for switching modes in dense places: «Карта / Таблиця» (Map / Table).
 
-## Пропси
+## Props
 
 `Tabs` (`value`/`defaultValue`, `onValueChange`, `orientation`), `TabsList` (`variant`: `line`, `default`), `TabsTrigger` (`value`), `TabsContent` (`value`).

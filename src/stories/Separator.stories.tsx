@@ -1,6 +1,6 @@
 import { Separator } from "../index";
 
-export default { title: "Основні/Separator", component: Separator, parameters: { preview: { itemWidth: 224, height: 74 } } };
+export default { title: "Base/Separator", component: Separator, parameters: { preview: { itemWidth: 224, height: 74 } } };
 
 export const Default = { args: {} };
 

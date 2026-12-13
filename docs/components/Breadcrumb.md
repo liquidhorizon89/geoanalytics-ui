@@ -1,17 +1,17 @@
 # Breadcrumb
 
-Шлях території: Україна → область → район → громада → об'єкт.
+Territory path: Ukraine → oblast → raion → hromada → feature.
 
-Компонент shadcn/ui (new-york-v4) з розмірами й кольорами «Геоаналітики»; API — як у документації shadcn.
+A shadcn/ui component (new-york-v4) with Geoanalytics sizes and colors; the API is as in the shadcn docs.
 
-## Правила
+## Rules
 
-- Складається з частин: `Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbSeparator`, `BreadcrumbPage`.
-- Останній пункт — поточний: `BreadcrumbPage`, не посилання.
-- Задайте `aria-label="Територія"` на `Breadcrumb`.
-- Якщо пункт не посилання, а дія, передайте кнопку: `<BreadcrumbLink asChild><button type="button">…</button></BreadcrumbLink>`.
-- Перехід углиб перераховує класи шкали — позначайте це в легенді.
+- Made of parts: `Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbSeparator`, `BreadcrumbPage`.
+- The last item is the current one: `BreadcrumbPage`, not a link.
+- Set `aria-label="Територія"` (Territory) on `Breadcrumb`.
+- If an item is an action rather than a link, pass a button: `<BreadcrumbLink asChild><button type="button">…</button></BreadcrumbLink>`.
+- Drilling down recalculates the scale classes: say so in the legend.
 
-## Пропси
+## Props
 
-`BreadcrumbLink` (`href`, `asChild`), `BreadcrumbSeparator` (свій значок через `children`), `BreadcrumbEllipsis` для згорнутих рівнів.
+`BreadcrumbLink` (`href`, `asChild`), `BreadcrumbSeparator` (a custom icon via `children`), `BreadcrumbEllipsis` for collapsed levels.

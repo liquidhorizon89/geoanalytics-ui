@@ -1,17 +1,17 @@
 # Card
 
-Картка з рамкою й фоном `surface-raised`: контейнер для діаграми, тексту чи групи показників.
+A card with a border and a `surface-raised` background: a container for a chart, text or a group of indicators.
 
-Компонент shadcn/ui (new-york-v4) з розмірами й кольорами «Геоаналітики»; API — як у документації shadcn.
+A shadcn/ui component (new-york-v4) with Geoanalytics sizes and colors; the API is as in the shadcn docs.
 
-## Правила
+## Rules
 
-- Порядок частин: `CardHeader` (`CardTitle`, `CardDescription`, за потреби `CardAction`), `CardContent`, `CardFooter`.
-- Назва — одне речення без крапки; одиницю й територію пишіть у `CardDescription`: «% населення, Миргородська громада».
-- У `CardFooter` ставте `SourceFootnote`, якщо в картці є дані.
-- Картка не має тіні: її відокремлює межа. Не вкладайте картку в картку.
-- Для одного числа беріть `KpiCard`, а не `Card`.
+- Order of parts: `CardHeader` (`CardTitle`, `CardDescription`, `CardAction` if needed), `CardContent`, `CardFooter`.
+- The title is one sentence without a period; put the unit and territory in `CardDescription`: «% населення, Миргородська громада» (% of population, Myrhorod hromada).
+- Put a `SourceFootnote` in `CardFooter` when the card holds data.
+- A card has no shadow: its border separates it. Do not nest cards.
+- For a single number use `KpiCard`, not `Card`.
 
-## Пропси
+## Props
 
-Усі частини приймають `className` і пропси `div`: `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`.
+All parts take `className` and `div` props: `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`.

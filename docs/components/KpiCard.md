@@ -1,13 +1,13 @@
 # KpiCard
 
-Картка показника: значення, контекст для порівняння, тренд, якість і джерело.
+An indicator card: value, context for comparison, trend, quality and source.
 
-## Правила
+## Rules
 
-- Контекст обов'язковий: медіана області, ціль або минулий період.
-- Тренд — стрілка й текст, без зеленого/червоного.
-- Числа з tabular-nums (type-kpi).
+- Context is required: oblast median, target or previous period.
+- The trend is an arrow and text, without green/red.
+- Numbers use tabular-nums (type-kpi).
 
-## Пропси
+## Props
 
 `title`, `value`, `unit`, `context`, `trend`, `quality`, `source`, `compact`.

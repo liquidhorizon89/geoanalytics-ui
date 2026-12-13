@@ -1,6 +1,6 @@
 import { Checkbox, Field, FieldLabel } from "../index";
 
-export default { title: "Основні/Checkbox", component: Checkbox, parameters: { preview: { height: 76 } } };
+export default { title: "Base/Checkbox", component: Checkbox, parameters: { preview: { height: 76 } } };
 
 export const Default = { args: { "aria-label": "Показати межі громад", defaultChecked: true } };
 

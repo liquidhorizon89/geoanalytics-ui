@@ -1,5 +1,5 @@
 {
-  "$description": "Темна тема (data-theme=\"dark\"): нейтралі карти з Carbon g100; послідовні шкали ColorBrewer в оберненому порядку, категорії Set2.",
+  "$description": "Dark theme (data-theme=\"dark\"): map neutrals from Carbon g100; ColorBrewer sequential scales in reversed order, Set2 categories.",
   "map": {
     "land": {
       "$type": "color",

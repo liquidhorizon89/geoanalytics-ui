@@ -1,17 +1,17 @@
 # Tooltip
 
-Підказка при наведенні або фокусі.
+A hint on hover or focus.
 
-Компонент shadcn/ui (new-york-v4) з розмірами й кольорами «Геоаналітики»; API — як у документації shadcn.
+A shadcn/ui component (new-york-v4) with Geoanalytics sizes and colors; the API is as in the shadcn docs.
 
-## Правила
+## Rules
 
-- Складається з частин: `Tooltip`, `TooltipTrigger asChild`, `TooltipContent`.
-- Потрібен `TooltipProvider` біля кореня застосунку; AppShell уже містить його.
-- Без дій усередині: підказка зникає. Детальніше — у правій панелі після кліку.
-- Для значень на карті чи в діаграмі кладіть у `TooltipContent` компонент TooltipValues (1–3 значення).
-- Підказка лежить на шарі `z-tooltip`, тобто над картою й меню.
+- Made of parts: `Tooltip`, `TooltipTrigger asChild`, `TooltipContent`.
+- A `TooltipProvider` is needed near the app root; AppShell already contains one.
+- No actions inside: the tooltip disappears. Details go in the right panel after a click.
+- For values on the map or in a chart put the TooltipValues component in `TooltipContent` (1–3 values).
+- The tooltip sits on the `z-tooltip` layer, that is, above the map and menus.
 
-## Пропси
+## Props
 
-`TooltipProvider` (`delayDuration`, за замовчуванням 300 мс), `Tooltip` (`open`, `defaultOpen`, `onOpenChange`), `TooltipTrigger` (`asChild`), `TooltipContent` (`side`, `sideOffset`, `align`).
+`TooltipProvider` (`delayDuration`, 300 ms by default), `Tooltip` (`open`, `defaultOpen`, `onOpenChange`), `TooltipTrigger` (`asChild`), `TooltipContent` (`side`, `sideOffset`, `align`).

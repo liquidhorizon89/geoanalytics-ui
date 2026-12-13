@@ -1,13 +1,13 @@
 # AttributeTable
 
-Таблиця атрибутів: сортування, пошук, виділений рядок, закріплені рядки порівняння.
+Attribute table: sorting, search, a selected row, pinned comparison rows.
 
-## Правила
+## Rules
 
-- Виділений рядок = виділена територія на карті (один стан на обидва).
-- Числа праворуч, з tabular-nums.
-- Закріплені для порівняння рядки — угорі з номерами 1–4.
+- The selected row is the selected territory on the map (one state for both).
+- Numbers are right-aligned, with tabular-nums.
+- Rows pinned for comparison sit at the top, numbered 1–4.
 
-## Пропси
+## Props
 
 `columns`, `rows`, `selectedId`, `onSelect`, `onHover`, `pinnedIds`, `searchable`, `compact`.

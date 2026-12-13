@@ -1,11 +1,11 @@
 # TimeSlider
 
-Часовий повзунок із дискретними періодами; поточна дата завжди видна текстом.
+A time slider with discrete periods; the current date is always visible as text.
 
-## Правила
+## Rules
 
-- Для зміни між періодами — дивергентна шкала з нейтральним «без змін».
+- For change between periods use the diverging scale with a neutral «без змін» (no change).
 
-## Пропси
+## Props
 
 `periods`, `value`, `onChange`.

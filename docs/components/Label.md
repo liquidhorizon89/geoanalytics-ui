@@ -1,14 +1,14 @@
 # Label
 
-Підпис елемента форми, прив'язаний через `htmlFor`.
+A form element label, linked via `htmlFor`.
 
-Компонент shadcn/ui (new-york-v4) з розмірами й кольорами «Геоаналітики»; API — як у документації shadcn.
+A shadcn/ui component (new-york-v4) with Geoanalytics sizes and colors; the API is as in the shadcn docs.
 
-## Правила
+## Rules
 
-- У формах беріть `FieldLabel` усередині Field; окремий Label — для поодиноких контролів.
-- Підпис — іменник або коротка фраза без двокрапки.
+- In forms use `FieldLabel` inside Field; a standalone Label is for single controls.
+- The label is a noun or a short phrase without a colon.
 
-## Пропси
+## Props
 
-Атрибути `<label>`.
+`<label>` attributes.

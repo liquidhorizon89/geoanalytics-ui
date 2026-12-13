@@ -1,6 +1,6 @@
 import { AppShell, SidePanel } from "../index";
 
-export default { title: "Оболонка/AppShell", component: AppShell, parameters: { preview: { layout: "column", height: 720 } } };
+export default { title: "Shell/AppShell", component: AppShell, parameters: { preview: { layout: "column", height: 720 } } };
 
 export const Default = {
   args: {

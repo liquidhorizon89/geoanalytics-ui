@@ -45,7 +45,7 @@ for (const file of stories) {
   components.push({ name, group: title.split("/")[0], story: `src/stories/${file}` });
 }
 // Порядок груп і карток — як у README репозиторію: від базових до оболонки.
-const GROUPS = ["Основні", "Дані", "Карта", "Оболонка"];
+const GROUPS = ["Base", "Data", "Map", "Shell"];
 components.sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group));
 
 // ---------------------------------------------------------------------- токени
@@ -188,7 +188,7 @@ for (const dir of ["ui", "data", "map", "shell"]) {
 }
 await write(
   join(OUT, "components/index.d.ts"),
-  `// Типи компонентів «Геоаналітики», зібрані з dist/types як довідка (імпорти між файлами прибрано).\nimport type * as React from "react";\nexport type Theme = "light" | "dark";\n\n${dts.join("\n\n")}\n`,
+  `// Geoanalytics component types, collected from dist/types as a reference (imports between files removed).\nimport type * as React from "react";\nexport type Theme = "light" | "dark";\n\n${dts.join("\n\n")}\n`,
 );
 
 // ----------------------------------------------------------- картки компонентів
@@ -248,7 +248,7 @@ for (const c of components) {
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<title>${c.name} — прев'ю</title>
+<title>${c.name} — preview</title>
 <link rel="stylesheet" href="${FONTS_HREF}">
 <style>${PREVIEW_STYLE}</style>
 </head>

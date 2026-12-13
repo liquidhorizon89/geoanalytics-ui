@@ -1,5 +1,5 @@
 /**
- * Світла тема. Згенеровано з tokens/*.tokens.json командою npm run tokens:build.
+ * Тема light. Згенеровано з tokens/*.tokens.json командою npm run tokens:build.
  * Не редагуйте вручну.
  */
 
@@ -65,123 +65,123 @@
   --ga-carbon-green-60: #198038;
   --ga-carbon-white: #ffffff;
   --ga-carbon-black: #000000;
-  --ga-map-land: #f4f4f4; /** Суходіл підкладки. Підкладка тиха: лише сірі. */
-  --ga-map-water: #e0e0e0; /** Водні об'єкти підкладки. */
-  --ga-map-roads: #c6c6c6; /** Дороги підкладки. */
-  --ga-map-labels: #525252; /** Підписи населених пунктів і територій на карті. */
-  --ga-map-label-halo: #ffffff; /** Ореол 2px навколо підписів, щоб вони читалися поверх хороплети. */
-  --ga-map-boundary-oblast: #525252; /** Межа області, товщина stroke-oblast. */
-  --ga-map-boundary-raion: #8d8d8d; /** Межа району, товщина stroke-raion. */
-  --ga-map-boundary-hromada: #ffffff; /** Межа громади поверх хороплети, товщина stroke-hromada. */
-  --ga-map-seq-default-1: #ffffcc; /** Основна послідовна шкала (ColorBrewer YlGnBu), клас 1 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими. */
-  --ga-map-seq-default-2: #a1dab4; /** Основна послідовна шкала, клас 2 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими. */
-  --ga-map-seq-default-3: #41b6c4; /** Основна послідовна шкала, клас 3 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими. */
-  --ga-map-seq-default-4: #2c7fb8; /** Основна послідовна шкала, клас 4 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими. */
-  --ga-map-seq-default-5: #253494; /** Основна послідовна шкала, клас 5 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими. */
-  --ga-map-seq-alert-1: #ffffb2; /** Шкала потреби або ризику (ColorBrewer YlOrRd), клас 1 з 5. Лише там, де більше = гірше. У темній темі порядок обернено. */
-  --ga-map-seq-alert-2: #fecc5c; /** Шкала потреби або ризику, клас 2 з 5. Лише там, де більше = гірше. У темній темі порядок обернено. */
-  --ga-map-seq-alert-3: #fd8d3c; /** Шкала потреби або ризику, клас 3 з 5. Лише там, де більше = гірше. У темній темі порядок обернено. */
-  --ga-map-seq-alert-4: #f03b20; /** Шкала потреби або ризику, клас 4 з 5. Лише там, де більше = гірше. У темній темі порядок обернено. */
-  --ga-map-seq-alert-5: #bd0026; /** Шкала потреби або ризику, клас 5 з 5. Лише там, де більше = гірше. У темній темі порядок обернено. */
-  --ga-map-div-change-0: #f7f7f7; /** Карта зміни: без змін. Нейтральна середина: світло-сіра у світлій темі, темно-сіра в темній. */
-  --ga-map-div-change-m2: #e66101; /** Карта зміни: сильне зменшення. ColorBrewer PuOr: помаранчевий = зменшення, фіолетовий = зростання. */
-  --ga-map-div-change-m1: #fdb863; /** Карта зміни: зменшення. ColorBrewer PuOr: помаранчевий = зменшення, фіолетовий = зростання. */
-  --ga-map-div-change-p1: #b2abd2; /** Карта зміни: зростання. ColorBrewer PuOr: помаранчевий = зменшення, фіолетовий = зростання. */
-  --ga-map-div-change-p2: #5e3c99; /** Карта зміни: сильне зростання. ColorBrewer PuOr: помаранчевий = зменшення, фіолетовий = зростання. */
-  --ga-map-cat-1: #1b9e77; /** Категорія 1 з 8 (ColorBrewer Dark2 у світлій темі, Set2 у темній). Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-cat-2: #d95f02; /** Категорія 2 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-cat-3: #7570b3; /** Категорія 3 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-cat-4: #e7298a; /** Категорія 4 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-cat-5: #66a61e; /** Категорія 5 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-cat-6: #e6ab02; /** Категорія 6 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-cat-7: #a6761d; /** Категорія 7 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-cat-8: #666666; /** Категорія 8 з 8. Понад 8 категорій — групуйте в «Інше». */
-  --ga-map-nodata: #e0e0e0; /** «Немає даних»: окремий клас легенди, завжди зі штрихуванням; ніколи не нульовий клас шкали. */
-  --ga-map-hover: #161616; /** Контур території під курсором, stroke-hover. Заливку не змінює. */
-  --ga-map-selection: #000000; /** Контур вибраної або порівнюваної території, stroke-selection. */
-  --ga-chart-axis: #525252; /** Осі, позначки й підписи осей у діаграмах. */
-  --ga-chart-grid: #e0e0e0; /** Тихі лінії сітки діаграм. */
-  --ga-chart-reference: #161616; /** Опорна лінія: медіана області, ціль. Пунктир 1px. */
-  --ga-chart-bar: #2c7fb8; /** Стовпчики й лінії основної серії, у тон шкали YlGnBu. */
-  --ga-chart-bar-muted: #a8a8a8; /** Контекстні серії: інші громади, попередні періоди. */
-  --ga-chart-bar-selected: #253494; /** Вибрана громада в діаграмі; той самий об'єкт, що й виділений на карті. */
-  --ga-surface-canvas: #f4f4f4; /** Фон застосунку під панелями. */
-  --ga-surface-panel: #ffffff; /** Бічні, нижня й верхня панелі. */
-  --ga-surface-raised: #ffffff; /** Картки KPI, панель порівняння, атрибуція карти: суцільний фон піднятих блоків. */
-  --ga-surface-overlay: #ffffff; /** Меню, поповери, тултіпи (разом із shadow-md). */
-  --ga-surface-hover: #e8e8e8; /** Фон рядка таблиці або пункту списку під курсором. */
-  --ga-surface-selected: #e0e0e0; /** Фон виділеного рядка таблиці; синхронізований з виділенням на карті. */
-  --ga-surface-on-map: rgba(255, 255, 255, 0.9); /** Фон легенди й контролів над картою (зум, підкладка, масштаб): surface-raised із непрозорістю 90%, щоб карта проглядала. На ньому лише text-primary і text-secondary; посилання, поля й статуси — на суцільному surface-raised. */
-  --ga-surface-panel-floating: rgba(255, 255, 255, 0.85); /** Фон плаваючих панелей AppShell (layout="floating") разом із розмиттям карти під ними: surface-panel із найменшою непрозорістю, за якої текст, посилання, статуси й рамки полів на панелі проходять контраст над будь-якою заливкою карти (світла тема 85%, темна 90%). Прозорішим не робити. */
-  --ga-text-primary: #161616; /** Основний текст і числа на будь-якій surface-*. */
-  --ga-text-secondary: #525252; /** Підписи, одиниці, рядок джерела й дати. Мінімум для дрібного тексту. */
-  --ga-text-disabled: rgba(22, 22, 22, 0.25); /** Лише вимкнені елементи. */
-  --ga-text-inverse: #ffffff; /** Текст на протилежному фоні. */
-  --ga-text-on-intent: #ffffff; /** Текст і значки на заливці intent-primary і intent-danger. */
-  --ga-text-link: #0043ce; /** Посилання, зокрема на джерело даних. У світлій темі крок blue70: blue60 не дає 4.5:1 на surface-hover. */
-  --ga-text-title: 600 22px/28px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Назва екрана. */
-  --ga-text-heading: 600 17px/24px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Заголовок панелі. */
-  --ga-text-subheading: 600 14px/20px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Заголовок групи в панелі. */
-  --ga-text-body: 400 14px/20px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Основний текст. */
-  --ga-text-body-sm: 400 13px/18px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Текст у щільних місцях: таблиці, легенда. */
-  --ga-text-caption: 400 12px/16px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Джерело, дата, підказки. */
-  --ga-text-label: 500 12px/16px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Підписи полів і колонок. */
-  --ga-text-kpi: 600 28px/32px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Значення KPI. Завжди з tabular-nums. */
-  --ga-text-kpi-sm: 600 20px/24px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Значення в компактних картках. */
-  --ga-text-code: 400 13px/18px 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace; /** Моноширинний текст. */
-  --ga-border-subtle: #e0e0e0; /** Розділювачі рядків таблиці й секцій панелі. */
-  --ga-border-default: #c6c6c6; /** Межі панелей і карток. */
-  --ga-border-control: #6f6f6f; /** Межі полів вводу, чекбоксів, селектів (контраст не менше 3:1). */
-  --ga-focus-ring: #0f62fe; /** Кільце фокусу клавіатури, 2px. */
-  --ga-intent-primary-rest: #0f62fe; /** Основна дія. Єдиний акцентний колір інтерфейсу; не для даних на карті. */
-  --ga-intent-primary-hover: #0050e6; /** intent-primary під курсором. */
-  --ga-intent-primary-active: #002d9c; /** intent-primary натиснутий. */
-  --ga-intent-danger-rest: #da1e28; /** Небезпечна дія: видалення, скидання фільтрів. */
-  --ga-intent-danger-hover: #b81921; /** intent-danger під курсором. */
-  --ga-intent-danger-active: #750e13; /** intent-danger натиснутий. */
-  --ga-intent-disabled: #c6c6c6; /** Заливка вимкненої кнопки будь-якого інтенту. */
-  --ga-status-critical: #da1e28; /** Критично: потрібне негайне рішення. Значок — ромб. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом. */
-  --ga-status-serious: #ba4e00; /** Серйозно: потребує уваги. Значок — трикутник. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом. */
-  --ga-status-caution: #8e6a00; /** Увага: нестабільно, варто стежити. Значок — квадрат. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом. */
-  --ga-status-normal: #198038; /** Норма. Значок — коло. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом. */
-  --ga-status-standby: #0043ce; /** Очікування, доступно. Значок — кільце. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом. */
-  --ga-status-off: #6f6f6f; /** Вимкнено, недоступно. Значок — коло з рискою. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом. */
-  --ga-quality-mark: #525252; /** Поділки DataQualityBadge. Якість — не статус і не колір даних. */
-  --ga-space-1: 4px; /** Відступ між значком і текстом. */
-  --ga-space-2: 8px; /** Між елементами всередині контролу; щільний режим. */
-  --ga-space-3: 12px; /** Внутрішній відступ картки в щільному режимі. */
-  --ga-space-4: 16px; /** Внутрішній відступ панелей і карток. */
-  --ga-space-6: 24px; /** Між групами в панелі. */
-  --ga-space-8: 32px; /** Між великими секціями сторінки друку. */
-  --ga-radius-sm: 4px; /** Чіпи, бейджі, позначки легенди. */
-  --ga-radius-md: 8px; /** Кнопки, поля вводу, картки. */
-  --ga-radius-lg: 12px; /** Панелі, що плавають над картою, і легенда. Меню, поповери й підказки — radius-md. */
-  --ga-stroke-oblast: 1.5px; /** Товщина межі області. */
-  --ga-stroke-raion: 1px; /** Товщина межі району. */
-  --ga-stroke-hromada: 0.5px; /** Товщина межі громади. */
-  --ga-stroke-hover: 1.5px; /** Контур під курсором. */
-  --ga-stroke-selection: 2.5px; /** Контур вибраної або порівнюваної території. */
-  --ga-opacity-quality-high: 1; /** Заливка території з даними високої якості. */
-  --ga-opacity-quality-medium: 0.7; /** Середня якість: та сама заливка, прозоріша. */
-  --ga-opacity-quality-low: 0.4; /** Низька якість: прозора заливка й пунктирна межа. */
-  --ga-size-control-sm: 24px; /** Висота компактних кнопок і полів. */
-  --ga-size-control-md: 32px; /** Висота звичайних кнопок і полів. */
-  --ga-size-control-lg: 40px; /** Висота великих кнопок і полів (розмір lg): рідко, для головної дії на порожньому екрані. */
-  --ga-size-row: 32px; /** Висота рядка таблиці. */
-  --ga-size-row-compact: 28px; /** Висота рядка таблиці в щільному режимі. */
-  --ga-size-panel-left: 280px; /** Ширина лівої панелі. */
-  --ga-size-panel-right: 360px; /** Ширина правої панелі. */
-  --ga-layer-map-controls: 1000; /** Контроли Leaflet (.leaflet-top, .leaflet-bottom мають z-index 1000). */
-  --ga-layer-panel: 1100; /** Панелі, що налягають на карту. */
-  --ga-layer-overlay: 1200; /** Меню й поповери. */
-  --ga-layer-tooltip: 1300; /** Тултіпи над усім. */
-  --ga-breakpoint-md: 768px; /** Нижче — панелі згортаються, лишається карта й профіль. */
-  --ga-breakpoint-lg: 1280px; /** Від цієї ширини — повна оболонка з трьома панелями. */
-  --ga-motion-duration-fast: 120ms; /** Наведення, перемикачі. */
-  --ga-motion-duration-base: 200ms; /** Розгортання панелей. Найдовша дозволена анімація. */
-  --ga-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1); /** Стандартна крива для всіх переходів. */
-  --ga-shadow-sm: 0px 1px 2px 0px rgba(0, 0, 0, 0.12); /** Плаваючі контроли карти й легенда. Найбільша тінь для елементів на сторінці. */
-  --ga-shadow-md: 0px 4px 12px 0px rgba(0, 0, 0, 0.16); /** Лише меню, поповери й тултіпи над усім іншим. */
-  --ga-font-family-sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Інтерфейс. Inter з Google Fonts, з кирилицею. */
-  --ga-font-family-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace; /** Коди, ідентифікатори КАТОТТГ. */
+  --ga-map-land: #f4f4f4; /** Basemap land. The basemap is quiet: greys only. */
+  --ga-map-water: #e0e0e0; /** Basemap water bodies. */
+  --ga-map-roads: #c6c6c6; /** Basemap roads. */
+  --ga-map-labels: #525252; /** Labels of settlements and territories on the map. */
+  --ga-map-label-halo: #ffffff; /** A 2px halo around labels so they read over the choropleth. */
+  --ga-map-boundary-oblast: #525252; /** Oblast boundary, stroke-oblast width. */
+  --ga-map-boundary-raion: #8d8d8d; /** Raion boundary, stroke-raion width. */
+  --ga-map-boundary-hromada: #ffffff; /** Hromada boundary over the choropleth, stroke-hromada width. */
+  --ga-map-seq-default-1: #ffffcc; /** Main sequential scale (ColorBrewer YlGnBu), class 1 of 5 (1 = lowest). In the dark theme the order is reversed so larger values are lighter. */
+  --ga-map-seq-default-2: #a1dab4; /** Main sequential scale, class 2 of 5 (1 = lowest). In the dark theme the order is reversed so larger values are lighter. */
+  --ga-map-seq-default-3: #41b6c4; /** Main sequential scale, class 3 of 5 (1 = lowest). In the dark theme the order is reversed so larger values are lighter. */
+  --ga-map-seq-default-4: #2c7fb8; /** Main sequential scale, class 4 of 5 (1 = lowest). In the dark theme the order is reversed so larger values are lighter. */
+  --ga-map-seq-default-5: #253494; /** Main sequential scale, class 5 of 5 (1 = lowest). In the dark theme the order is reversed so larger values are lighter. */
+  --ga-map-seq-alert-1: #ffffb2; /** Need or risk scale (ColorBrewer YlOrRd), class 1 of 5. Only where more = worse. In the dark theme the order is reversed. */
+  --ga-map-seq-alert-2: #fecc5c; /** Need or risk scale, class 2 of 5. Only where more = worse. In the dark theme the order is reversed. */
+  --ga-map-seq-alert-3: #fd8d3c; /** Need or risk scale, class 3 of 5. Only where more = worse. In the dark theme the order is reversed. */
+  --ga-map-seq-alert-4: #f03b20; /** Need or risk scale, class 4 of 5. Only where more = worse. In the dark theme the order is reversed. */
+  --ga-map-seq-alert-5: #bd0026; /** Need or risk scale, class 5 of 5. Only where more = worse. In the dark theme the order is reversed. */
+  --ga-map-div-change-0: #f7f7f7; /** Change map: no change. Neutral midpoint: light grey in the light theme, dark grey in the dark one. */
+  --ga-map-div-change-m2: #e66101; /** Change map: strong decrease. ColorBrewer PuOr: orange = decrease, purple = increase. */
+  --ga-map-div-change-m1: #fdb863; /** Change map: decrease. ColorBrewer PuOr: orange = decrease, purple = increase. */
+  --ga-map-div-change-p1: #b2abd2; /** Change map: increase. ColorBrewer PuOr: orange = decrease, purple = increase. */
+  --ga-map-div-change-p2: #5e3c99; /** Change map: strong increase. ColorBrewer PuOr: orange = decrease, purple = increase. */
+  --ga-map-cat-1: #1b9e77; /** Category 1 of 8 (ColorBrewer Dark2 in the light theme, Set2 in the dark one). Beyond 8 categories, group into «Інше» (Other). */
+  --ga-map-cat-2: #d95f02; /** Category 2 of 8. Beyond 8 categories, group into «Інше» (Other). */
+  --ga-map-cat-3: #7570b3; /** Category 3 of 8. Beyond 8 categories, group into «Інше» (Other). */
+  --ga-map-cat-4: #e7298a; /** Category 4 of 8. Beyond 8 categories, group into «Інше» (Other). */
+  --ga-map-cat-5: #66a61e; /** Category 5 of 8. Beyond 8 categories, group into «Інше» (Other). */
+  --ga-map-cat-6: #e6ab02; /** Category 6 of 8. Beyond 8 categories, group into «Інше» (Other). */
+  --ga-map-cat-7: #a6761d; /** Category 7 of 8. Beyond 8 categories, group into «Інше» (Other). */
+  --ga-map-cat-8: #666666; /** Category 8 of 8. Beyond 8 categories, group into «Інше» (Other). */
+  --ga-map-nodata: #e0e0e0; /** «Немає даних» (No data): a separate legend class, always hatched; never the zero class of a scale. */
+  --ga-map-hover: #161616; /** Outline of the territory under the cursor, stroke-hover. Does not change the fill. */
+  --ga-map-selection: #000000; /** Outline of a selected or compared territory, stroke-selection. */
+  --ga-chart-axis: #525252; /** Axes, ticks and axis labels in charts. */
+  --ga-chart-grid: #e0e0e0; /** Quiet chart grid lines. */
+  --ga-chart-reference: #161616; /** Reference line: oblast median, target. 1px dashed. */
+  --ga-chart-bar: #2c7fb8; /** Bars and lines of the main series, in tone with the YlGnBu scale. */
+  --ga-chart-bar-muted: #a8a8a8; /** Context series: other hromadas, previous periods. */
+  --ga-chart-bar-selected: #253494; /** The selected hromada in a chart; the same feature as the one highlighted on the map. */
+  --ga-surface-canvas: #f4f4f4; /** App background under the panels. */
+  --ga-surface-panel: #ffffff; /** Side, bottom and top panels. */
+  --ga-surface-raised: #ffffff; /** KPI cards, the comparison tray, map attribution: the solid background of raised blocks. */
+  --ga-surface-overlay: #ffffff; /** Menus, popovers, tooltips (together with shadow-md). */
+  --ga-surface-hover: #e8e8e8; /** Background of a table row or list item under the cursor. */
+  --ga-surface-selected: #e0e0e0; /** Background of the selected table row; in sync with the selection on the map. */
+  --ga-surface-on-map: rgba(255, 255, 255, 0.9); /** Background of the legend and controls over the map (zoom, basemap, scale): surface-raised at 90% opacity so the map shows through. Only text-primary and text-secondary on it; links, fields and statuses go on solid surface-raised. */
+  --ga-surface-panel-floating: rgba(255, 255, 255, 0.85); /** Background of floating AppShell panels (layout="floating") together with the map blurred beneath them: surface-panel at the lowest opacity at which text, links, statuses and field borders on the panel pass contrast over any map fill (light theme 85%, dark 90%). Do not make it more transparent. */
+  --ga-text-primary: #161616; /** Body text and numbers on any surface-*. */
+  --ga-text-secondary: #525252; /** Labels, units, the source and date line. The minimum for small text. */
+  --ga-text-disabled: rgba(22, 22, 22, 0.25); /** Disabled elements only. */
+  --ga-text-inverse: #ffffff; /** Text on the opposite background. */
+  --ga-text-on-intent: #ffffff; /** Text and icons on intent-primary and intent-danger fills. */
+  --ga-text-link: #0043ce; /** Links, including links to the data source. In the light theme step blue70: blue60 does not reach 4.5:1 on surface-hover. */
+  --ga-text-title: 600 22px/28px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Screen name. */
+  --ga-text-heading: 600 17px/24px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Panel heading. */
+  --ga-text-subheading: 600 14px/20px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Group heading in a panel. */
+  --ga-text-body: 400 14px/20px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Body text. */
+  --ga-text-body-sm: 400 13px/18px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Text in dense places: tables, legend. */
+  --ga-text-caption: 400 12px/16px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Source, date, hints. */
+  --ga-text-label: 500 12px/16px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Field and column labels. */
+  --ga-text-kpi: 600 28px/32px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** KPI value. Always with tabular-nums. */
+  --ga-text-kpi-sm: 600 20px/24px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Value in compact cards. */
+  --ga-text-code: 400 13px/18px 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace; /** Monospaced text. */
+  --ga-border-subtle: #e0e0e0; /** Dividers between table rows and panel sections. */
+  --ga-border-default: #c6c6c6; /** Borders of panels and cards. */
+  --ga-border-control: #6f6f6f; /** Borders of inputs, checkboxes, selects (contrast at least 3:1). */
+  --ga-focus-ring: #0f62fe; /** Keyboard focus ring, 2px. */
+  --ga-intent-primary-rest: #0f62fe; /** Main action. The single accent color of the interface; not for data on the map. */
+  --ga-intent-primary-hover: #0050e6; /** intent-primary on hover. */
+  --ga-intent-primary-active: #002d9c; /** intent-primary pressed. */
+  --ga-intent-danger-rest: #da1e28; /** Dangerous action: deleting, resetting filters. */
+  --ga-intent-danger-hover: #b81921; /** intent-danger on hover. */
+  --ga-intent-danger-active: #750e13; /** intent-danger pressed. */
+  --ga-intent-disabled: #c6c6c6; /** Fill of a disabled button of any intent. */
+  --ga-status-critical: #da1e28; /** Critical: needs an immediate decision. Icon: diamond. The six-level model is Astro UXDS; color only together with the icon shape and a label. */
+  --ga-status-serious: #ba4e00; /** Serious: needs attention. Icon: triangle. The six-level model is Astro UXDS; color only together with the icon shape and a label. */
+  --ga-status-caution: #8e6a00; /** Caution: unstable, worth watching. Icon: square. The six-level model is Astro UXDS; color only together with the icon shape and a label. */
+  --ga-status-normal: #198038; /** Normal. Icon: circle. The six-level model is Astro UXDS; color only together with the icon shape and a label. */
+  --ga-status-standby: #0043ce; /** Standby, available. Icon: ring. The six-level model is Astro UXDS; color only together with the icon shape and a label. */
+  --ga-status-off: #6f6f6f; /** Off, unavailable. Icon: circle with a bar. The six-level model is Astro UXDS; color only together with the icon shape and a label. */
+  --ga-quality-mark: #525252; /** DataQualityBadge ticks. Quality is neither a status nor a data color. */
+  --ga-space-1: 4px; /** Gap between an icon and text. */
+  --ga-space-2: 8px; /** Between elements inside a control; dense mode. */
+  --ga-space-3: 12px; /** Card padding in dense mode. */
+  --ga-space-4: 16px; /** Padding of panels and cards. */
+  --ga-space-6: 24px; /** Between groups in a panel. */
+  --ga-space-8: 32px; /** Between large sections of a print page. */
+  --ga-radius-sm: 4px; /** Chips, badges, legend swatches. */
+  --ga-radius-md: 8px; /** Buttons, inputs, cards. */
+  --ga-radius-lg: 12px; /** Panels floating over the map, and the legend. Menus, popovers and tooltips use radius-md. */
+  --ga-stroke-oblast: 1.5px; /** Oblast boundary width. */
+  --ga-stroke-raion: 1px; /** Raion boundary width. */
+  --ga-stroke-hromada: 0.5px; /** Hromada boundary width. */
+  --ga-stroke-hover: 1.5px; /** Outline under the cursor. */
+  --ga-stroke-selection: 2.5px; /** Outline of a selected or compared territory. */
+  --ga-opacity-quality-high: 1; /** Fill of a territory with high-quality data. */
+  --ga-opacity-quality-medium: 0.7; /** Medium quality: the same fill, more transparent. */
+  --ga-opacity-quality-low: 0.4; /** Low quality: a transparent fill and a dashed boundary. */
+  --ga-size-control-sm: 24px; /** Height of compact buttons and fields. */
+  --ga-size-control-md: 32px; /** Height of regular buttons and fields. */
+  --ga-size-control-lg: 40px; /** Height of large buttons and fields (size lg): rarely, for the main action on an empty screen. */
+  --ga-size-row: 32px; /** Table row height. */
+  --ga-size-row-compact: 28px; /** Table row height in dense mode. */
+  --ga-size-panel-left: 280px; /** Left panel width. */
+  --ga-size-panel-right: 360px; /** Right panel width. */
+  --ga-layer-map-controls: 1000; /** Leaflet controls (.leaflet-top and .leaflet-bottom have z-index 1000). */
+  --ga-layer-panel: 1100; /** Panels that overlap the map. */
+  --ga-layer-overlay: 1200; /** Menus and popovers. */
+  --ga-layer-tooltip: 1300; /** Tooltips above everything. */
+  --ga-breakpoint-md: 768px; /** Below this, panels collapse, leaving the map and the profile. */
+  --ga-breakpoint-lg: 1280px; /** From this width, the full shell with three panels. */
+  --ga-motion-duration-fast: 120ms; /** Hover, toggles. */
+  --ga-motion-duration-base: 200ms; /** Expanding panels. The longest allowed animation. */
+  --ga-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1); /** The standard curve for all transitions. */
+  --ga-shadow-sm: 0px 1px 2px 0px rgba(0, 0, 0, 0.12); /** What floats over the map and small details of controls. The largest shadow for elements on the page. */
+  --ga-shadow-md: 0px 4px 12px 0px rgba(0, 0, 0, 0.16); /** Only menus, popovers and tooltips above everything else. */
+  --ga-font-family-sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; /** Interface. Inter from Google Fonts, with Cyrillic. */
+  --ga-font-family-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace; /** Codes, KATOTTG identifiers. */
 }

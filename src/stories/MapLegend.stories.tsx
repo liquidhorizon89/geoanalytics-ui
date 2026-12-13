@@ -1,6 +1,6 @@
 import { MapLegend, scaleColor } from "../index";
 
-export default { title: "Карта/MapLegend", component: MapLegend, parameters: { preview: { height: 657 } } };
+export default { title: "Map/MapLegend", component: MapLegend, parameters: { preview: { height: 657 } } };
 
 export const Default = { args: { title: "Покриття первинною медициною", unit: "% населення в межах 30 хв", scale: "default", classes: ["≤ 44", "44–59", "59–73", "73–84", "> 84"], showQuality: true, method: "Квантилі серед громад області", source: { source: "Демо-дані", date: "31.03.2026", coverage: "92% громад" } } };
 

@@ -1,12 +1,12 @@
 # StatusBadge
 
-Статус об'єкта за шістьма рівнями Astro UXDS: колір, форма значка й підпис.
+An object's status on the six Astro UXDS levels: color, icon shape and label.
 
-## Правила
+## Rules
 
-- critical — ромб, serious — трикутник, caution — квадрат, normal — коло, standby — кільце, off — коло з рискою.
-- Ніколи не лише колір: кольори статусів близькі за світлотою.
+- critical is a diamond, serious a triangle, caution a square, normal a circle, standby a ring, off a circle with a bar.
+- Never color alone: the status colors are close in lightness.
 
-## Пропси
+## Props
 
-`status`, `label`. Також `StatusSymbol` окремо.
+`status`, `label`. Also `StatusSymbol` on its own.

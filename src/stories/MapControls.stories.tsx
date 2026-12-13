@@ -1,6 +1,6 @@
 import { MapControls } from "../index";
 
-export default { title: "Карта/MapControls", component: MapControls, parameters: { preview: { layout: "column", height: 200 } } };
+export default { title: "Map/MapControls", component: MapControls, parameters: { preview: { layout: "column", height: 200 } } };
 
 export const Default = {
   args: { onZoomIn: () => {}, onZoomOut: () => {}, basemap: "none", onBasemapChange: () => {}, scaleLabel: "30 km", attribution: "© OpenStreetMap" },

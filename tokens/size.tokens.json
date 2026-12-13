@@ -3,76 +3,76 @@
     "1": {
       "$type": "dimension",
       "$value": "4px",
-      "$description": "Відступ між значком і текстом."
+      "$description": "Gap between an icon and text."
     },
     "2": {
       "$type": "dimension",
       "$value": "8px",
-      "$description": "Між елементами всередині контролу; щільний режим."
+      "$description": "Between elements inside a control; dense mode."
     },
     "3": {
       "$type": "dimension",
       "$value": "12px",
-      "$description": "Внутрішній відступ картки в щільному режимі."
+      "$description": "Card padding in dense mode."
     },
     "4": {
       "$type": "dimension",
       "$value": "16px",
-      "$description": "Внутрішній відступ панелей і карток."
+      "$description": "Padding of panels and cards."
     },
     "6": {
       "$type": "dimension",
       "$value": "24px",
-      "$description": "Між групами в панелі."
+      "$description": "Between groups in a panel."
     },
     "8": {
       "$type": "dimension",
       "$value": "32px",
-      "$description": "Між великими секціями сторінки друку."
+      "$description": "Between large sections of a print page."
     }
   },
   "radius": {
     "sm": {
       "$type": "dimension",
       "$value": "4px",
-      "$description": "Чіпи, бейджі, позначки легенди."
+      "$description": "Chips, badges, legend swatches."
     },
     "md": {
       "$type": "dimension",
       "$value": "8px",
-      "$description": "Кнопки, поля вводу, картки."
+      "$description": "Buttons, inputs, cards."
     },
     "lg": {
       "$type": "dimension",
       "$value": "12px",
-      "$description": "Панелі, що плавають над картою, і легенда. Меню, поповери й підказки — radius-md."
+      "$description": "Panels floating over the map, and the legend. Menus, popovers and tooltips use radius-md."
     }
   },
   "stroke": {
     "oblast": {
       "$type": "dimension",
       "$value": "1.5px",
-      "$description": "Товщина межі області."
+      "$description": "Oblast boundary width."
     },
     "raion": {
       "$type": "dimension",
       "$value": "1px",
-      "$description": "Товщина межі району."
+      "$description": "Raion boundary width."
     },
     "hromada": {
       "$type": "dimension",
       "$value": "0.5px",
-      "$description": "Товщина межі громади."
+      "$description": "Hromada boundary width."
     },
     "hover": {
       "$type": "dimension",
       "$value": "1.5px",
-      "$description": "Контур під курсором."
+      "$description": "Outline under the cursor."
     },
     "selection": {
       "$type": "dimension",
       "$value": "2.5px",
-      "$description": "Контур вибраної або порівнюваної території."
+      "$description": "Outline of a selected or compared territory."
     }
   },
   "opacity": {
@@ -80,17 +80,17 @@
       "high": {
         "$type": "number",
         "$value": 1,
-        "$description": "Заливка території з даними високої якості."
+        "$description": "Fill of a territory with high-quality data."
       },
       "medium": {
         "$type": "number",
         "$value": 0.7,
-        "$description": "Середня якість: та сама заливка, прозоріша."
+        "$description": "Medium quality: the same fill, more transparent."
       },
       "low": {
         "$type": "number",
         "$value": 0.4,
-        "$description": "Низька якість: прозора заливка й пунктирна межа."
+        "$description": "Low quality: a transparent fill and a dashed boundary."
       }
     }
   },
@@ -98,71 +98,71 @@
     "control-sm": {
       "$type": "dimension",
       "$value": "24px",
-      "$description": "Висота компактних кнопок і полів."
+      "$description": "Height of compact buttons and fields."
     },
     "control-md": {
       "$type": "dimension",
       "$value": "32px",
-      "$description": "Висота звичайних кнопок і полів."
+      "$description": "Height of regular buttons and fields."
     },
     "control-lg": {
       "$type": "dimension",
       "$value": "40px",
-      "$description": "Висота великих кнопок і полів (розмір lg): рідко, для головної дії на порожньому екрані."
+      "$description": "Height of large buttons and fields (size lg): rarely, for the main action on an empty screen."
     },
     "row": {
       "$type": "dimension",
       "$value": "32px",
-      "$description": "Висота рядка таблиці."
+      "$description": "Table row height."
     },
     "row-compact": {
       "$type": "dimension",
       "$value": "28px",
-      "$description": "Висота рядка таблиці в щільному режимі."
+      "$description": "Table row height in dense mode."
     },
     "panel-left": {
       "$type": "dimension",
       "$value": "280px",
-      "$description": "Ширина лівої панелі."
+      "$description": "Left panel width."
     },
     "panel-right": {
       "$type": "dimension",
       "$value": "360px",
-      "$description": "Ширина правої панелі."
+      "$description": "Right panel width."
     }
   },
   "layer": {
     "map-controls": {
       "$type": "number",
       "$value": 1000,
-      "$description": "Контроли Leaflet (.leaflet-top, .leaflet-bottom мають z-index 1000)."
+      "$description": "Leaflet controls (.leaflet-top and .leaflet-bottom have z-index 1000)."
     },
     "panel": {
       "$type": "number",
       "$value": 1100,
-      "$description": "Панелі, що налягають на карту."
+      "$description": "Panels that overlap the map."
     },
     "overlay": {
       "$type": "number",
       "$value": 1200,
-      "$description": "Меню й поповери."
+      "$description": "Menus and popovers."
     },
     "tooltip": {
       "$type": "number",
       "$value": 1300,
-      "$description": "Тултіпи над усім."
+      "$description": "Tooltips above everything."
     }
   },
   "breakpoint": {
     "md": {
       "$type": "dimension",
       "$value": "768px",
-      "$description": "Нижче — панелі згортаються, лишається карта й профіль."
+      "$description": "Below this, panels collapse, leaving the map and the profile."
     },
     "lg": {
       "$type": "dimension",
       "$value": "1280px",
-      "$description": "Від цієї ширини — повна оболонка з трьома панелями."
+      "$description": "From this width, the full shell with three panels."
     }
   },
   "motion": {
@@ -170,12 +170,12 @@
       "fast": {
         "$type": "duration",
         "$value": "120ms",
-        "$description": "Наведення, перемикачі."
+        "$description": "Hover, toggles."
       },
       "base": {
         "$type": "duration",
         "$value": "200ms",
-        "$description": "Розгортання панелей. Найдовша дозволена анімація."
+        "$description": "Expanding panels. The longest allowed animation."
       }
     },
     "easing": {
@@ -187,7 +187,7 @@
           0,
           1
         ],
-        "$description": "Стандартна крива для всіх переходів."
+        "$description": "The standard curve for all transitions."
       }
     }
   },
@@ -201,7 +201,7 @@
         "blur": "2px",
         "spread": "0px"
       },
-      "$description": "Плаваючі контроли карти й легенда. Найбільша тінь для елементів на сторінці."
+      "$description": "What floats over the map and small details of controls. The largest shadow for elements on the page."
     },
     "md": {
       "$type": "shadow",
@@ -212,7 +212,7 @@
         "blur": "12px",
         "spread": "0px"
       },
-      "$description": "Лише меню, поповери й тултіпи над усім іншим."
+      "$description": "Only menus, popovers and tooltips above everything else."
     }
   }
 }

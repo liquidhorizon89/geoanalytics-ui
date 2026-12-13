@@ -1,17 +1,17 @@
 # Field
 
-Поле форми: підпис, контрол, підказка й помилка в одному блоці.
+A form field: label, control, hint and error in one block.
 
-Компонент shadcn/ui (new-york-v4) з розмірами й кольорами «Геоаналітики»; API — як у документації shadcn.
+A shadcn/ui component (new-york-v4) with Geoanalytics sizes and colors; the API is as in the shadcn docs.
 
-## Правила
+## Rules
 
-- Вертикальне поле: `FieldLabel` над контролом, під ним `FieldDescription` або `FieldError`. Підпис короткий.
-- Прапорець чи перемикач із підписом: `<Field orientation="horizontal">`, контрол і `FieldLabel` поруч.
-- Помилка позначається значком-ромбом і рамкою поля (`aria-invalid` на контролі); текст лишається основного кольору, не червоний.
-- Зв'язуйте підпис через `htmlFor`/`id`, підказку й помилку — через `aria-describedby`.
-- Кілька полів — у `FieldGroup`; пов'язану групу з назвою — у `FieldSet` з `FieldLegend`.
+- Vertical field: `FieldLabel` above the control, `FieldDescription` or `FieldError` below it. Keep the label short.
+- A checkbox or switch with a label: `<Field orientation="horizontal">`, the control and `FieldLabel` side by side.
+- An error is marked by a diamond icon and the field border (`aria-invalid` on the control); the text stays in the body color, not red.
+- Link the label via `htmlFor`/`id`, the hint and error via `aria-describedby`.
+- Several fields go in a `FieldGroup`; a related group with a title goes in a `FieldSet` with a `FieldLegend`.
 
-## Пропси
+## Props
 
 `Field` (`orientation`: `vertical`, `horizontal`, `responsive`; `data-invalid`, `data-disabled`), `FieldLabel`, `FieldDescription`, `FieldError` (`errors`), `FieldGroup`, `FieldSet`, `FieldLegend`, `FieldContent`, `FieldTitle`, `FieldSeparator`.

@@ -1,5 +1,5 @@
 /**
- * Темна тема. Згенеровано з tokens/*.tokens.json командою npm run tokens:build.
+ * Тема dark. Згенеровано з tokens/*.tokens.json командою npm run tokens:build.
  * Не редагуйте вручну.
  */
 
@@ -14,19 +14,19 @@
   --ga-map-boundary-hromada: #161616;
   --ga-map-seq-default-1: #253494;
   --ga-map-seq-default-2: #2c7fb8;
-  --ga-map-seq-default-3: #41b6c4; /** Основна послідовна шкала, клас 3 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими. */
+  --ga-map-seq-default-3: #41b6c4; /** Main sequential scale, class 3 of 5 (1 = lowest). In the dark theme the order is reversed so larger values are lighter. */
   --ga-map-seq-default-4: #a1dab4;
   --ga-map-seq-default-5: #ffffcc;
   --ga-map-seq-alert-1: #bd0026;
   --ga-map-seq-alert-2: #f03b20;
-  --ga-map-seq-alert-3: #fd8d3c; /** Шкала потреби або ризику, клас 3 з 5. Лише там, де більше = гірше. У темній темі порядок обернено. */
+  --ga-map-seq-alert-3: #fd8d3c; /** Need or risk scale, class 3 of 5. Only where more = worse. In the dark theme the order is reversed. */
   --ga-map-seq-alert-4: #fecc5c;
   --ga-map-seq-alert-5: #ffffb2;
   --ga-map-div-change-0: #525252;
-  --ga-map-div-change-m2: #e66101; /** Карта зміни: сильне зменшення. ColorBrewer PuOr: помаранчевий = зменшення, фіолетовий = зростання. */
-  --ga-map-div-change-m1: #fdb863; /** Карта зміни: зменшення. ColorBrewer PuOr: помаранчевий = зменшення, фіолетовий = зростання. */
-  --ga-map-div-change-p1: #b2abd2; /** Карта зміни: зростання. ColorBrewer PuOr: помаранчевий = зменшення, фіолетовий = зростання. */
-  --ga-map-div-change-p2: #5e3c99; /** Карта зміни: сильне зростання. ColorBrewer PuOr: помаранчевий = зменшення, фіолетовий = зростання. */
+  --ga-map-div-change-m2: #e66101; /** Change map: strong decrease. ColorBrewer PuOr: orange = decrease, purple = increase. */
+  --ga-map-div-change-m1: #fdb863; /** Change map: decrease. ColorBrewer PuOr: orange = decrease, purple = increase. */
+  --ga-map-div-change-p1: #b2abd2; /** Change map: increase. ColorBrewer PuOr: orange = decrease, purple = increase. */
+  --ga-map-div-change-p2: #5e3c99; /** Change map: strong increase. ColorBrewer PuOr: orange = decrease, purple = increase. */
   --ga-map-cat-1: #66c2a5;
   --ga-map-cat-2: #fc8d62;
   --ga-map-cat-3: #8da0cb;
@@ -56,18 +56,18 @@
   --ga-text-secondary: #c6c6c6;
   --ga-text-disabled: rgba(244, 244, 244, 0.25);
   --ga-text-inverse: #161616;
-  --ga-text-on-intent: #ffffff; /** Текст і значки на заливці intent-primary і intent-danger. */
+  --ga-text-on-intent: #ffffff; /** Text and icons on intent-primary and intent-danger fills. */
   --ga-text-link: #78a9ff;
   --ga-border-subtle: #393939;
   --ga-border-default: #525252;
   --ga-border-control: #8d8d8d;
   --ga-focus-ring: #ffffff;
-  --ga-intent-primary-rest: #0f62fe; /** Основна дія. Єдиний акцентний колір інтерфейсу; не для даних на карті. */
-  --ga-intent-primary-hover: #0050e6; /** intent-primary під курсором. */
-  --ga-intent-primary-active: #002d9c; /** intent-primary натиснутий. */
-  --ga-intent-danger-rest: #da1e28; /** Небезпечна дія: видалення, скидання фільтрів. */
-  --ga-intent-danger-hover: #b81921; /** intent-danger під курсором. */
-  --ga-intent-danger-active: #750e13; /** intent-danger натиснутий. */
+  --ga-intent-primary-rest: #0f62fe; /** Main action. The single accent color of the interface; not for data on the map. */
+  --ga-intent-primary-hover: #0050e6; /** intent-primary on hover. */
+  --ga-intent-primary-active: #002d9c; /** intent-primary pressed. */
+  --ga-intent-danger-rest: #da1e28; /** Dangerous action: deleting, resetting filters. */
+  --ga-intent-danger-hover: #b81921; /** intent-danger on hover. */
+  --ga-intent-danger-active: #750e13; /** intent-danger pressed. */
   --ga-intent-disabled: #393939;
   --ga-status-critical: #fa4d56;
   --ga-status-serious: #ff832b;

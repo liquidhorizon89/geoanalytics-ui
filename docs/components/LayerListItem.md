@@ -1,11 +1,11 @@
 # LayerListItem
 
-Рядок списку шарів: видимість, прозорість і міні-легенда шару.
+A row in the layer list: visibility, opacity and a mini legend of the layer.
 
-## Правила
+## Rules
 
-- Повзунок прозорості — лише для видимого шару.
+- The opacity slider is only for a visible layer.
 
-## Пропси
+## Props
 
-`name`, `visible`, `onVisibleChange`, `opacity`, `onOpacityChange`, `scale` або `swatch`.
+`name`, `visible`, `onVisibleChange`, `opacity`, `onOpacityChange`, `scale` or `swatch`.

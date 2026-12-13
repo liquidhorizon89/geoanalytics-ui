@@ -1,101 +1,101 @@
 {
-  "$description": "Кольори інтерфейсу, світла тема: палітра IBM Carbon (тема g10).",
+  "$description": "Interface colors, light theme: the IBM Carbon palette (g10 theme).",
   "surface": {
     "canvas": {
       "$type": "color",
       "$value": "{carbon.gray.10}",
-      "$description": "Фон застосунку під панелями."
+      "$description": "App background under the panels."
     },
     "panel": {
       "$type": "color",
       "$value": "{carbon.white}",
-      "$description": "Бічні, нижня й верхня панелі."
+      "$description": "Side, bottom and top panels."
     },
     "raised": {
       "$type": "color",
       "$value": "{carbon.white}",
-      "$description": "Картки KPI, панель порівняння, атрибуція карти: суцільний фон піднятих блоків."
+      "$description": "KPI cards, the comparison tray, map attribution: the solid background of raised blocks."
     },
     "overlay": {
       "$type": "color",
       "$value": "{carbon.white}",
-      "$description": "Меню, поповери, тултіпи (разом із shadow-md)."
+      "$description": "Menus, popovers, tooltips (together with shadow-md)."
     },
     "hover": {
       "$type": "color",
       "$value": "{carbon.gray.10-hover}",
-      "$description": "Фон рядка таблиці або пункту списку під курсором."
+      "$description": "Background of a table row or list item under the cursor."
     },
     "selected": {
       "$type": "color",
       "$value": "{carbon.gray.20}",
-      "$description": "Фон виділеного рядка таблиці; синхронізований з виділенням на карті."
+      "$description": "Background of the selected table row; in sync with the selection on the map."
     },
     "on-map": {
       "$type": "color",
       "$value": "rgba(255, 255, 255, 0.9)",
-      "$description": "Фон легенди й контролів над картою (зум, підкладка, масштаб): surface-raised із непрозорістю 90%, щоб карта проглядала. На ньому лише text-primary і text-secondary; посилання, поля й статуси — на суцільному surface-raised."
+      "$description": "Background of the legend and controls over the map (zoom, basemap, scale): surface-raised at 90% opacity so the map shows through. Only text-primary and text-secondary on it; links, fields and statuses go on solid surface-raised."
     },
     "panel-floating": {
       "$type": "color",
       "$value": "rgba(255, 255, 255, 0.85)",
-      "$description": "Фон плаваючих панелей AppShell (layout=\"floating\") разом із розмиттям карти під ними: surface-panel із найменшою непрозорістю, за якої текст, посилання, статуси й рамки полів на панелі проходять контраст над будь-якою заливкою карти (світла тема 85%, темна 90%). Прозорішим не робити."
+      "$description": "Background of floating AppShell panels (layout=\"floating\") together with the map blurred beneath them: surface-panel at the lowest opacity at which text, links, statuses and field borders on the panel pass contrast over any map fill (light theme 85%, dark 90%). Do not make it more transparent."
     }
   },
   "text": {
     "primary": {
       "$type": "color",
       "$value": "{carbon.gray.100}",
-      "$description": "Основний текст і числа на будь-якій surface-*."
+      "$description": "Body text and numbers on any surface-*."
     },
     "secondary": {
       "$type": "color",
       "$value": "{carbon.gray.70}",
-      "$description": "Підписи, одиниці, рядок джерела й дати. Мінімум для дрібного тексту."
+      "$description": "Labels, units, the source and date line. The minimum for small text."
     },
     "disabled": {
       "$type": "color",
       "$value": "rgba(22, 22, 22, 0.25)",
-      "$description": "Лише вимкнені елементи."
+      "$description": "Disabled elements only."
     },
     "inverse": {
       "$type": "color",
       "$value": "{carbon.white}",
-      "$description": "Текст на протилежному фоні."
+      "$description": "Text on the opposite background."
     },
     "on-intent": {
       "$type": "color",
       "$value": "{carbon.white}",
-      "$description": "Текст і значки на заливці intent-primary і intent-danger."
+      "$description": "Text and icons on intent-primary and intent-danger fills."
     },
     "link": {
       "$type": "color",
       "$value": "{carbon.blue.70}",
-      "$description": "Посилання, зокрема на джерело даних. У світлій темі крок blue70: blue60 не дає 4.5:1 на surface-hover."
+      "$description": "Links, including links to the data source. In the light theme step blue70: blue60 does not reach 4.5:1 on surface-hover."
     }
   },
   "border": {
     "subtle": {
       "$type": "color",
       "$value": "{carbon.gray.20}",
-      "$description": "Розділювачі рядків таблиці й секцій панелі."
+      "$description": "Dividers between table rows and panel sections."
     },
     "default": {
       "$type": "color",
       "$value": "{carbon.gray.30}",
-      "$description": "Межі панелей і карток."
+      "$description": "Borders of panels and cards."
     },
     "control": {
       "$type": "color",
       "$value": "{carbon.gray.60}",
-      "$description": "Межі полів вводу, чекбоксів, селектів (контраст не менше 3:1)."
+      "$description": "Borders of inputs, checkboxes, selects (contrast at least 3:1)."
     }
   },
   "focus": {
     "ring": {
       "$type": "color",
       "$value": "{carbon.blue.60}",
-      "$description": "Кільце фокусу клавіатури, 2px."
+      "$description": "Keyboard focus ring, 2px."
     }
   },
   "intent": {
@@ -103,79 +103,79 @@
       "rest": {
         "$type": "color",
         "$value": "{carbon.blue.60}",
-        "$description": "Основна дія. Єдиний акцентний колір інтерфейсу; не для даних на карті."
+        "$description": "Main action. The single accent color of the interface; not for data on the map."
       },
       "hover": {
         "$type": "color",
         "$value": "{carbon.blue.60-hover}",
-        "$description": "intent-primary під курсором."
+        "$description": "intent-primary on hover."
       },
       "active": {
         "$type": "color",
         "$value": "{carbon.blue.80}",
-        "$description": "intent-primary натиснутий."
+        "$description": "intent-primary pressed."
       }
     },
     "danger": {
       "rest": {
         "$type": "color",
         "$value": "{carbon.red.60}",
-        "$description": "Небезпечна дія: видалення, скидання фільтрів."
+        "$description": "Dangerous action: deleting, resetting filters."
       },
       "hover": {
         "$type": "color",
         "$value": "{carbon.red.60-hover}",
-        "$description": "intent-danger під курсором."
+        "$description": "intent-danger on hover."
       },
       "active": {
         "$type": "color",
         "$value": "{carbon.red.80}",
-        "$description": "intent-danger натиснутий."
+        "$description": "intent-danger pressed."
       }
     },
     "disabled": {
       "$type": "color",
       "$value": "{carbon.gray.30}",
-      "$description": "Заливка вимкненої кнопки будь-якого інтенту."
+      "$description": "Fill of a disabled button of any intent."
     }
   },
   "status": {
     "critical": {
       "$type": "color",
       "$value": "{carbon.red.60}",
-      "$description": "Критично: потрібне негайне рішення. Значок — ромб. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом."
+      "$description": "Critical: needs an immediate decision. Icon: diamond. The six-level model is Astro UXDS; color only together with the icon shape and a label."
     },
     "serious": {
       "$type": "color",
       "$value": "{carbon.orange.60}",
-      "$description": "Серйозно: потребує уваги. Значок — трикутник. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом."
+      "$description": "Serious: needs attention. Icon: triangle. The six-level model is Astro UXDS; color only together with the icon shape and a label."
     },
     "caution": {
       "$type": "color",
       "$value": "{carbon.yellow.60}",
-      "$description": "Увага: нестабільно, варто стежити. Значок — квадрат. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом."
+      "$description": "Caution: unstable, worth watching. Icon: square. The six-level model is Astro UXDS; color only together with the icon shape and a label."
     },
     "normal": {
       "$type": "color",
       "$value": "{carbon.green.60}",
-      "$description": "Норма. Значок — коло. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом."
+      "$description": "Normal. Icon: circle. The six-level model is Astro UXDS; color only together with the icon shape and a label."
     },
     "standby": {
       "$type": "color",
       "$value": "{carbon.blue.70}",
-      "$description": "Очікування, доступно. Значок — кільце. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом."
+      "$description": "Standby, available. Icon: ring. The six-level model is Astro UXDS; color only together with the icon shape and a label."
     },
     "off": {
       "$type": "color",
       "$value": "{carbon.gray.60}",
-      "$description": "Вимкнено, недоступно. Значок — коло з рискою. Модель шести рівнів — Astro UXDS; колір лише разом із формою значка й підписом."
+      "$description": "Off, unavailable. Icon: circle with a bar. The six-level model is Astro UXDS; color only together with the icon shape and a label."
     }
   },
   "quality": {
     "mark": {
       "$type": "color",
       "$value": "{carbon.gray.70}",
-      "$description": "Поділки DataQualityBadge. Якість — не статус і не колір даних."
+      "$description": "DataQualityBadge ticks. Quality is neither a status nor a data color."
     }
   }
 }

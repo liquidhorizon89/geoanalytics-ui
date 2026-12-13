@@ -1,12 +1,12 @@
 # ThemeSwitcher
 
-Перемикач теми: світла або темна.
+The theme switcher: light or dark.
 
-## Правила
+## Rules
 
-- Застосовуйте вибір через `applyTheme(theme)`: він ставить `data-theme` на `<html>`. Поточну тему читає `readTheme()`.
-- Для компактного заголовка достатньо IconButton зі значком сонця чи місяця; ThemeSwitcher — для налаштувань.
+- Apply the choice with `applyTheme(theme)`: it sets `data-theme` on `<html>`. `readTheme()` reads the current theme.
+- For a compact header an IconButton with a sun or moon icon is enough; ThemeSwitcher is for settings.
 
-## Пропси
+## Props
 
-`value`, `onChange`. Також `THEME_LABELS`.
+`value`, `onChange`. Also `THEME_LABELS`.

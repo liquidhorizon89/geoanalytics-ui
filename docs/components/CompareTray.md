@@ -1,12 +1,12 @@
 # CompareTray
 
-Панель порівняння: до 4 закріплених територій з номерами 1–4.
+The comparison tray: up to 4 pinned territories numbered 1–4.
 
-## Правила
+## Rules
 
-- Номер той самий на карті, у таблиці й у діаграмах.
-- Спільна шкала для всіх порівнюваних.
+- The number is the same on the map, in the table and in charts.
+- One shared scale for all compared territories.
 
-## Пропси
+## Props
 
-`items`, `max`, `onRemove`, `onClear`. Також `CompareNumber`.
+`items`, `max`, `onRemove`, `onClear`. Also `CompareNumber`.

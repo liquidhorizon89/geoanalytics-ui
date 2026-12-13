@@ -1,6 +1,6 @@
 import { Button, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, SourceFootnote } from "../index";
 
-export default { title: "Основні/Card", component: Card, parameters: { preview: { itemWidth: 320, height: 241 } } };
+export default { title: "Base/Card", component: Card, parameters: { preview: { itemWidth: 320, height: 241 } } };
 
 export const Default = {
   render: () => (

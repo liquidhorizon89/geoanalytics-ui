@@ -2,6 +2,8 @@
 
 Бібліотека токенів і React-компонентів для геоаналітичного застосунку на Leaflet. Мова інтерфейсу — українська.
 
+Документація дизайн-системи англійською: `design-system/README.md`, `design-system/cover.html`, `docs/components/*.md`, `$description` токенів і назви груп у stories. Тексти інтерфейсу в компонентах, stories і демо лишаються українськими; у документації українські приклади тексту дають із перекладом у дужках.
+
 ## Команди
 
 - `npm run tokens:build` — після будь-якої зміни в `tokens/`.
@@ -16,7 +18,7 @@
 
 - **Єдине джерело значень — `tokens/*.tokens.json` (DTCG).** Не редагуйте `src/styles/tokens-*.css`, `src/tokens/tokens.ts`, `design-system/tokens.json`: їх генерує `npm run tokens:build`.
 - **Жодних hex/rgb/hsl/oklch у компонентах, CSS і стилях карти.** Кольори — класи Tailwind з `src/styles/index.css` (`bg-panel`, `text-fg-secondary`, `border-line`…) або `var(--ga-…)`.
-- **Новий колір = новий токен** з `$description` (для чого він): значення світлої теми в `tokens/semantic/`, темної — у `tokens/themes/dark/`, з перевіркою контрасту.
+- **Новий колір = новий токен** з `$description` англійською (для чого він): значення світлої теми в `tokens/semantic/`, темної — у `tokens/themes/dark/`, з перевіркою контрасту.
 - **Кольори інтерфейсу — лише кроки IBM Carbon** (`{carbon.*}` у `tokens/primitives/color.tokens.json`); **шкали даних** (`map-seq-*`, `map-div-change-*`, `map-cat-*`, `chart-bar`, `chart-bar-selected`) — лише ColorBrewer (`{dataviz.*}`). Інших палітр і наборів шкал не додавати без запиту.
 - **Тема — лише атрибут `data-theme` на `<html>`** через `applyTheme()`; не ставте його на вкладені елементи.
 - **Текст — утиліти `type-*`** (`type-body`, `type-kpi`…). Не поєднуйте їх з `font-*` чи `text-[size]`.
@@ -38,6 +40,6 @@
   - імпорти всередині `src/` — відносні (`../../lib/cn`), не `@/…`: бібліотека публікує типи;
   - додайте коментар про відмінності, експорт у `src/index.ts`, story й `docs/components/<Назва>.md`.
 - **Компоненти мають працювати на React 18 і 19**: `forwardRef` для елементів із ref, без API лише з React 19.
-- **Новий компонент:** файл у `src/components/<група>/`, експорт у `src/index.ts`, `src/stories/<Назва>.stories.tsx` (title «Група/Назва»), правила в `docs/components/<Назва>.md` (перше речення — суть).
+- **Новий компонент:** файл у `src/components/<група>/`, експорт у `src/index.ts`, `src/stories/<Назва>.stories.tsx` (title «Група/Назва», група — `Base`, `Data`, `Map` або `Shell`), правила англійською в `docs/components/<Назва>.md` (перше речення — суть).
 - **Stories — це картки галереї дизайн-системи.** Кожна story має рендеритися сама, без застосунку; якщо компонент розтягується на ширину контейнера або відкриває список, задайте `parameters: { preview: { itemWidth, layout, height } }`. Правила користування системою для галереї — у `design-system/README.md`, обкладинка — `design-system/cover.html` (кольори лише `var(--<токен>)`).
 - **Стан фільтрів, вибору й часу** в застосунку тримайте в URL.

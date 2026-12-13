@@ -1,46 +1,46 @@
 {
-  "$description": "Кольори карти й діаграм, світла тема: нейтралі з IBM Carbon, шкали даних з ColorBrewer.",
+  "$description": "Map and chart colors, light theme: neutrals from IBM Carbon, data scales from ColorBrewer.",
   "map": {
     "land": {
       "$type": "color",
       "$value": "{carbon.gray.10}",
-      "$description": "Суходіл підкладки. Підкладка тиха: лише сірі."
+      "$description": "Basemap land. The basemap is quiet: greys only."
     },
     "water": {
       "$type": "color",
       "$value": "{carbon.gray.20}",
-      "$description": "Водні об'єкти підкладки."
+      "$description": "Basemap water bodies."
     },
     "roads": {
       "$type": "color",
       "$value": "{carbon.gray.30}",
-      "$description": "Дороги підкладки."
+      "$description": "Basemap roads."
     },
     "labels": {
       "$type": "color",
       "$value": "{carbon.gray.70}",
-      "$description": "Підписи населених пунктів і територій на карті."
+      "$description": "Labels of settlements and territories on the map."
     },
     "label-halo": {
       "$type": "color",
       "$value": "{carbon.white}",
-      "$description": "Ореол 2px навколо підписів, щоб вони читалися поверх хороплети."
+      "$description": "A 2px halo around labels so they read over the choropleth."
     },
     "boundary": {
       "oblast": {
         "$type": "color",
         "$value": "{carbon.gray.70}",
-        "$description": "Межа області, товщина stroke-oblast."
+        "$description": "Oblast boundary, stroke-oblast width."
       },
       "raion": {
         "$type": "color",
         "$value": "{carbon.gray.50}",
-        "$description": "Межа району, товщина stroke-raion."
+        "$description": "Raion boundary, stroke-raion width."
       },
       "hromada": {
         "$type": "color",
         "$value": "{carbon.white}",
-        "$description": "Межа громади поверх хороплети, товщина stroke-hromada."
+        "$description": "Hromada boundary over the choropleth, stroke-hromada width."
       }
     },
     "seq": {
@@ -48,54 +48,54 @@
         "1": {
           "$type": "color",
           "$value": "{dataviz.ylgnbu.1}",
-          "$description": "Основна послідовна шкала (ColorBrewer YlGnBu), клас 1 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими."
+          "$description": "Main sequential scale (ColorBrewer YlGnBu), class 1 of 5 (1 = lowest). In the dark theme the order is reversed so larger values are lighter."
         },
         "2": {
           "$type": "color",
           "$value": "{dataviz.ylgnbu.2}",
-          "$description": "Основна послідовна шкала, клас 2 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими."
+          "$description": "Main sequential scale, class 2 of 5 (1 = lowest). In the dark theme the order is reversed so larger values are lighter."
         },
         "3": {
           "$type": "color",
           "$value": "{dataviz.ylgnbu.3}",
-          "$description": "Основна послідовна шкала, клас 3 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими."
+          "$description": "Main sequential scale, class 3 of 5 (1 = lowest). In the dark theme the order is reversed so larger values are lighter."
         },
         "4": {
           "$type": "color",
           "$value": "{dataviz.ylgnbu.4}",
-          "$description": "Основна послідовна шкала, клас 4 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими."
+          "$description": "Main sequential scale, class 4 of 5 (1 = lowest). In the dark theme the order is reversed so larger values are lighter."
         },
         "5": {
           "$type": "color",
           "$value": "{dataviz.ylgnbu.5}",
-          "$description": "Основна послідовна шкала, клас 5 з 5 (1 = найменше). У темній темі порядок обернено, щоб більші значення були світлішими."
+          "$description": "Main sequential scale, class 5 of 5 (1 = lowest). In the dark theme the order is reversed so larger values are lighter."
         }
       },
       "alert": {
         "1": {
           "$type": "color",
           "$value": "{dataviz.ylorrd.1}",
-          "$description": "Шкала потреби або ризику (ColorBrewer YlOrRd), клас 1 з 5. Лише там, де більше = гірше. У темній темі порядок обернено."
+          "$description": "Need or risk scale (ColorBrewer YlOrRd), class 1 of 5. Only where more = worse. In the dark theme the order is reversed."
         },
         "2": {
           "$type": "color",
           "$value": "{dataviz.ylorrd.2}",
-          "$description": "Шкала потреби або ризику, клас 2 з 5. Лише там, де більше = гірше. У темній темі порядок обернено."
+          "$description": "Need or risk scale, class 2 of 5. Only where more = worse. In the dark theme the order is reversed."
         },
         "3": {
           "$type": "color",
           "$value": "{dataviz.ylorrd.3}",
-          "$description": "Шкала потреби або ризику, клас 3 з 5. Лише там, де більше = гірше. У темній темі порядок обернено."
+          "$description": "Need or risk scale, class 3 of 5. Only where more = worse. In the dark theme the order is reversed."
         },
         "4": {
           "$type": "color",
           "$value": "{dataviz.ylorrd.4}",
-          "$description": "Шкала потреби або ризику, клас 4 з 5. Лише там, де більше = гірше. У темній темі порядок обернено."
+          "$description": "Need or risk scale, class 4 of 5. Only where more = worse. In the dark theme the order is reversed."
         },
         "5": {
           "$type": "color",
           "$value": "{dataviz.ylorrd.5}",
-          "$description": "Шкала потреби або ризику, клас 5 з 5. Лише там, де більше = гірше. У темній темі порядок обернено."
+          "$description": "Need or risk scale, class 5 of 5. Only where more = worse. In the dark theme the order is reversed."
         }
       }
     },
@@ -104,27 +104,27 @@
         "m2": {
           "$type": "color",
           "$value": "{dataviz.puor.m2}",
-          "$description": "Карта зміни: сильне зменшення. ColorBrewer PuOr: помаранчевий = зменшення, фіолетовий = зростання."
+          "$description": "Change map: strong decrease. ColorBrewer PuOr: orange = decrease, purple = increase."
         },
         "m1": {
           "$type": "color",
           "$value": "{dataviz.puor.m1}",
-          "$description": "Карта зміни: зменшення. ColorBrewer PuOr: помаранчевий = зменшення, фіолетовий = зростання."
+          "$description": "Change map: decrease. ColorBrewer PuOr: orange = decrease, purple = increase."
         },
         "0": {
           "$type": "color",
           "$value": "{dataviz.puor.0}",
-          "$description": "Карта зміни: без змін. Нейтральна середина: світло-сіра у світлій темі, темно-сіра в темній."
+          "$description": "Change map: no change. Neutral midpoint: light grey in the light theme, dark grey in the dark one."
         },
         "p1": {
           "$type": "color",
           "$value": "{dataviz.puor.p1}",
-          "$description": "Карта зміни: зростання. ColorBrewer PuOr: помаранчевий = зменшення, фіолетовий = зростання."
+          "$description": "Change map: increase. ColorBrewer PuOr: orange = decrease, purple = increase."
         },
         "p2": {
           "$type": "color",
           "$value": "{dataviz.puor.p2}",
-          "$description": "Карта зміни: сильне зростання. ColorBrewer PuOr: помаранчевий = зменшення, фіолетовий = зростання."
+          "$description": "Change map: strong increase. ColorBrewer PuOr: orange = decrease, purple = increase."
         }
       }
     },
@@ -132,90 +132,90 @@
       "1": {
         "$type": "color",
         "$value": "{dataviz.dark2.1}",
-        "$description": "Категорія 1 з 8 (ColorBrewer Dark2 у світлій темі, Set2 у темній). Понад 8 категорій — групуйте в «Інше»."
+        "$description": "Category 1 of 8 (ColorBrewer Dark2 in the light theme, Set2 in the dark one). Beyond 8 categories, group into «Інше» (Other)."
       },
       "2": {
         "$type": "color",
         "$value": "{dataviz.dark2.2}",
-        "$description": "Категорія 2 з 8. Понад 8 категорій — групуйте в «Інше»."
+        "$description": "Category 2 of 8. Beyond 8 categories, group into «Інше» (Other)."
       },
       "3": {
         "$type": "color",
         "$value": "{dataviz.dark2.3}",
-        "$description": "Категорія 3 з 8. Понад 8 категорій — групуйте в «Інше»."
+        "$description": "Category 3 of 8. Beyond 8 categories, group into «Інше» (Other)."
       },
       "4": {
         "$type": "color",
         "$value": "{dataviz.dark2.4}",
-        "$description": "Категорія 4 з 8. Понад 8 категорій — групуйте в «Інше»."
+        "$description": "Category 4 of 8. Beyond 8 categories, group into «Інше» (Other)."
       },
       "5": {
         "$type": "color",
         "$value": "{dataviz.dark2.5}",
-        "$description": "Категорія 5 з 8. Понад 8 категорій — групуйте в «Інше»."
+        "$description": "Category 5 of 8. Beyond 8 categories, group into «Інше» (Other)."
       },
       "6": {
         "$type": "color",
         "$value": "{dataviz.dark2.6}",
-        "$description": "Категорія 6 з 8. Понад 8 категорій — групуйте в «Інше»."
+        "$description": "Category 6 of 8. Beyond 8 categories, group into «Інше» (Other)."
       },
       "7": {
         "$type": "color",
         "$value": "{dataviz.dark2.7}",
-        "$description": "Категорія 7 з 8. Понад 8 категорій — групуйте в «Інше»."
+        "$description": "Category 7 of 8. Beyond 8 categories, group into «Інше» (Other)."
       },
       "8": {
         "$type": "color",
         "$value": "{dataviz.dark2.8}",
-        "$description": "Категорія 8 з 8. Понад 8 категорій — групуйте в «Інше»."
+        "$description": "Category 8 of 8. Beyond 8 categories, group into «Інше» (Other)."
       }
     },
     "nodata": {
       "$type": "color",
       "$value": "{carbon.gray.20}",
-      "$description": "«Немає даних»: окремий клас легенди, завжди зі штрихуванням; ніколи не нульовий клас шкали."
+      "$description": "«Немає даних» (No data): a separate legend class, always hatched; never the zero class of a scale."
     },
     "hover": {
       "$type": "color",
       "$value": "{carbon.gray.100}",
-      "$description": "Контур території під курсором, stroke-hover. Заливку не змінює."
+      "$description": "Outline of the territory under the cursor, stroke-hover. Does not change the fill."
     },
     "selection": {
       "$type": "color",
       "$value": "{carbon.black}",
-      "$description": "Контур вибраної або порівнюваної території, stroke-selection."
+      "$description": "Outline of a selected or compared territory, stroke-selection."
     }
   },
   "chart": {
     "axis": {
       "$type": "color",
       "$value": "{carbon.gray.70}",
-      "$description": "Осі, позначки й підписи осей у діаграмах."
+      "$description": "Axes, ticks and axis labels in charts."
     },
     "grid": {
       "$type": "color",
       "$value": "{carbon.gray.20}",
-      "$description": "Тихі лінії сітки діаграм."
+      "$description": "Quiet chart grid lines."
     },
     "reference": {
       "$type": "color",
       "$value": "{carbon.gray.100}",
-      "$description": "Опорна лінія: медіана області, ціль. Пунктир 1px."
+      "$description": "Reference line: oblast median, target. 1px dashed."
     },
     "bar": {
       "$type": "color",
       "$value": "{dataviz.ylgnbu.4}",
-      "$description": "Стовпчики й лінії основної серії, у тон шкали YlGnBu."
+      "$description": "Bars and lines of the main series, in tone with the YlGnBu scale."
     },
     "bar-muted": {
       "$type": "color",
       "$value": "{carbon.gray.40}",
-      "$description": "Контекстні серії: інші громади, попередні періоди."
+      "$description": "Context series: other hromadas, previous periods."
     },
     "bar-selected": {
       "$type": "color",
       "$value": "{dataviz.ylgnbu.5}",
-      "$description": "Вибрана громада в діаграмі; той самий об'єкт, що й виділений на карті."
+      "$description": "The selected hromada in a chart; the same feature as the one highlighted on the map."
     }
   }
 }

@@ -1,12 +1,12 @@
 # DataQualityBadge
 
-Якість даних: три поділки й підпис «висока / середня / низька / невідома».
+Data quality: three ticks and a label «висока / середня / низька / невідома» (high / medium / low / unknown).
 
-## Правила
+## Rules
 
-- Якість — не статус і не колір даних.
-- На карті якість — прозорість заливки (opacity-quality-*).
+- Quality is neither a status nor a data color.
+- On the map, quality is the fill opacity (opacity-quality-*).
 
-## Пропси
+## Props
 
 `level`, `compact`.

@@ -1,14 +1,14 @@
 # MapControls
 
-Контроли карти в позиціях Leaflet: зум, масштаб, атрибуція, перемикач підкладки.
+Map controls in Leaflet positions: zoom, scale, attribution, basemap switcher.
 
-## Правила
+## Rules
 
-- У застосунку з Leaflet беріть рідні контроли (їх стилізує styles.css), а BasemapSwitcher — з бібліотеки.
-- MapControls — для прототипів і прев'ю.
-- У плаваючому макеті `AppShell` рідні контроли Leaflet самі зсуваються у вільну від панелей область карти (змінні `--ga-map-inset-*`).
-- Зум, перемикач підкладки й масштаб мають напівпрозорий фон `surface-on-map` із розмиттям карти під ним (`backdrop-blur-md`); атрибуція лишається на суцільному `surface-raised`, бо в ній посилання.
+- In an app with Leaflet use the native controls (styled by styles.css), and take BasemapSwitcher from the library.
+- MapControls is for prototypes and previews.
+- In the floating `AppShell` layout the native Leaflet controls shift into the map area free of panels by themselves (the `--ga-map-inset-*` variables).
+- Zoom, the basemap switcher and the scale have the translucent `surface-on-map` background with the map blurred beneath it (`backdrop-blur-md`); attribution stays on solid `surface-raised` because it holds links.
 
-## Пропси
+## Props
 
 `onZoomIn`, `onZoomOut`, `basemap`, `onBasemapChange`, `scaleLabel`, `attribution`.

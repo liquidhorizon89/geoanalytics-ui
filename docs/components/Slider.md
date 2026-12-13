@@ -1,16 +1,16 @@
 # Slider
 
-Повзунок одного значення або діапазону; основа для прозорості шару й часового повзунка.
+A slider for one value or a range; the basis for layer opacity and the time slider.
 
-Компонент shadcn/ui (new-york-v4) з розмірами й кольорами «Геоаналітики»; API — як у документації shadcn.
+A shadcn/ui component (new-york-v4) with Geoanalytics sizes and colors; the API is as in the shadcn docs.
 
-## Правила
+## Rules
 
-- Значення — масив: `[70]` для одного повзунка, `[20, 80]` для діапазону.
-- Один повзунок обов'язково має `aria-label` (або `aria-labelledby`) і, де значення не число, `aria-valuetext`: «70 %», «березень 2026».
-- Поточне значення показуйте текстом поруч.
-- Для періодів беріть TimeSlider.
+- The value is an array: `[70]` for one thumb, `[20, 80]` for a range.
+- A single thumb must have `aria-label` (or `aria-labelledby`) and, where the value is not a number, `aria-valuetext`: «70 %», «березень 2026» (March 2026).
+- Show the current value as text next to it.
+- For periods use TimeSlider.
 
-## Пропси
+## Props
 
 `value`/`defaultValue`, `onValueChange`, `min`, `max`, `step`, `disabled`, `orientation`.

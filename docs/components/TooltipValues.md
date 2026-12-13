@@ -1,15 +1,15 @@
 # TooltipValues
 
-Вміст підказки для карти чи діаграми: назва території й до трьох значень.
+Tooltip content for the map or a chart: the territory name and up to three values.
 
-Власний компонент «Геоаналітики».
+A custom Geoanalytics component.
 
-## Правила
+## Rules
 
-- Не більше трьох значень; решта — у правій панелі після кліку.
-- Числа з одиницями й у форматі uk-UA: «71,2 %», «12 450».
-- Кладеться в `TooltipContent` або в підказку Leaflet.
+- No more than three values; the rest go in the right panel after a click.
+- Numbers with units and in the uk-UA format: «71,2 %», «12 450».
+- Goes in `TooltipContent` or in a Leaflet tooltip.
 
-## Пропси
+## Props
 
-`title`, `values` з `label` і `value`.
+`title`, `values` with `label` and `value`.

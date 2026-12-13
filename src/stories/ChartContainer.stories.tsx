@@ -15,7 +15,7 @@ import {
   type ChartConfig,
 } from "../index";
 
-export default { title: "Основні/ChartContainer", component: ChartContainer, parameters: { preview: { itemWidth: 290, height: 745 } } };
+export default { title: "Base/ChartContainer", component: ChartContainer, parameters: { preview: { itemWidth: 290, height: 745 } } };
 
 const SOURCE = { source: "Демо-дані", date: "31.03.2026", coverage: "92% громад" };
 // Діаграма займає всю ширину картки й має сталу висоту (вищу, коли під нею легенда); анімацію вимкнено на кожній серії.

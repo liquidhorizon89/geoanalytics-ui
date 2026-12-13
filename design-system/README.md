@@ -1,86 +1,86 @@
-«Геоаналітика» — система для вебзастосунків геопросторової аналітики, за якими ухвалюють рішення: карта з хороплетою, панель показників, таблиця територій. Інтерфейс стриманий і щільний. Колір несе дані й статуси, а не прикрашає; поруч із кожним числом видно джерело й дату.
+Geoanalytics is a system for geospatial analytics web apps that people make decisions with: a choropleth map, an indicator panel, a table of territories. The interface is restrained and dense. Color carries data and statuses, not decoration; the source and date are visible next to every number.
 
-## Як користуватися
+## How to use
 
-- Беріть кольори, відступи й радіуси лише з токенів: `var(--surface-panel)`, `var(--space-4)`. Не вписуйте hex, rgb чи власні відтінки.
-- Будуйте екран із компонентів `window.GeoanalyticsUI` (React 18): спершу шукайте готовий (`KpiCard`, `MapLegend`, `AttributeTable`), потім складайте з базових (`Button`, `Field`, `Select`, `Card`, `ChartContainer`). Базові компоненти — це shadcn/ui з тим самим API: `<Button variant="outline">`, `<Select><SelectTrigger>…`.
-- У коді бібліотеки ті самі токени мають префікс: `--ga-surface-panel`, `--ga-space-4`. Стилі компонентів уже прив'язують `--ga-<назва>` до `--<назва>`.
-- Мова інтерфейсу — українська.
+- Take colors, spacing and radii only from tokens: `var(--surface-panel)`, `var(--space-4)`. Do not write hex, rgb or your own shades.
+- Build screens from the `window.GeoanalyticsUI` components (React 18): first look for a ready one (`KpiCard`, `MapLegend`, `AttributeTable`), then compose from the base ones (`Button`, `Field`, `Select`, `Card`, `ChartContainer`). The base components are shadcn/ui with the same API: `<Button variant="outline">`, `<Select><SelectTrigger>…`.
+- In the library code the same tokens carry a prefix: `--ga-surface-panel`, `--ga-space-4`. The component styles already bind `--ga-<name>` to `--<name>`.
+- The interface language is Ukrainian. These guidelines are in English; the interface copy examples below stay in Ukrainian, with a translation in brackets.
 
-## Теми
+## Themes
 
-- Тем дві: `light` (основна) і `dark`. Кольори інтерфейсу в обох — кроки палітри IBM Carbon: світла тема на g10, темна на g100.
-- Кольори даних на карті й у діаграмах — шкали ColorBrewer: `map-seq-default-*` — YlGnBu, `map-seq-alert-*` — YlOrRd, `map-div-change-*` — PuOr, `map-cat-*` — Dark2 у світлій темі й Set2 у темній.
-- Інших палітр і наборів шкал не додавайте: новий колір — це новий токен із кроку Carbon або класу ColorBrewer, зі значенням для обох тем.
-- У застосунку тему ставить `applyTheme(theme)` атрибутом `data-theme` на `<html>`; дайте користувачеві `ThemeSwitcher`.
+- There are two themes: `light` (primary) and `dark`. Interface colors in both are steps of the IBM Carbon palette: the light theme is based on g10, the dark one on g100.
+- Data colors on the map and in charts are ColorBrewer scales: `map-seq-default-*` is YlGnBu, `map-seq-alert-*` is YlOrRd, `map-div-change-*` is PuOr, `map-cat-*` is Dark2 in the light theme and Set2 in the dark one.
+- Do not add other palettes or scale sets: a new color is a new token from a Carbon step or a ColorBrewer class, with a value for both themes.
+- In the app, `applyTheme(theme)` sets the theme as the `data-theme` attribute on `<html>`; give users a `ThemeSwitcher`.
 
-## Текст і тон
+## Copy and tone
 
-- Пишіть коротко й предметно, без закликів і знаків оклику. Назви екранів і кнопок — із великої літери лише перше слово: «Показник і шари», «Додати до звіту», «Скинути фільтри».
-- Кнопка називає дію дієсловом: «Застосувати», «Порівняти», «Експорт».
-- До користувача звертайтеся на «ви» в наказовому способі: «Змініть фільтри або пошуковий запит.»
-- Кожне число має одиницю й контекст: «64,2 % населення», «Медіана області: 58,0», «+2,1 п. п. за рік». Десятковий знак — кома, розряди — пробілом: «22 913».
-- Під кожним KPI, легендою й таблицею ставте рядок джерела: «Джерело: Демо-дані · станом на 31.03.2026 · покриття 92% громад» (`SourceFootnote`). У верхній панелі — «Станом на: 2026 Q1».
-- Відсутність даних називайте прямо: «Немає даних», «Немає даних для цього рівня». Не показуйте нуль замість пропуску; у таблиці — тире «—».
-- Статуси мають сталі назви: «Критично», «Серйозно», «Увага», «Норма», «Очікування», «Вимкнено». Якість даних: «висока», «середня», «низька», «невідома».
-- Емодзі не вживайте.
+- Write briefly and to the point, without calls to action or exclamation marks. Screen and button names capitalize only the first word: «Показник і шари» (Indicator and layers), «Додати до звіту» (Add to report), «Скинути фільтри» (Reset filters).
+- A button names the action with a verb: «Застосувати» (Apply), «Порівняти» (Compare), «Експорт» (Export).
+- Address the user formally («ви») in the imperative: «Змініть фільтри або пошуковий запит.» (Change the filters or the search query.)
+- Every number has a unit and context: «64,2 % населення» (64.2% of population), «Медіана області: 58,0» (Oblast median: 58.0), «+2,1 п. п. за рік» (+2.1 pp per year). The decimal mark is a comma, thousands are separated by a space: «22 913».
+- Put a source line under every KPI, legend and table: «Джерело: Демо-дані · станом на 31.03.2026 · покриття 92% громад» (Source: Demo data · as of 31.03.2026 · coverage 92% of hromadas) (`SourceFootnote`). In the top bar: «Станом на: 2026 Q1» (As of: 2026 Q1).
+- Name missing data plainly: «Немає даних» (No data), «Немає даних для цього рівня» (No data for this level). Never show zero instead of a gap; in a table use a dash «—».
+- Statuses have fixed names: «Критично» (Critical), «Серйозно» (Serious), «Увага» (Caution), «Норма» (Normal), «Очікування» (Standby), «Вимкнено» (Off). Data quality: «висока» (high), «середня» (medium), «низька» (low), «невідома» (unknown).
+- Do not use emoji.
 
-## Колір
+## Color
 
-- **Фони.** Сторінка — `surface-canvas`; панелі — `surface-panel`; картки — `surface-raised`; легенда й контроли над картою (зум, підкладка, масштаб) — `surface-on-map`, той самий фон із непрозорістю 90%, щоб карта проглядала; панелі плаваючого макета `AppShell` — `surface-panel-floating`; меню, поповери й підказки — `surface-overlay`. Рядок під курсором — `surface-hover`, виділений рядок — `surface-selected`.
-- **Прозорість фону.** Напівпрозорих фонів два, обидва з розмиттям карти під ними (`backdrop-blur-md`, 12 px). `surface-on-map`: на ньому ставте тільки `text-primary` і `text-secondary`; усе з посиланнями, полями чи статусами над картою (атрибуція, `CompareTray`) кладіть на суцільний `surface-raised`. `surface-panel-floating` (панелі плаваючого макета `AppShell`; непрозорість 85% у світлій темі, 90% у темній): на ньому можна все, що й на `surface-panel`, крім серій діаграм, які стоять у `Card`. Іншим фонам прозорості не додавайте й ці прозорішими не робіть.
-- **Текст.** Основний текст і числа — `text-primary`; підписи, одиниці й рядок джерела — `text-secondary` (це мінімум для дрібного тексту); `text-disabled` лише для вимкнених елементів; посилання — `text-link`.
-- **Межі.** Панелі й картки — `border-default`; розділювачі рядків — `border-subtle`; поля, чекбокси й селекти — `border-control` (контраст не менше 3:1).
-- **Один акцент.** `intent-primary-rest` — лише для основної дії екрана, з текстом `text-on-intent`; під курсором і натиснутий — `intent-primary-hover` і `intent-primary-active`. Небезпечна дія — `intent-danger-rest`, теж із текстом `text-on-intent`. Інших інтентів немає: успіх і попередження про дію показуйте текстом, а стан об'єкта — статусом. Вимкнена кнопка — `intent-disabled` з `text-disabled`. Не фарбуйте інтентами дані на карті.
-- **Статуси.** Шість рівнів: `status-critical`, `status-serious`, `status-caution`, `status-normal`, `status-standby`, `status-off`. Колір статусу завжди йде з формою значка й підписом, тож показуйте їх лише через `StatusBadge` або `StatusSymbol`.
-- **Якість даних.** `quality-mark` і `DataQualityBadge`; якість — не статус і не колір даних. На карті нижча якість — прозоріша заливка: `opacity-quality-medium`, `opacity-quality-low`.
-- **Фокус.** Суцільна рамка 2 px кольору `focus-ring` з відступом 1 px на кожному інтерактивному елементі.
+- **Backgrounds.** The page is `surface-canvas`; panels are `surface-panel`; cards are `surface-raised`; the legend and controls over the map (zoom, basemap, scale) are `surface-on-map`, the same background at 90% opacity so the map shows through; panels of the floating `AppShell` layout are `surface-panel-floating`; menus, popovers and tooltips are `surface-overlay`. A row under the cursor is `surface-hover`, a selected row is `surface-selected`.
+- **Background transparency.** There are two translucent backgrounds, both with the map blurred beneath them (`backdrop-blur-md`, 12 px). `surface-on-map`: put only `text-primary` and `text-secondary` on it; anything with links, fields or statuses over the map (attribution, `CompareTray`) goes on solid `surface-raised`. `surface-panel-floating` (panels of the floating `AppShell` layout; 85% opacity in the light theme, 90% in the dark one): anything allowed on `surface-panel` is allowed on it, except chart series, which sit in a `Card`. Do not add transparency to other backgrounds and do not make these two more transparent.
+- **Text.** Body text and numbers are `text-primary`; labels, units and the source line are `text-secondary` (the minimum for small text); `text-disabled` only for disabled elements; links are `text-link`.
+- **Borders.** Panels and cards use `border-default`; row dividers use `border-subtle`; fields, checkboxes and selects use `border-control` (contrast at least 3:1).
+- **One accent.** `intent-primary-rest` is only for the main action of a screen, with `text-on-intent` text; on hover and press use `intent-primary-hover` and `intent-primary-active`. A dangerous action is `intent-danger-rest`, also with `text-on-intent` text. There are no other intents: report success and warnings about an action in text, and the state of an object with a status. A disabled button is `intent-disabled` with `text-disabled`. Do not color map data with intents.
+- **Statuses.** Six levels: `status-critical`, `status-serious`, `status-caution`, `status-normal`, `status-standby`, `status-off`. A status color always comes with an icon shape and a label, so show statuses only through `StatusBadge` or `StatusSymbol`.
+- **Data quality.** `quality-mark` and `DataQualityBadge`; quality is neither a status nor a data color. On the map, lower quality means a more transparent fill: `opacity-quality-medium`, `opacity-quality-low`.
+- **Focus.** A solid 2 px outline in `focus-ring` with a 1 px offset on every interactive element.
 
-## Карта й діаграми
+## Map and charts
 
-- Хороплета має до 5 класів і одну змінну одночасно. Звичайний показник — `map-seq-default-1`…`5`; показник, де більше означає гірше, — `map-seq-alert-1`…`5`; зміна за період — `map-div-change-m2`, `-m1`, `-0`, `-p1`, `-p2`. У темній темі порядок послідовних шкал обернено, щоб більші значення були світлішими: беріть клас за номером, а не за світлістю.
-- Категорії — `map-cat-1`…`8`; понад 8 групуйте в «Інше».
-- «Немає даних» — окремий клас легенди кольору `map-nodata` зі штрихуванням, ніколи не нульовий клас шкали.
-- Виділення — контуром, а не заливкою: під курсором `map-hover` завтовшки `stroke-hover`, вибрана чи порівнювана територія — `map-selection` завтовшки `stroke-selection`. Вибір на карті й у таблиці — один стан.
-- Межі: область — `map-boundary-oblast` і `stroke-oblast`, район — `map-boundary-raion` і `stroke-raion`, громада — `map-boundary-hromada` і `stroke-hromada`.
-- Підкладка тиха, лише сірі: `map-land`, `map-water`, `map-roads`; підписи — `map-labels` з ореолом `map-label-halo`. Для хороплети найчистіше без підкладки.
-- Легенда (`MapLegend`) показує назву, одиницю, класи, «Немає даних», метод класифікації й джерело.
-- У діаграмах основна серія — `chart-bar`, контекстні серії — `chart-bar-muted`, вибрана територія — `chart-bar-selected`; осі й підписи — `chart-axis`, сітка — `chart-grid`, медіана чи ціль — пунктир `chart-reference`.
-- Діаграми будуйте з `ChartContainer` і примітивів Recharts (`GeoanalyticsUI.Recharts`: `BarChart`, `LineChart`, `AreaChart`, `PieChart`) у `Card` із `SourceFootnote`. Одна серія — `var(--chart-bar)`; кілька серій — `map-cat-1`…`map-cat-4`, не більше чотирьох, решта йде в «Інше» кольором `map-cat-8`.
-- Стовпчики починайте від нуля, лінії й площі малюйте прямими, кільцеву діаграму беріть лише для часток одного цілого. Радарних і радіальних діаграм немає. Анімацію серій вимикайте: `isAnimationActive={false}`.
-- Порівнюйте до 4 територій на спільній шкалі, з номерами 1–4 (`CompareTray`).
+- A choropleth has up to 5 classes and one variable at a time. A regular indicator uses `map-seq-default-1`…`5`; an indicator where more means worse uses `map-seq-alert-1`…`5`; change over a period uses `map-div-change-m2`, `-m1`, `-0`, `-p1`, `-p2`. In the dark theme the order of the sequential scales is reversed so that larger values are lighter: pick a class by its number, not by its lightness.
+- Categories use `map-cat-1`…`8`; group anything beyond 8 into «Інше» (Other).
+- «Немає даних» (No data) is a separate legend class in `map-nodata` with hatching, never the zero class of a scale.
+- Highlight with an outline, not a fill: under the cursor `map-hover` at `stroke-hover` width, a selected or compared territory `map-selection` at `stroke-selection` width. Selection on the map and in the table is one state.
+- Boundaries: oblast `map-boundary-oblast` and `stroke-oblast`, raion `map-boundary-raion` and `stroke-raion`, hromada `map-boundary-hromada` and `stroke-hromada`.
+- The basemap is quiet, greys only: `map-land`, `map-water`, `map-roads`; labels are `map-labels` with a `map-label-halo` halo. A choropleth reads cleanest without a basemap.
+- The legend (`MapLegend`) shows the title, unit, classes, «Немає даних» (No data), the classification method and the source.
+- In charts the main series is `chart-bar`, context series are `chart-bar-muted`, the selected territory is `chart-bar-selected`; axes and tick labels are `chart-axis`, the grid is `chart-grid`, a median or target is a dashed `chart-reference`.
+- Build charts from `ChartContainer` and Recharts primitives (`GeoanalyticsUI.Recharts`: `BarChart`, `LineChart`, `AreaChart`, `PieChart`) in a `Card` with a `SourceFootnote`. One series is `var(--chart-bar)`; several series are `map-cat-1`…`map-cat-4`, no more than four, the rest goes into «Інше» (Other) in `map-cat-8`.
+- Start bars at zero, draw lines and areas straight, and use a donut chart only for shares of one whole. There are no radar or radial charts. Turn series animation off: `isAnimationActive={false}`.
+- Compare up to 4 territories on a shared scale, numbered 1–4 (`CompareTray`).
 
-## Типографіка
+## Typography
 
-- Інтерфейс — Inter (`font-sans`), коди й ідентифікатори КАТОТТГ — IBM Plex Mono (`font-mono`, стиль `code`). Обидва шрифти беруться з Google Fonts.
-- Назва екрана — `title`; заголовок панелі — `heading`; заголовок картки чи секції — `subheading`; основний текст — `body`; таблиці й щільні місця — `body-sm`; підписи й джерела — `caption`; підписи полів — `label`.
-- Числа KPI — `kpi` і `kpi-sm` з табличними цифрами; у таблицях числа вирівнюйте праворуч.
-- Не вводьте власних розмірів і накреслень: десяти стилів вистачає.
+- The interface is set in Inter (`font-sans`), codes and KATOTTG identifiers in IBM Plex Mono (`font-mono`, the `code` style). Both fonts load from Google Fonts.
+- Screen name is `title`; panel heading is `heading`; card or section heading is `subheading`; body text is `body`; tables and dense places are `body-sm`; captions and sources are `caption`; field labels are `label`.
+- KPI numbers use `kpi` and `kpi-sm` with tabular figures; right-align numbers in tables.
+- Do not introduce your own sizes and weights: ten styles are enough.
 
-## Відступи, розміри, кути
+## Spacing, sizes, corners
 
-- Крок 4 px: `space-1` між значком і текстом, `space-2` всередині контролу, `space-3` у щільній картці, `space-4` у панелях і картках, `space-6` між групами в панелі, `space-8` між секціями сторінки друку.
-- Контроли заввишки `size-control-md` (32 px); компактні — `size-control-sm` (24 px); `size-control-lg` (40 px) рідко, для головної дії на порожньому екрані. Рядок таблиці — `size-row`, у щільному режимі `size-row-compact`.
-- Кути помірно заокруглені: `radius-sm` (4 px) для чіпів, бейджів, позначок легенди й пунктів меню, `radius-md` (8 px) для кнопок, полів, карток, контролів карти, меню, поповерів і підказок, `radius-lg` (12 px) для плаваючих панелей і легенди над картою. Більших радіусів немає; повне коло — лише в доріжок і повзунків `Switch` і `Slider` та номерів порівняння.
+- 4 px step: `space-1` between an icon and text, `space-2` inside a control, `space-3` in a dense card, `space-4` in panels and cards, `space-6` between groups in a panel, `space-8` between sections of a print page.
+- Controls are `size-control-md` (32 px) tall; compact ones `size-control-sm` (24 px); `size-control-lg` (40 px) rarely, for the main action on an empty screen. A table row is `size-row`, in dense mode `size-row-compact`.
+- Corners are moderately rounded: `radius-sm` (4 px) for chips, badges, legend swatches and menu items, `radius-md` (8 px) for buttons, fields, cards, map controls, menus, popovers and tooltips, `radius-lg` (12 px) for floating panels and the legend over the map. There are no larger radii; a full circle appears only in the tracks and thumbs of `Switch` and `Slider` and in comparison numbers.
 
-## Тіні, шари, рух
+## Shadows, layers, motion
 
-- Глибину дають межі, а не тіні. `shadow-sm` — найбільша тінь на сторінці: для того, що плаває над картою (панелі макета `floating`, легенда, контроли, `CompareTray`), і для дрібних деталей контролів (повзунок, перемикач, активна вкладка). Картки тіні не мають. `shadow-md` — лише для меню, поповерів і підказок.
-- Порядок шарів: контроли Leaflet — `layer-map-controls`, панелі над картою — `layer-panel`, меню й поповери — `layer-overlay`, підказки — `layer-tooltip`.
-- Без градієнтів, світіння й декоративних ілюстрацій. Переходи до 200 мс; при `prefers-reduced-motion` їх немає.
+- Depth comes from borders, not shadows. `shadow-sm` is the largest shadow on the page: for what floats over the map (panels of the `floating` layout, the legend, controls, `CompareTray`) and for small details of controls (slider thumb, switch thumb, active tab). Cards have no shadow. `shadow-md` is only for menus, popovers and tooltips.
+- Layer order: Leaflet controls `layer-map-controls`, panels over the map `layer-panel`, menus and popovers `layer-overlay`, tooltips `layer-tooltip`.
+- No gradients, glows or decorative illustrations. Transitions up to 200 ms; none under `prefers-reduced-motion`.
 
-## Макет
+## Layout
 
-- Екран — `AppShell`: верхня панель із назвою, `Breadcrumb` території та датою стану; ліва панель `size-panel-left` (показник, період, фільтри, шари); карта; права панель `size-panel-right` (профіль території); за потреби нижня панель з `AttributeTable`. Макет `floating` кладе карту на весь екран, а панелі плавають над нею блоками з кутом `radius-lg`; легенда й перемикач підкладки йдуть у `mapOverlay`.
-- Нижче `breakpoint-md` панелі згортаються, лишається карта й профіль; від `breakpoint-lg` — повна оболонка з трьома панелями.
-- Стан фільтрів, вибору й часу тримайте в адресі сторінки.
+- A screen is an `AppShell`: a top bar with the name, the territory `Breadcrumb` and the as-of date; a left panel `size-panel-left` (indicator, period, filters, layers); the map; a right panel `size-panel-right` (territory profile); when needed, a bottom panel with an `AttributeTable`. The `floating` layout puts the map full screen and floats the panels over it as blocks with `radius-lg` corners; the legend and the basemap switcher go into `mapOverlay`.
+- Below `breakpoint-md` the panels collapse, leaving the map and the profile; from `breakpoint-lg` the full shell with three panels.
+- Keep the state of filters, selection and time in the page URL.
 
-## Значки
+## Icons
 
-- Значки — з набору lucide (у коді `lucide-react`): контурні, 16 px у кнопках і 14 px у компактних, колір успадковують від тексту. Кнопка лише зі значком — `IconButton` з обов'язковим підписом-підказкою.
-- Форми статусів власні й не замінюються значками lucide: ромб, трикутник, квадрат, коло, кільце, коло з рискою.
-- Файлів логотипа чи власних значків у системі немає; назву застосунку набирайте стилем `heading`.
+- Icons come from the lucide set (`lucide-react` in code): outline, 16 px in buttons and 14 px in compact ones, inheriting the text color. An icon-only button is an `IconButton` with a required tooltip label.
+- Status shapes are custom and are not replaced with lucide icons: diamond, triangle, square, circle, ring, circle with a bar.
+- The system has no logo files or custom icons; set the app name in the `heading` style.
 
-## Не синхронізовано
+## Not synced
 
-Живі компоненти зібрано з репозиторію (`npm run design-system:build`). Не перенесено: примітивні кроки палітри Carbon і класи шкал ColorBrewer, на які посилаються токени; токени руху (120 мс, 200 мс і крива переходу), бо сторінка не має такої родини; помічники Leaflet з `geoanalytics-ui/leaflet`, бо це не компоненти. Файли шрифтів не копіювалися: Inter і IBM Plex Mono підключаються з Google Fonts.
+The live components are built from the repository (`npm run design-system:build`). Not carried over: the primitive Carbon palette steps and ColorBrewer scale classes that the tokens reference; motion tokens (120 ms, 200 ms and the transition curve), because the page has no such family; the Leaflet helpers from `geoanalytics-ui/leaflet`, because they are not components. Font files were not copied: Inter and IBM Plex Mono load from Google Fonts.

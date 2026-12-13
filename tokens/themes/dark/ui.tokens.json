@@ -1,5 +1,5 @@
 {
-  "$description": "Темна тема (data-theme=\"dark\"): палітра IBM Carbon (тема g100). Лише токени, що відрізняються від світлої теми.",
+  "$description": "Dark theme (data-theme=\"dark\"): the IBM Carbon palette (g100 theme). Only the tokens that differ from the light theme.",
   "surface": {
     "canvas": {
       "$type": "color",

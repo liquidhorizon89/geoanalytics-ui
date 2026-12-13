@@ -1,18 +1,18 @@
 # Button
 
-Кнопка дії; варіанти default, outline, secondary, ghost, destructive, link.
+An action button; variants default, outline, secondary, ghost, destructive, link.
 
-Компонент shadcn/ui (new-york-v4) з розмірами й кольорами «Геоаналітики»; API — як у документації shadcn.
+A shadcn/ui component (new-york-v4) with Geoanalytics sizes and colors; the API is as in the shadcn docs.
 
-## Правила
+## Rules
 
-- `default` — головна дія екрана, одна на панель.
-- `outline` — звичайні дії («Експорт», «Порівняти»); `ghost` — у щільних місцях і заголовках; `secondary` — коли рамка зайва.
-- `destructive` лише для видалення й скидання.
-- `link` — перехід до довідки чи джерела всередині тексту.
-- Значок — дочірній елемент перед текстом: `<Button><Download aria-hidden /> Експорт</Button>`. Текст — дієслово.
-- Розміри: `default` (32 px), `sm` і `xs` (24 px), `lg` (40 px); квадратні `icon`, `icon-sm`, `icon-lg`. Для кнопки лише зі значком беріть IconButton: він вимагає підпис.
+- `default` is the main action of the screen, one per panel.
+- `outline` for regular actions («Експорт» Export, «Порівняти» Compare); `ghost` in dense places and headers; `secondary` when a border is unnecessary.
+- `destructive` only for deleting and resetting.
+- `link` for a jump to help or a source inside text.
+- The icon is a child before the text: `<Button><Download aria-hidden /> Експорт</Button>`. The text is a verb.
+- Sizes: `default` (32 px), `sm` and `xs` (24 px), `lg` (40 px); square `icon`, `icon-sm`, `icon-lg`. For an icon-only button use IconButton: it requires a label.
 
-## Пропси
+## Props
 
-`variant`, `size`, `asChild`, атрибути `<button>`. Також `buttonVariants` для посилань, що виглядають як кнопки.
+`variant`, `size`, `asChild`, `<button>` attributes. Also `buttonVariants` for links that look like buttons.

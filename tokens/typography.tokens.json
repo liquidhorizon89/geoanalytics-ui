@@ -10,7 +10,7 @@
           "Segoe UI",
           "sans-serif"
         ],
-        "$description": "Інтерфейс. Inter з Google Fonts, з кирилицею."
+        "$description": "Interface. Inter from Google Fonts, with Cyrillic."
       },
       "mono": {
         "$type": "fontFamily",
@@ -20,7 +20,7 @@
           "SFMono-Regular",
           "monospace"
         ],
-        "$description": "Коди, ідентифікатори КАТОТТГ."
+        "$description": "Codes, KATOTTG identifiers."
       }
     }
   },
@@ -33,7 +33,7 @@
         "lineHeight": "28px",
         "fontWeight": 600
       },
-      "$description": "Назва екрана."
+      "$description": "Screen name."
     },
     "heading": {
       "$type": "typography",
@@ -43,7 +43,7 @@
         "lineHeight": "24px",
         "fontWeight": 600
       },
-      "$description": "Заголовок панелі."
+      "$description": "Panel heading."
     },
     "subheading": {
       "$type": "typography",
@@ -53,7 +53,7 @@
         "lineHeight": "20px",
         "fontWeight": 600
       },
-      "$description": "Заголовок групи в панелі."
+      "$description": "Group heading in a panel."
     },
     "body": {
       "$type": "typography",
@@ -63,7 +63,7 @@
         "lineHeight": "20px",
         "fontWeight": 400
       },
-      "$description": "Основний текст."
+      "$description": "Body text."
     },
     "body-sm": {
       "$type": "typography",
@@ -73,7 +73,7 @@
         "lineHeight": "18px",
         "fontWeight": 400
       },
-      "$description": "Текст у щільних місцях: таблиці, легенда."
+      "$description": "Text in dense places: tables, legend."
     },
     "caption": {
       "$type": "typography",
@@ -83,7 +83,7 @@
         "lineHeight": "16px",
         "fontWeight": 400
       },
-      "$description": "Джерело, дата, підказки."
+      "$description": "Source, date, hints."
     },
     "label": {
       "$type": "typography",
@@ -93,7 +93,7 @@
         "lineHeight": "16px",
         "fontWeight": 500
       },
-      "$description": "Підписи полів і колонок."
+      "$description": "Field and column labels."
     },
     "kpi": {
       "$type": "typography",
@@ -103,7 +103,7 @@
         "lineHeight": "32px",
         "fontWeight": 600
       },
-      "$description": "Значення KPI. Завжди з tabular-nums."
+      "$description": "KPI value. Always with tabular-nums."
     },
     "kpi-sm": {
       "$type": "typography",
@@ -113,7 +113,7 @@
         "lineHeight": "24px",
         "fontWeight": 600
       },
-      "$description": "Значення в компактних картках."
+      "$description": "Value in compact cards."
     },
     "code": {
       "$type": "typography",
@@ -123,7 +123,7 @@
         "lineHeight": "18px",
         "fontWeight": 400
       },
-      "$description": "Моноширинний текст."
+      "$description": "Monospaced text."
     }
   }
 }

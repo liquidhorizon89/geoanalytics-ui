@@ -1,11 +1,11 @@
 # EmptyState
 
-Порожній стан блоку з даними: немає даних, нічого не знайдено, помилка, завантаження.
+The empty state of a data block: no data, nothing found, error, loading.
 
-## Правила
+## Rules
 
-- Кажіть, що сталося і що можна зробити; дія — кнопкою.
+- Say what happened and what can be done; the action is a button.
 
-## Пропси
+## Props
 
 `variant`, `title`, `description`, `action`.

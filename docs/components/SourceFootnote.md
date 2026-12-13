@@ -1,11 +1,11 @@
 # SourceFootnote
 
-Рядок «Джерело · дата · покриття» під кожним числом, легендою й таблицею.
+The «Джерело · дата · покриття» (Source · date · coverage) line under every number, legend and table.
 
-## Правила
+## Rules
 
-- Дата — коли дані актуальні, а не коли оновлено сайт.
+- The date is when the data is current, not when the site was updated.
 
-## Пропси
+## Props
 
 `source`, `href`, `date`, `coverage`.

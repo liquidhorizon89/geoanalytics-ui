@@ -1,11 +1,11 @@
 # IndicatorPicker
 
-Вибір одного показника для карти з описом методики.
+Picks one indicator for the map, with a description of the method.
 
-## Правила
+## Rules
 
-- На карті одночасно одна змінна; друга — у діаграмі поруч.
+- One variable on the map at a time; a second one goes in a chart alongside.
 
-## Пропси
+## Props
 
 `indicators`, `value`, `onChange`.

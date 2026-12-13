@@ -1,17 +1,17 @@
 # AppShell
 
-Оболонка аналітичного екрана: верхня панель, ліва й права панелі, карта, нижня панель.
+The analytics screen shell: top bar, left and right panels, map, bottom panel.
 
-## Правила
+## Rules
 
-- Область карти ізольована (`isolate`): z-index Leaflet не перекривають меню й поповери.
-- Макет `docked` (типовий): панелі прилягають до країв, карта між ними. Беріть його, коли головна робота йде в таблиці й панелях.
-- Макет `floating`: карта на весь екран, а верхня, бічні й нижня панелі плавають над нею блоками з кутом `radius-lg`, межею й `shadow-sm`. Беріть його, коли головна на екрані карта.
-- Плаваючі панелі напівпрозорі: фон `surface-panel-floating` (непрозорість 85% у світлій темі, 90% у темній) і розмита карта під ним (`backdrop-blur-md`). Це найбільша прозорість, за якої текст, посилання, статуси й рамки полів на панелі проходять контраст над будь-якою заливкою карти, тож прозорішими панелі не робіть. Фон ставить сама оболонка; поля, картки й шапка таблиці всередині лишаються суцільними, а діаграми стоять у `Card`. У макеті `docked` панелі суцільні (`surface-panel`).
-- Легенду, перемикач підкладки й `CompareTray` передавайте в `mapOverlay`, а не в `children`: вони стають у вільну від панелей область карти в обох макетах. Позиціюйте їх `absolute` і додавайте `pointer-events-auto`.
-- У макеті `floating` оболонка виставляє змінні `--ga-map-inset-top`, `-right`, `-bottom`, `-left` (відступи вільної області). Стилі Leaflet зсувають за ними зум, масштаб і атрибуцію; у `fitBounds` додавайте ті самі відступи, щоб територія не ховалася під панелі.
-- Згорнута `SidePanel` у макеті `floating` стискається до кнопки вгорі, і карта отримує її місце.
+- The map area is isolated (`isolate`): Leaflet z-indexes do not cover menus and popovers.
+- The `docked` layout (default): panels sit against the edges, the map between them. Use it when the main work happens in the table and panels.
+- The `floating` layout: the map is full screen, and the top, side and bottom panels float over it as blocks with `radius-lg` corners, a border and `shadow-sm`. Use it when the map is the main thing on the screen.
+- Floating panels are translucent: the `surface-panel-floating` background (85% opacity in the light theme, 90% in the dark one) with the map blurred beneath it (`backdrop-blur-md`). This is the highest transparency at which text, links, statuses and field borders on the panel still pass contrast over any map fill, so do not make the panels more transparent. The shell sets the background itself; fields, cards and the table header inside stay solid, and charts sit in a `Card`. In the `docked` layout panels are solid (`surface-panel`).
+- Pass the legend, the basemap switcher and `CompareTray` to `mapOverlay`, not to `children`: they land in the map area free of panels in both layouts. Position them `absolute` and add `pointer-events-auto`.
+- In the `floating` layout the shell sets the variables `--ga-map-inset-top`, `-right`, `-bottom`, `-left` (insets of the free area). The Leaflet styles use them to shift zoom, scale and attribution; add the same insets to `fitBounds` so the territory does not hide under the panels.
+- A collapsed `SidePanel` in the `floating` layout shrinks to a button at the top, and the map takes its place.
 
-## Пропси
+## Props
 
 `title`, `breadcrumb`, `asOf`, `headerActions`, `left`, `right`, `bottom`, `mapOverlay`, `layout` (`docked`, `floating`), `children`.

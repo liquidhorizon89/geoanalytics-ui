@@ -21,8 +21,8 @@ const PRIMITIVE = new Set(["carbon", "dataviz"]);
 
 /** Дві теми: джерела (пізніші перекривають ранніші), CSS-селектор, файл. */
 const VARIANTS = [
-  { id: "light", name: "Світла", source: BASE, selector: ":root", file: "tokens-light.css", all: true },
-  { id: "dark", name: "Темна", source: [...BASE, DARK], selector: '[data-theme="dark"]', file: "tokens-dark.css" },
+  { id: "light", name: "Light", source: BASE, selector: ":root", file: "tokens-light.css", all: true },
+  { id: "dark", name: "Dark", source: [...BASE, DARK], selector: '[data-theme="dark"]', file: "tokens-dark.css" },
 ];
 
 // No size/rem or time/seconds: values stay exactly as written in the sources.
@@ -58,7 +58,7 @@ function dictionary(v) {
               selector: v.selector,
               outputReferences: false,
               fileHeader: () => [
-                `${v.name} тема. Згенеровано з tokens/*.tokens.json командою npm run tokens:build.`,
+                `Тема ${v.id}. Згенеровано з tokens/*.tokens.json командою npm run tokens:build.`,
                 "Не редагуйте вручну.",
               ],
             },
@@ -143,7 +143,7 @@ const group = (name, names) => ({
 });
 
 const designSystem = {
-  name: "Геоаналітика",
+  name: "Geoanalytics",
   version: 4,
   color: {
     themes: VARIANTS.map((v) => ({ id: v.id, name: v.name })),
@@ -153,9 +153,9 @@ const designSystem = {
     fonts: [],
     families: { sans: fontStack("sans"), mono: fontStack("mono") },
     groups: [
-      group("Текст", ["title", "heading", "subheading", "body", "body-sm", "caption", "label"]),
-      group("Числа", ["kpi", "kpi-sm"]),
-      group("Моно", ["code"]),
+      group("Text", ["title", "heading", "subheading", "body", "body-sm", "caption", "label"]),
+      group("Numbers", ["kpi", "kpi-sm"]),
+      group("Mono", ["code"]),
     ],
   },
   spacing: { tokens: family("space") },
@@ -169,12 +169,12 @@ const designSystem = {
   meta: {
     source: "github",
     repo: "liquidhorizon89/geoanalytics-ui",
-    generated: "npm run tokens:build з tokens/*.tokens.json",
-    css: 'У коді кожен токен — CSS-змінна --ga-<назва>. Темну тему вмикає data-theme="dark" на <html>.',
+    generated: "npm run tokens:build from tokens/*.tokens.json",
+    css: 'In code every token is a CSS variable --ga-<name>. data-theme="dark" on <html> turns on the dark theme.',
     sources: {
-      carbon: "@carbon/colors 11.63.0, @carbon/themes 11.87.0 — теми g10 і g100 (Apache-2.0)",
+      carbon: "@carbon/colors 11.63.0, @carbon/themes 11.87.0 — themes g10 and g100 (Apache-2.0)",
       colorbrewer: "colorbrewer 1.7.0 (Apache-2.0): YlGnBu, YlOrRd, PuOr, Dark2, Set2",
-      statusModel: "Astro UXDS (шість рівнів)",
+      statusModel: "Astro UXDS (six levels)",
     },
   },
 };

@@ -1,28 +1,28 @@
 # ChartContainer
 
-Діаграма на Recharts у стилі системи: `ChartContainer` задає розмір, кольори серій, осі й сітку з токенів, а підказка й легенда беруть назви з конфігу.
+A Recharts chart in the system's style: `ChartContainer` sets the size, series colors, axes and grid from tokens, and the tooltip and legend take names from the config.
 
-Компонент shadcn/ui (new-york-v4, Recharts 3.8.0); API — як у документації shadcn.
+A shadcn/ui component (new-york-v4, Recharts 3.8.0); the API is as in the shadcn docs.
 
-## Як зібрати
+## How to build
 
-- У `ChartContainer` кладеться одна діаграма Recharts: `BarChart`, `LineChart`, `AreaChart` або `PieChart`. У коді імпортуйте їх із `recharts`, у Claude Design беріть із `GeoanalyticsUI.Recharts`.
-- `config` описує серії: `{ coverage: { label: "Покриття, %", color: "var(--ga-chart-bar)" } }`. Контейнер робить із нього змінну `--color-coverage`, якою фарбується серія: `<Bar dataKey="coverage" fill="var(--color-coverage)" />`.
-- Розмір задавайте класом: `className="aspect-auto h-44 w-full"`. Без нього діаграма має пропорцію 16:9.
-- Підказка — `<ChartTooltip content={<ChartTooltipContent />} />`, легенда — `<ChartLegend content={<ChartLegendContent />} />`. Легенда переноситься на новий рядок, якщо не вміщається; з легендою беріть вищу діаграму (`h-56`).
-- Ключі даних не називайте `type`, `value`, `color` чи `payload`: ці поля має сам запис легенди Recharts, і назва серії не знайдеться.
+- Put one Recharts chart inside `ChartContainer`: `BarChart`, `LineChart`, `AreaChart` or `PieChart`. In code import them from `recharts`; in Claude Design take them from `GeoanalyticsUI.Recharts`.
+- `config` describes the series: `{ coverage: { label: "Покриття, %", color: "var(--ga-chart-bar)" } }`. The container turns it into a `--color-coverage` variable that colors the series: `<Bar dataKey="coverage" fill="var(--color-coverage)" />`.
+- Set the size with a class: `className="aspect-auto h-44 w-full"`. Without it the chart is 16:9.
+- Tooltip: `<ChartTooltip content={<ChartTooltipContent />} />`; legend: `<ChartLegend content={<ChartLegendContent />} />`. The legend wraps to a new line when it does not fit; with a legend use a taller chart (`h-56`).
+- Do not name data keys `type`, `value`, `color` or `payload`: a Recharts legend entry has these fields itself, and the series name will not be found.
 
-## Правила
+## Rules
 
-- Одна серія — `var(--ga-chart-bar)`. Вибрана територія — `var(--ga-chart-bar-selected)`, решта територій як контекст — `var(--ga-chart-bar-muted)`.
-- Кілька серій — `var(--chart-1)`…`var(--chart-4)` (це `map-cat-1`…`4`). Не більше 4 серій на діаграмі, як і в порівнянні територій; решту групуйте в «Інше» кольором `var(--ga-map-cat-8)`. П'ятий колір у світлій темі не дає контрасту 3:1 на білому.
-- Осі й підписи (`chart-axis`), сітку (`chart-grid`) і лінію-орієнтир `ReferenceLine` (`chart-reference`) контейнер фарбує сам: не задавайте їм `stroke` чи `fill`. Медіану або ціль показуйте пунктиром: `strokeDasharray="3 3"`.
-- Стовпчики починайте від нуля. Лінії й площі — прямі (`type="linear"`): згладжування домальовує значення, яких немає.
-- Кільцеву діаграму беріть лише для часток одного цілого: до 4 секторів і «Інше», сума в центрі, між секторами лінія кольору картки (`stroke="var(--ga-surface-raised)"`). Радарних і радіальних діаграм у системі немає.
-- Вимикайте анімацію на кожній серії: `isAnimationActive={false}`.
-- Діаграму кладіть у `Card`: назва, одиниця й територія в заголовку, `SourceFootnote` у `CardFooter`.
-- Числа в підписах форматуйте як у системі: `value.toLocaleString("uk-UA")`.
+- One series: `var(--ga-chart-bar)`. The selected territory: `var(--ga-chart-bar-selected)`, the other territories as context: `var(--ga-chart-bar-muted)`.
+- Several series: `var(--chart-1)`…`var(--chart-4)` (these are `map-cat-1`…`4`). No more than 4 series per chart, as in territory comparison; group the rest into «Інше» (Other) in `var(--ga-map-cat-8)`. The fifth color does not reach 3:1 contrast on white in the light theme.
+- The container colors axes and tick labels (`chart-axis`), the grid (`chart-grid`) and the `ReferenceLine` (`chart-reference`) itself: do not give them `stroke` or `fill`. Show a median or target as a dashed line: `strokeDasharray="3 3"`.
+- Start bars at zero. Lines and areas are straight (`type="linear"`): smoothing draws values that do not exist.
+- Use a donut chart only for shares of one whole: up to 4 sectors and «Інше» (Other), the total in the center, a line in the card color between sectors (`stroke="var(--ga-surface-raised)"`). The system has no radar or radial charts.
+- Turn animation off on every series: `isAnimationActive={false}`.
+- Put the chart in a `Card`: title, unit and territory in the header, `SourceFootnote` in `CardFooter`.
+- Format numbers in labels the system way: `value.toLocaleString("uk-UA")`.
 
-## Пропси
+## Props
 
-`ChartContainer` (`config`, `className`, `initialDimension`), `ChartTooltipContent` (`indicator`: `dot`, `line`, `dashed`; `hideLabel`, `hideIndicator`, `nameKey`, `labelKey`, `formatter`, `labelFormatter`), `ChartLegendContent` (`nameKey`, `hideIcon`), тип `ChartConfig`.
+`ChartContainer` (`config`, `className`, `initialDimension`), `ChartTooltipContent` (`indicator`: `dot`, `line`, `dashed`; `hideLabel`, `hideIndicator`, `nameKey`, `labelKey`, `formatter`, `labelFormatter`), `ChartLegendContent` (`nameKey`, `hideIcon`), the `ChartConfig` type.

@@ -1,14 +1,14 @@
 # Separator
 
-Тонка лінія між групами вмісту.
+A thin line between groups of content.
 
-Компонент shadcn/ui (new-york-v4) з розмірами й кольорами «Геоаналітики»; API — як у документації shadcn.
+A shadcn/ui component (new-york-v4) with Geoanalytics sizes and colors; the API is as in the shadcn docs.
 
-## Правила
+## Rules
 
-- Для поділу всередині панелі чи меню; між панелями межу дає сама панель.
-- За замовчуванням декоративний: екранний читач його не зачитує.
+- For dividing inside a panel or menu; between panels the panel itself gives the border.
+- Decorative by default: screen readers do not announce it.
 
-## Пропси
+## Props
 
 `orientation` (`horizontal`, `vertical`), `decorative`.

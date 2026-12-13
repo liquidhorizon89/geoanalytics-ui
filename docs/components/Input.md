@@ -1,15 +1,15 @@
 # Input
 
-Текстове поле; підпис, підказку й помилку додає Field.
+A text field; Field adds the label, hint and error.
 
-Компонент shadcn/ui (new-york-v4) з розмірами й кольорами «Геоаналітики»; API — як у документації shadcn.
+A shadcn/ui component (new-york-v4) with Geoanalytics sizes and colors; the API is as in the shadcn docs.
 
-## Правила
+## Rules
 
-- З видимим підписом загортайте у Field: `FieldLabel`, `Input`, `FieldDescription` або `FieldError`.
-- Без видимого підпису (пошук у таблиці) — обов'язковий `aria-label`.
-- Помилка: `aria-invalid` на полі дає рамку; текст помилки — у FieldError.
+- With a visible label, wrap it in Field: `FieldLabel`, `Input`, `FieldDescription` or `FieldError`.
+- Without a visible label (table search), `aria-label` is required.
+- Error: `aria-invalid` on the field gives the border; the error text goes in FieldError.
 
-## Пропси
+## Props
 
-Атрибути `<input>`.
+`<input>` attributes.

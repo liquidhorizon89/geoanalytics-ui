@@ -1,16 +1,16 @@
 # Checkbox
 
-Прапорець для незалежних налаштувань, зокрема видимості шару.
+A checkbox for independent settings, including layer visibility.
 
-Компонент shadcn/ui (new-york-v4) з розмірами й кольорами «Геоаналітики»; API — як у документації shadcn.
+A shadcn/ui component (new-york-v4) with Geoanalytics sizes and colors; the API is as in the shadcn docs.
 
-## Правила
+## Rules
 
-- Без видимого підпису — обов'язковий `aria-label`.
-- З підписом: `<Field orientation="horizontal">`, Checkbox і `FieldLabel htmlFor`.
-- `checked="indeterminate"` показує риску: для «вибрати все», коли вибрано частину.
-- `onCheckedChange` отримує `true`, `false` або `"indeterminate"`.
+- Without a visible label, `aria-label` is required.
+- With a label: `<Field orientation="horizontal">`, the Checkbox and `FieldLabel htmlFor`.
+- `checked="indeterminate"` shows a dash: for "select all" when only some are selected.
+- `onCheckedChange` receives `true`, `false` or `"indeterminate"`.
 
-## Пропси
+## Props
 
 `checked`, `defaultChecked`, `onCheckedChange`, `disabled`.

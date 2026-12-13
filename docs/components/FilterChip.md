@@ -1,11 +1,11 @@
 # FilterChip
 
-Активний фільтр із кнопкою зняття.
+An active filter with a remove button.
 
-## Правила
+## Rules
 
-- Текст — як його прочитають: «Населення > 5 тис.».
+- Write the text the way it will be read: «Населення > 5 тис.» (Population > 5 thousand).
 
-## Пропси
+## Props
 
 `label`, `onRemove`.

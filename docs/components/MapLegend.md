@@ -1,14 +1,14 @@
 # MapLegend
 
-Легенда хороплети: класи шкали, «Немає даних» зі штрихуванням, якість, метод і джерело.
+The choropleth legend: scale classes, «Немає даних» (No data) with hatching, quality, method and source.
 
-## Правила
+## Rules
 
-- До 5 класів; підписи з межами значень.
-- Метод класифікації видно завжди: «Квантилі серед громад області».
-- Розміщення: вільний кут, не поверх атрибуції.
-- Фон напівпрозорий (`surface-on-map`, 90%) із розмиттям (`backdrop-blur-md`), щоб карта проглядала, але не заважала читати. У легенді лише текст `text-primary` і `text-secondary`: посилання й статуси на цьому фоні не проходять контраст.
+- Up to 5 classes; labels with value bounds.
+- The classification method is always visible: «Квантилі серед громад області» (Quantiles among the oblast's hromadas).
+- Placement: a free corner, not over the attribution.
+- The background is translucent (`surface-on-map`, 90%) with a blur (`backdrop-blur-md`), so the map shows through without getting in the way of reading. The legend holds only `text-primary` and `text-secondary` text: links and statuses do not pass contrast on this background.
 
-## Пропси
+## Props
 
 `title`, `unit`, `scale`, `classes`, `noData`, `showQuality`, `method`, `source`.
